@@ -1,0 +1,19 @@
+@layer app-theme {
+  [data-app-theme="light"] {
+    color-scheme: light;
+    --app-frame-border: #6e1c28;
+    --app-bg: #ebe6e1;
+    --app-surface: #f7f4f0;
+    --app-surface-elevated: #ffffff;
+    --app-ink: #1e191a;
+    --app-ink-muted: #615457;
+    --app-border: #d0c5be;
+    --app-accent: #7f1d2d;
+    --app-accent-soft: color-mix(in srgb, var(--app-accent) 12%, transparent);
+    --app-warning: #8f4700;
+    --app-info: #2d5575;
+    --app-header-bg: #f4efea;
+    --app-header-height: 48px;
+    --app-shadow: 0 6px 24px rgb(24 14 16 / 10%);
+  }
+}

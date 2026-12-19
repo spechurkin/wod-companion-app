@@ -1,0 +1,26 @@
+@use "themes/light";
+@use "themes/dark";
+@use "skins/base-sheet";
+@use "skins/vtm-v20";
+@use "components/shell";
+
+@layer bootstrap {
+  @import "bootstrap/scss/bootstrap";
+}
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+}
