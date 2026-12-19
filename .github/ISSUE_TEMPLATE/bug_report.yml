@@ -1,0 +1,74 @@
+name: Bug report
+description: Report a bug or regression in wod-v20-desktop
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report security vulnerabilities here. See `SECURITY.md` for private reporting.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description
+      description: Clear summary of what went wrong.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open...
+        2. Select system...
+        3. Change...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behavior
+    validations:
+      required: true
+
+  - type: dropdown
+    id: system
+    attributes:
+      label: Affected game system
+      options:
+        - N/A (shell / storage / i18n)
+        - vtm-v20
+        - da-vampire
+        - vtm-revised
+        - hh2
+        - ctd-v20
+        - mta-v20
+        - custom sheet
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: 0.1.0-SNAPSHOT / commit SHA
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Logs or additional context
+      description: Remove personal data, secrets, or unredacted local paths before attaching.
