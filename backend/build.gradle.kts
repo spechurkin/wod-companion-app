@@ -29,7 +29,7 @@ java {
 }
 
 application {
-    mainClass.set("dev.wod.app.Main")
+    mainClass.set("io.github.spechurkin.app.Main")
     // Required on Java 25 for native access (sqlite-jdbc JNI and Krema FFM/Panama).
     applicationDefaultJvmArgs = listOf("--enable-native-access=ALL-UNNAMED")
 }

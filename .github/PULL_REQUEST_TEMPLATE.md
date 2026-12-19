@@ -13,7 +13,7 @@
 ## Checklist
 
 - [ ] Stays within the current roadmap stage (no premature Stage 3 network/sync code).
-- [ ] Follows deep module boundaries in `docs/architecture.md` (no Tailwind CSS, no SQL outside `dev.wod.storage`).
+- [ ] Follows deep module boundaries in `docs/architecture.md` (no Tailwind CSS, no SQL outside `io.github.spechurkin.storage`).
 - [ ] Preserves `extraFields` and round-trip compatibility if `InteropCodec` or manifests changed.
 - [ ] Keeps `en` and `ru` locale catalogs synchronized (keys and placeholders) if user-facing text changed.
 - [ ] Updates `CHANGELOG.md` under `[Unreleased]` for user-visible changes.

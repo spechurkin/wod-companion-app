@@ -18,6 +18,6 @@ Include reproduction steps, affected component/version, potential impact, and a 
 
 - **Least-privilege Krema permissions:** Do not grant `shell:execute` or blanket `fs:*` permissions in `krema.toml` without a narrow, explicit requirement.
 - **Input and path validation:** Validate all IPC arguments, imported JSON sizes/structures, custom manifest files, portrait MIME types, and resolved paths before filesystem or native operations (prevent path traversal).
-- **Safe deserialization & SQL:** Use parameterized queries everywhere in `dev.wod.storage`; do not concatenate untrusted input into SQL or HTML.
+- **Safe deserialization & SQL:** Use parameterized queries everywhere in `io.github.spechurkin.storage`; do not concatenate untrusted input into SQL or HTML.
 - **Local-only Stage 1–2:** No outbound network calls, telemetry, or hidden remote asset fetches in Stage 1–2.
 - **Secrets:** Never commit `.env` files, API keys, signing keystores, certificates, or local databases containing personal data.

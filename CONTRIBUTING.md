@@ -14,7 +14,7 @@ Keep changes aligned with the current stage in [docs/architecture.md](docs/archi
 
 - **Backend (`backend/`):** Java 25 (`record`, `sealed interface`, pattern matching, Virtual Threads) via Gradle Kotlin DSL. All domain logic, calculations, validation, persistence, media, and localization belong here.
 - **Frontend (`frontend/`):** React 19 + TypeScript + Vite + Bootstrap 5 + SCSS + Modern CSS (`@layer`, CSS Custom Properties, nesting, Container Queries). **Do not introduce Tailwind CSS.**
-- **Deep modules:** Respect module boundaries described in [docs/architecture.md](docs/architecture.md). Keep SQL inside `dev.wod.storage`, `vtmcl` format details inside `dev.wod.interop`, filesystem paths inside `dev.wod.media`/`dev.wod.app`, and locale loading inside `dev.wod.i18n`.
+- **Deep modules:** Respect module boundaries described in [docs/architecture.md](docs/architecture.md). Keep SQL inside `io.github.spechurkin.storage`, `vtmcl` format details inside `io.github.spechurkin.interop`, filesystem paths inside `io.github.spechurkin.media`/`io.github.spechurkin.app`, and locale loading inside `io.github.spechurkin.i18n`.
 - **UI constraints:** Keep the `2–3px` outer frame, the exact 3-item top header (no system switcher in the header), orthogonal `data-app-theme` and `data-sheet-skin` attributes, and least-privilege Krema permissions.
 - **Localization:** Support `en` (canonical fallback) and `ru` with matching keys and named placeholders. Never add language-specific `if`/`switch` branches in business logic. Use ICU/CLDR pluralization.
 - **Data compatibility:** Never silently drop unknown JSON fields on `vtmcl` import; preserve them in `extraFields`.

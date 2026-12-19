@@ -197,5 +197,5 @@ Every built-in game system and every user-created custom sheet is defined by a v
 1. Add `backend/src/main/resources/systems/<id>.json` following `manifestVersion: 1`.
 2. Add translation keys under `systems.<id>.title` (and any new field/group keys) in `en.json` and `ru.json`.
 3. Add `frontend/src/styles/skins/_<skinId>.scss` and import it inside `@layer sheet-skins` in `main.scss`.
-4. If the line has unique point or resource rules, add a compact `RulesCalculator` under `dev.wod.systems.calculators` and register it by `rulesCalculatorId`; otherwise reuse `wod.generic`.
+4. If the line has unique point or resource rules, add a compact `RulesCalculator` under `io.github.spechurkin.systems.calculators` and register it by `rulesCalculatorId`; otherwise reuse `wod.generic`.
 5. No changes to `SheetRenderer`, `StorageEngine`, or `KremaBridge` are required.

@@ -7,7 +7,7 @@
 
 Specification scaffold only. Exact field paths, system identifiers, and real JSON fixtures have **not** been extracted yet.
 
-## Round-Trip Guarantees (`dev.wod.interop.InteropCodec`)
+## Round-Trip Guarantees (`io.github.spechurkin.interop.InteropCodec`)
 
 1. **Lossless import:** JSON exported by `vtmcl` (and compatible tools) must deserialize cleanly across all 6 Stage 1 systems without failing on unknown or third-party fields.
 2. **Unknown field preservation:** Any unrecognized keys at root or nested object levels are stored in `extraFields` inside `payload_json` and re-emitted unchanged on export.
@@ -33,7 +33,7 @@ Specification scaffold only. Exact field paths, system identifiers, and real JSO
 1. Confirm target repository URL (`spechurkin/vtmcl` if private/moved, or `NtsDK/vtmcl`).
 2. Extract real export JSON samples for all 6 systems into `backend/src/test/resources/fixtures/vtmcl/`.
 3. Document exact JSON schema, system discriminator key, portrait encoding, specialties, merits/flaws, custom abilities, and health/pool formats.
-4. Capture creation assistant rules and freebie/XP formulas per system for `dev.wod.systems.calculators`.
+4. Capture creation assistant rules and freebie/XP formulas per system for `io.github.spechurkin.systems.calculators`.
 5. Add JUnit 5 round-trip tests verifying:
    - import -> export matches original fixture semantics,
    - unknown keys in `extraFields` survive round-trip,

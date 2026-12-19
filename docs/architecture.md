@@ -5,7 +5,7 @@
 1. **Deep modules over thin pass-throughs.** Each backend module owns a narrow semantic interface and hides meaningful complexity. Avoid chains such as `Controller -> Facade -> Service -> Manager -> Helper -> DAO`.
 2. **Information hiding for volatile decisions.** SQL/migrations, `vtmcl` JSON layout, physical media paths, locale discovery/fallback, point formulas, and validation stay inside their owning modules.
 3. **Pull complexity downward.** Lower modules normalize legacy keys, resolve fallbacks, and enforce invariants so callers stay simple.
-4. **Special-general decomposition.** The declarative `SystemManifest` + `SheetRenderer` handles standard traits, dots, pools, tracks, text fields, and dynamic lists. System-specific mechanics (Mage Arete/Paradox, Changeling Glamour/Banality/Arts+Realms, Vampire Generation/Blood Pool) live in small `RulesCalculator` plugins under `dev.wod.systems.calculators`.
+4. **Special-general decomposition.** The declarative `SystemManifest` + `SheetRenderer` handles standard traits, dots, pools, tracks, text fields, and dynamic lists. System-specific mechanics (Mage Arete/Paradox, Changeling Glamour/Banality/Arts+Realms, Vampire Generation/Blood Pool) live in small `RulesCalculator` plugins under `io.github.spechurkin.systems.calculators`.
 5. **Make invalid states unrepresentable/safe.** Missing translations fall back to `en` (then the raw key); missing portraits render a safe placeholder; unknown `vtmcl` fields are preserved in `extraFields`.
 
 All domain logic, creation assistant math, validation, persistence, media handling, and localization live in **Java 25**. React 19 remains a thin presentation and input layer.
@@ -169,7 +169,7 @@ Required CSS layer order (`frontend/src/styles/main.scss`):
 
 ## Persistence (`StorageEngine`)
 
-All SQL lives inside `dev.wod.storage`. On startup, enable `PRAGMA journal_mode=WAL;`, `PRAGMA foreign_keys=ON;`, and `PRAGMA busy_timeout=5000;`, then apply versioned migrations from `backend/src/main/resources/db/migrations/V1__init.sql`.
+All SQL lives inside `io.github.spechurkin.storage`. On startup, enable `PRAGMA journal_mode=WAL;`, `PRAGMA foreign_keys=ON;`, and `PRAGMA busy_timeout=5000;`, then apply versioned migrations from `backend/src/main/resources/db/migrations/V1__init.sql`.
 
 Planned `V1__init.sql` schema (SQLite / libSQL / Turso compatible):
 
