@@ -1,0 +1,474 @@
+{
+  "manifestVersion": 1,
+  "id": "vtm-revised",
+  "edition": "revised",
+  "gameLine": "vampire",
+  "titleKey": "systems.vtm_revised.title",
+  "skinId": "vtm-revised",
+  "rulesCalculatorId": "wod.v20.vampire",
+  "interopProfile": {
+    "vtmclSystemKey": "vampire_v3_revised",
+    "preserveUnknownFields": true
+  },
+  "limits": {
+    "defaultTraitMax": 5,
+    "generationScaledMax": true
+  },
+  "dictionaries": {
+    "archetypes": [
+      "architect",
+      "autocrat",
+      "bon_vivant",
+      "bravo",
+      "caregiver",
+      "celebrant",
+      "child",
+      "competitor",
+      "conformist",
+      "conniver",
+      "curmudgeon",
+      "deviant",
+      "director",
+      "enigma",
+      "fanatic",
+      "gallant",
+      "guru",
+      "idealist",
+      "jester",
+      "judge",
+      "loner",
+      "martyr",
+      "masochist",
+      "monster",
+      "pedagogue",
+      "penitent",
+      "perfectionist",
+      "rebel",
+      "rogue",
+      "scientist",
+      "soldier",
+      "survivor",
+      "thrill_seeker",
+      "traditionalist",
+      "trickster",
+      "visionary"
+    ],
+    "vtm_v20_clans": [
+      "assamite",
+      "brujah",
+      "followers_of_set",
+      "gangrel",
+      "giovanni",
+      "lasombra",
+      "malkavian",
+      "nosferatu",
+      "ravnos",
+      "toreador",
+      "tremere",
+      "tzimisce",
+      "ventrue",
+      "caitiff"
+    ],
+    "vtm_v20_disciplines": [
+      "animalism",
+      "auspex",
+      "celerity",
+      "chimerstry",
+      "dementation",
+      "dominate",
+      "fortitude",
+      "necromancy",
+      "obfuscate",
+      "obtenebration",
+      "potence",
+      "presence",
+      "protean",
+      "quietus",
+      "serpentis",
+      "thaumaturgy",
+      "vicissitude"
+    ],
+    "vtm_v20_backgrounds": [
+      "allies",
+      "alternate_identity",
+      "anarch_information_exchange",
+      "anarch_status",
+      "armory",
+      "black_hand_membership",
+      "blasphemous_shrine",
+      "communal_haven",
+      "communal_haven_luxury",
+      "communal_haven_size",
+      "communal_haven_security",
+      "contacts",
+      "cult",
+      "domain",
+      "domain_size",
+      "domain_security",
+      "fame",
+      "generation",
+      "herd",
+      "influence",
+      "memento_de_morte",
+      "mentor",
+      "resources",
+      "retainers",
+      "rituals",
+      "spirit_slaves",
+      "status",
+      "status_camarilla",
+      "status_sabbat"
+    ]
+  },
+  "creationRules": {
+    "attributePriorities": [
+      7,
+      5,
+      3
+    ],
+    "abilityPriorities": [
+      13,
+      9,
+      5
+    ],
+    "baseAttributeValue": 1,
+    "initialAbilityCap": 3,
+    "earlySpecialtyAbilities": [
+      "expression",
+      "crafts",
+      "performance",
+      "academics",
+      "law",
+      "science"
+    ],
+    "requiredSpecialtyAbilities": [
+      "crafts",
+      "performance"
+    ],
+    "generationBackgroundAliases": [
+      "Generation",
+      "Поколение"
+    ],
+    "freebiePoints": 15,
+    "maxFlawBonus": 7,
+    "pools": {
+      "disciplines": 3,
+      "backgrounds": 5,
+      "virtues": 7
+    },
+    "freebieCosts": {
+      "attribute": 5,
+      "ability": 2,
+      "discipline": 7,
+      "background": 1,
+      "virtue": 2,
+      "humanity": 1,
+      "willpower": 1
+    },
+    "xpCosts": {
+      "attribute": {
+        "formula": "current * 4"
+      },
+      "ability": {
+        "new": 3,
+        "formula": "current * 2"
+      },
+      "clanDiscipline": {
+        "new": 10,
+        "formula": "current * 5"
+      },
+      "otherDiscipline": {
+        "new": 10,
+        "formula": "current * 7"
+      },
+      "caitiffDiscipline": {
+        "new": 10,
+        "formula": "current * 6"
+      },
+      "secondaryPath": {
+        "new": 7,
+        "formula": "current * 4"
+      },
+      "virtue": {
+        "formula": "current * 2"
+      },
+      "humanity": {
+        "formula": "current * 2"
+      },
+      "willpower": {
+        "formula": "current * 1"
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "header_meta",
+      "layout": "grid-3",
+      "titleKey": "sheet.sections.meta",
+      "fields": [
+        {
+          "id": "name",
+          "type": "text",
+          "labelKey": "sheet.fields.name",
+          "vtmclPath": "name"
+        },
+        {
+          "id": "player",
+          "type": "text",
+          "labelKey": "sheet.fields.player",
+          "vtmclPath": "player"
+        },
+        {
+          "id": "chronicle",
+          "type": "text",
+          "labelKey": "sheet.fields.chronicle",
+          "vtmclPath": "chronicle"
+        },
+        {
+          "id": "nature",
+          "type": "combobox",
+          "labelKey": "sheet.fields.nature",
+          "dictionaryRef": "archetypes",
+          "vtmclPath": "nature"
+        },
+        {
+          "id": "demeanor",
+          "type": "combobox",
+          "labelKey": "sheet.fields.demeanor",
+          "dictionaryRef": "archetypes",
+          "vtmclPath": "demeanor"
+        },
+        {
+          "id": "concept",
+          "type": "text",
+          "labelKey": "sheet.fields.concept",
+          "vtmclPath": "concept"
+        },
+        {
+          "id": "clan",
+          "type": "combobox",
+          "labelKey": "sheet.fields.clan",
+          "dictionaryRef": "vtm_v20_clans",
+          "vtmclPath": "clan"
+        },
+        {
+          "id": "generation",
+          "type": "select_number",
+          "labelKey": "sheet.fields.generation",
+          "min": 4,
+          "max": 15,
+          "default": 13,
+          "vtmclPath": "generation"
+        },
+        {
+          "id": "sire",
+          "type": "text",
+          "labelKey": "sheet.fields.sire",
+          "vtmclPath": "sire"
+        }
+      ]
+    },
+    {
+      "id": "attributes",
+      "layout": "columns-3",
+      "titleKey": "sheet.sections.attributes",
+      "groups": [
+        {
+          "id": "physical",
+          "titleKey": "sheet.groups.physical",
+          "itemType": "dot_trait",
+          "min": 1,
+          "max": 5,
+          "supportsSpecialty": true,
+          "items": [
+            "strength",
+            "dexterity",
+            "stamina"
+          ]
+        },
+        {
+          "id": "social",
+          "titleKey": "sheet.groups.social",
+          "itemType": "dot_trait",
+          "min": 1,
+          "max": 5,
+          "supportsSpecialty": true,
+          "items": [
+            "charisma",
+            "manipulation",
+            "appearance"
+          ]
+        },
+        {
+          "id": "mental",
+          "titleKey": "sheet.groups.mental",
+          "itemType": "dot_trait",
+          "min": 1,
+          "max": 5,
+          "supportsSpecialty": true,
+          "items": [
+            "perception",
+            "intelligence",
+            "wits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abilities",
+      "layout": "columns-3",
+      "titleKey": "sheet.sections.abilities",
+      "groups": [
+        {
+          "id": "talents",
+          "titleKey": "sheet.groups.talents",
+          "itemType": "dot_trait",
+          "min": 0,
+          "max": 5,
+          "supportsSpecialty": true,
+          "allowCustomEntries": true,
+          "items": [
+            "alertness",
+            "athletics",
+            "brawl",
+            "dodge",
+            "empathy",
+            "expression",
+            "intimidation",
+            "leadership",
+            "streetwise",
+            "subterfuge"
+          ]
+        },
+        {
+          "id": "skills",
+          "titleKey": "sheet.groups.skills",
+          "itemType": "dot_trait",
+          "min": 0,
+          "max": 5,
+          "supportsSpecialty": true,
+          "allowCustomEntries": true,
+          "items": [
+            "animal_ken",
+            "crafts",
+            "drive",
+            "etiquette",
+            "firearms",
+            "melee",
+            "performance",
+            "security",
+            "stealth",
+            "survival"
+          ]
+        },
+        {
+          "id": "knowledges",
+          "titleKey": "sheet.groups.knowledges",
+          "itemType": "dot_trait",
+          "min": 0,
+          "max": 5,
+          "supportsSpecialty": true,
+          "allowCustomEntries": true,
+          "items": [
+            "academics",
+            "computer",
+            "finance",
+            "investigation",
+            "law",
+            "linguistics",
+            "medicine",
+            "occult",
+            "politics",
+            "science"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advantages",
+      "layout": "columns-3",
+      "titleKey": "sheet.sections.advantages",
+      "groups": [
+        {
+          "id": "disciplines",
+          "titleKey": "sheet.groups.disciplines",
+          "itemType": "dynamic_dot_list",
+          "min": 0,
+          "max": 5,
+          "dictionaryRef": "vtm_v20_disciplines"
+        },
+        {
+          "id": "backgrounds",
+          "titleKey": "sheet.groups.backgrounds",
+          "itemType": "dynamic_dot_list",
+          "min": 0,
+          "max": 5,
+          "dictionaryRef": "vtm_v20_backgrounds"
+        },
+        {
+          "id": "virtues",
+          "titleKey": "sheet.groups.virtues",
+          "itemType": "dot_trait",
+          "min": 1,
+          "max": 5,
+          "items": [
+            "conscience",
+            "self_control",
+            "courage"
+          ],
+          "allowAlternateNames": true
+        }
+      ]
+    },
+    {
+      "id": "status_tracks",
+      "layout": "columns-3",
+      "titleKey": "sheet.sections.status",
+      "fields": [
+        {
+          "id": "merits_flaws",
+          "type": "costed_list",
+          "labelKey": "sheet.fields.merits_flaws"
+        },
+        {
+          "id": "humanity_path",
+          "type": "named_dot_track",
+          "labelKey": "sheet.fields.humanity",
+          "max": 10,
+          "bearingSupport": true
+        },
+        {
+          "id": "willpower",
+          "type": "dual_track",
+          "labelKey": "sheet.fields.willpower",
+          "permanentMax": 10,
+          "temporaryMax": 10
+        },
+        {
+          "id": "blood_pool",
+          "type": "box_pool",
+          "labelKey": "sheet.fields.blood_pool",
+          "maxFromRule": "bloodPoolByGeneration",
+          "perTurnFromRule": "bloodPerTurnByGeneration"
+        },
+        {
+          "id": "health",
+          "type": "health_track",
+          "labelKey": "sheet.fields.health",
+          "states": [
+            "none",
+            "bashing",
+            "lethal",
+            "aggravated"
+          ]
+        },
+        {
+          "id": "experience",
+          "type": "number",
+          "labelKey": "sheet.fields.experience",
+          "min": 0
+        }
+      ]
+    }
+  ]
+}

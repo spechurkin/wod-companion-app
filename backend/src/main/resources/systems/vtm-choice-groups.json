@@ -1,0 +1,3002 @@
+{
+  "disciplines": [
+    {
+      "en": "Animalism",
+      "ru": "Анимализм"
+    },
+    {
+      "en": "Assamite Sorcery",
+      "ru": "Чародейство Ассамитов",
+      "group": {
+        "en": "Bloodline disciplines",
+        "ru": "Ассамиты"
+      }
+    },
+    {
+      "en": "Auspex",
+      "ru": "Ясновидение"
+    },
+    {
+      "en": "Bardo",
+      "ru": "Бардо",
+      "group": {
+        "en": "Children of Osiris",
+        "ru": "Дети Осириса"
+      }
+    },
+    {
+      "en": "Celerity",
+      "ru": "Стремительность"
+    },
+    {
+      "en": "Chimerstry",
+      "ru": "Фантасмагория"
+    },
+    {
+      "en": "Daimonion",
+      "ru": "Демонион",
+      "group": {
+        "en": "Baali",
+        "ru": "Баали"
+      }
+    },
+    {
+      "en": "Dementation",
+      "ru": "Помешательство"
+    },
+    {
+      "en": "Dominate",
+      "ru": "Доминирование"
+    },
+    {
+      "en": "Fortitude",
+      "ru": "Стойкость"
+    },
+    {
+      "en": "Flight",
+      "ru": "Полёт",
+      "group": {
+        "en": "Gargoyles",
+        "ru": "Горгульи"
+      }
+    },
+    {
+      "en": "Koldunic Sorcery",
+      "ru": "Колдовство",
+      "group": {
+        "en": "Tzimisce",
+        "ru": "Цимисхи"
+      }
+    },
+    {
+      "en": "Melpominee",
+      "ru": "Мельпомения",
+      "group": {
+        "en": "Daughters of Cacophony",
+        "ru": "Дочери Какофонии"
+      }
+    },
+    {
+      "en": "Mytherceria",
+      "ru": "Мистификация",
+      "group": {
+        "en": "Kiasyd",
+        "ru": "Киасиды"
+      }
+    },
+    {
+      "en": "Necromancy",
+      "ru": "Некромантия"
+    },
+    {
+      "en": "Obeah",
+      "ru": "Обеа",
+      "group": {
+        "en": "Salubri",
+        "ru": "Салюбри"
+      }
+    },
+    {
+      "en": "Obfuscate",
+      "ru": "Сокрытие"
+    },
+    {
+      "en": "Obtenebration",
+      "ru": "Затмение"
+    },
+    {
+      "en": "Ogham",
+      "ru": "Огам",
+      "group": {
+        "en": "Lhiannan",
+        "ru": "Лианнан"
+      }
+    },
+    {
+      "en": "Potence",
+      "ru": "Мощь"
+    },
+    {
+      "en": "Presence",
+      "ru": "Величие"
+    },
+    {
+      "en": "Protean",
+      "ru": "Метаморфозы"
+    },
+    {
+      "en": "Quietus",
+      "ru": "Упокоение"
+    },
+    {
+      "en": "Sanguinus",
+      "ru": "Сангвинус",
+      "group": {
+        "en": "Blood Brothers",
+        "ru": "Кровные Братья"
+      }
+    },
+    {
+      "en": "Serpentis",
+      "ru": "Серпентис"
+    },
+    {
+      "en": "Spiritus",
+      "ru": "Спиритус",
+      "group": {
+        "en": "Ahrimanes",
+        "ru": "Ангра-Майнью"
+      }
+    },
+    {
+      "en": "Temporis",
+      "ru": "Темпорис",
+      "group": {
+        "en": "True Brujah",
+        "ru": "Истинные Бруха"
+      }
+    },
+    {
+      "en": "Thanatosis",
+      "ru": "Танатозис",
+      "group": {
+        "en": "Samedi",
+        "ru": "Самеди"
+      }
+    },
+    {
+      "en": "Thaumaturgy",
+      "ru": "Тауматургия"
+    },
+    {
+      "en": "Valeren",
+      "ru": "Валерен",
+      "group": {
+        "en": "Salubri",
+        "ru": "Салюбри"
+      }
+    },
+    {
+      "en": "Vicissitude",
+      "ru": "Преображение"
+    },
+    {
+      "en": "Visceratika",
+      "ru": "Висцератика",
+      "group": {
+        "en": "Gargoyles",
+        "ru": "Горгульи"
+      }
+    }
+  ],
+  "merits": [
+    {
+      "name": "Высокая цена",
+      "group": {
+        "en": "Baali",
+        "ru": "Баали"
+      },
+      "en": "The High Price"
+    },
+    {
+      "name": "Просто ждать",
+      "group": {
+        "en": "Baali",
+        "ru": "Баали"
+      },
+      "en": "Simply Waiting"
+    },
+    {
+      "name": "Хоровая подготовка",
+      "group": {
+        "en": "Daughters of Cacophony",
+        "ru": "Дочери Какофонии"
+      },
+      "en": "Chorus Trained"
+    },
+    {
+      "name": "Инстинкт Фуги",
+      "group": {
+        "en": "Daughters of Cacophony",
+        "ru": "Дочери Какофонии"
+      },
+      "en": "Fugue Instinct"
+    },
+    {
+      "name": "Мертвенная неподвижность",
+      "group": {
+        "en": "Gargoyles",
+        "ru": "Горгульи"
+      },
+      "en": "Stillness of Death"
+    },
+    {
+      "name": "Тяжёлая рука",
+      "group": {
+        "en": "Gargoyles",
+        "ru": "Горгульи"
+      },
+      "en": "Heavy Hands"
+    },
+    {
+      "name": "Ученик Лазаря / Иафета",
+      "group": {
+        "en": "Harbingers of Skulls",
+        "ru": "Предвестники Черепов"
+      },
+      "en": "Disciple of Lazarus / Japheth"
+    },
+    {
+      "name": "Крещение Стиксом",
+      "group": {
+        "en": "Harbingers of Skulls",
+        "ru": "Предвестники Черепов"
+      },
+      "en": "Styx Baptism"
+    },
+    {
+      "name": "Полужизнь",
+      "group": {
+        "en": "Harbingers of Skulls",
+        "ru": "Предвестники Черепов"
+      },
+      "en": "Half-Life"
+    },
+    {
+      "name": "Ценная коллекция",
+      "group": {
+        "en": "Kiasyd",
+        "ru": "Киасиды"
+      },
+      "en": "Prized Collection"
+    },
+    {
+      "name": "Чуждое совершенство",
+      "group": {
+        "en": "Kiasyd",
+        "ru": "Киасиды"
+      },
+      "en": "Alien Perfection"
+    },
+    {
+      "name": "Паранормальная связь",
+      "group": {
+        "en": "Kiasyd",
+        "ru": "Киасиды"
+      },
+      "en": "Paranormal Link"
+    },
+    {
+      "name": "Фарфоровая кожа",
+      "group": {
+        "en": "Kiasyd",
+        "ru": "Киасиды"
+      },
+      "en": "Skin of Porcelain"
+    },
+    {
+      "name": "Мутация витэ",
+      "group": {
+        "en": "Kiasyd",
+        "ru": "Киасиды"
+      },
+      "en": "Vitae Mutation"
+    },
+    {
+      "name": "Особая острота",
+      "group": {
+        "en": "Nagaraja",
+        "ru": "Нагараджа"
+      },
+      "en": "Extra Sharp"
+    },
+    {
+      "name": "Быстрый едок",
+      "group": {
+        "en": "Nagaraja",
+        "ru": "Нагараджа"
+      },
+      "en": "Speed Eater"
+    },
+    {
+      "name": "Росомаший аппетит",
+      "group": {
+        "en": "Nagaraja",
+        "ru": "Нагараджа"
+      },
+      "en": "Wolverine’s Palate"
+    },
+    {
+      "name": "Запах чужака",
+      "group": {
+        "en": "Salubri",
+        "ru": "Салюбри"
+      },
+      "en": "Scent of the Other"
+    },
+    {
+      "name": "Зрение за гранью зрения",
+      "group": {
+        "en": "Salubri",
+        "ru": "Салюбри"
+      },
+      "en": "Sight Beyond Sight"
+    },
+    {
+      "name": "Сердце воина",
+      "group": {
+        "en": "Salubri",
+        "ru": "Салюбри"
+      },
+      "en": "Warrior’s Heart"
+    },
+    {
+      "name": "Хватка смерти",
+      "group": {
+        "en": "Samedi",
+        "ru": "Самеди"
+      },
+      "en": "Death Grip"
+    },
+    {
+      "name": "Сшиватель",
+      "group": {
+        "en": "Samedi",
+        "ru": "Самеди"
+      },
+      "en": "Stitcher"
+    },
+    {
+      "name": "Передовые технологии",
+      "group": {
+        "en": "True Brujah",
+        "ru": "Истинные Бруха"
+      },
+      "en": "Advanced Tech"
+    },
+    {
+      "name": "Фаталист",
+      "group": {
+        "en": "True Brujah",
+        "ru": "Истинные Бруха"
+      },
+      "en": "Fatalist"
+    },
+    {
+      "name": "Истинная Стремительность",
+      "group": {
+        "en": "True Brujah",
+        "ru": "Истинные Бруха"
+      },
+      "en": "True Celerity"
+    },
+    {
+      "name": "Союзник в другой фракции",
+      "group": {
+        "en": "Assamites",
+        "ru": "Ассамиты"
+      },
+      "en": "Sectarian Ally"
+    },
+    {
+      "name": "Тысячеметровый убийца",
+      "group": {
+        "en": "Assamites",
+        "ru": "Ассамиты"
+      },
+      "en": "Thousand Meter Killer"
+    },
+    {
+      "name": "Средоточие ярости",
+      "group": {
+        "en": "Brujah",
+        "ru": "Бруха"
+      },
+      "en": "Fury’s Focus"
+    },
+    {
+      "name": "Динамичная натура",
+      "group": {
+        "en": "Brujah",
+        "ru": "Бруха"
+      },
+      "en": "Dynamic Personality"
+    },
+    {
+      "name": "Знаток",
+      "group": {
+        "en": "Ventrue",
+        "ru": "Вентру"
+      },
+      "en": "Connoisseur"
+    },
+    {
+      "name": "Благословение святого Густава",
+      "group": {
+        "en": "Ventrue",
+        "ru": "Вентру"
+      },
+      "en": "Blessed by St. Gustav"
+    },
+    {
+      "name": "Разум улья",
+      "group": {
+        "en": "Gangrel",
+        "ru": "Гангрелы"
+      },
+      "en": "Hive-Minded"
+    },
+    {
+      "name": "Скальд",
+      "group": {
+        "en": "Gangrel",
+        "ru": "Гангрелы"
+      },
+      "en": "Skald"
+    },
+    {
+      "name": "Малая метка Зверя",
+      "group": {
+        "en": "Gangrel",
+        "ru": "Гангрелы"
+      },
+      "en": "Lesser Mark of the Beast"
+    },
+    {
+      "name": "Смена тотема",
+      "group": {
+        "en": "Gangrel",
+        "ru": "Гангрелы"
+      },
+      "en": "Totemic Change"
+    },
+    {
+      "name": "Каннибал",
+      "group": {
+        "en": "Giovanni",
+        "ru": "Джованни"
+      },
+      "en": "Cannibal"
+    },
+    {
+      "name": "Сопротивление единокровию",
+      "group": {
+        "en": "Giovanni",
+        "ru": "Джованни"
+      },
+      "en": "Consanguineous Resistance"
+    },
+    {
+      "name": "Мортуарио",
+      "group": {
+        "en": "Giovanni",
+        "ru": "Джованни"
+      },
+      "en": "Mortuario"
+    },
+    {
+      "name": "Неприятие крови",
+      "group": {
+        "en": "Giovanni",
+        "ru": "Джованни"
+      },
+      "en": "Sanguine Incongruity"
+    },
+    {
+      "name": "Глаза тени",
+      "group": {
+        "en": "Lasombra",
+        "ru": "Ласомбра"
+      },
+      "en": "Eyes of Shadow"
+    },
+    {
+      "name": "Фаворит Двора",
+      "group": {
+        "en": "Lasombra",
+        "ru": "Ласомбра"
+      },
+      "en": "Court Favorite"
+    },
+    {
+      "name": "Зов моря",
+      "group": {
+        "en": "Lasombra",
+        "ru": "Ласомбра"
+      },
+      "en": "Call of the Sea"
+    },
+    {
+      "name": "Серьёзные ребята",
+      "group": {
+        "en": "Lasombra",
+        "ru": "Ласомбра"
+      },
+      "en": "Bigger Boys Came"
+    },
+    {
+      "name": "Управляемое ночное зрение",
+      "group": {
+        "en": "Lasombra",
+        "ru": "Ласомбра"
+      },
+      "en": "Controllable Night Sight"
+    },
+    {
+      "name": "Тайный схрон",
+      "group": {
+        "en": "Lasombra",
+        "ru": "Ласомбра"
+      },
+      "en": "Secret Stash"
+    },
+    {
+      "name": "Ореол власти",
+      "group": {
+        "en": "Lasombra",
+        "ru": "Ласомбра"
+      },
+      "en": "Aura of Command"
+    },
+    {
+      "name": "Долгосрочное планирование",
+      "group": {
+        "en": "Lasombra",
+        "ru": "Ласомбра"
+      },
+      "en": "Long-Term Planning"
+    },
+    {
+      "name": "Король или Королева тени",
+      "group": {
+        "en": "Lasombra",
+        "ru": "Ласомбра"
+      },
+      "en": "King or Queen of Shadow"
+    },
+    {
+      "name": "Длань Бога",
+      "group": {
+        "en": "Lasombra",
+        "ru": "Ласомбра"
+      },
+      "en": "Instrument of God"
+    },
+    {
+      "name": "Нечёткая аура",
+      "group": {
+        "en": "Malkavians",
+        "ru": "Малкавиане"
+      },
+      "en": "Distracting Aura"
+    },
+    {
+      "name": "Пророческие сны",
+      "group": {
+        "en": "Malkavians",
+        "ru": "Малкавиане"
+      },
+      "en": "Prophetic Dreams"
+    },
+    {
+      "name": "Холодное чтение",
+      "group": {
+        "en": "Malkavians",
+        "ru": "Малкавиане"
+      },
+      "en": "Cold Read"
+    },
+    {
+      "name": "Длинные пальцы",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Long Fingers"
+    },
+    {
+      "name": "Дурная кровь",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Foul Blood"
+    },
+    {
+      "name": "Конечности ящерицы",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Lizard Limbs"
+    },
+    {
+      "name": "Рыбообразный",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Piscine"
+    },
+    {
+      "name": "Скользкий",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Slimy"
+    },
+    {
+      "name": "Чудовищная пасть",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Monstrous Maw"
+    },
+    {
+      "name": "Нерестилище",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Spawning Pool"
+    },
+    {
+      "name": "Туннельная крыса",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Tunnel Rat"
+    },
+    {
+      "name": "Скрытый сон",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Sleep Unseen"
+    },
+    {
+      "name": "Толстая шкура",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Tough Hide"
+    },
+    {
+      "name": "Неверное отражение",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "False Reflection"
+    },
+    {
+      "name": "Перепонки",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Patagia"
+    },
+    {
+      "name": "Потрёпанный вид",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Rugged Bad Looks"
+    },
+    {
+      "name": "Невосприимчивость к наркотикам",
+      "group": {
+        "en": "Followers of Set",
+        "ru": "Последователи Сета"
+      },
+      "en": "Drug Resistance"
+    },
+    {
+      "name": "Вызывающая привыкание кровь",
+      "group": {
+        "en": "Followers of Set",
+        "ru": "Последователи Сета"
+      },
+      "en": "Addictive Blood"
+    },
+    {
+      "name": "Сетит-посвящённый",
+      "group": {
+        "en": "Followers of Set",
+        "ru": "Последователи Сета"
+      },
+      "en": "Setite Initiate"
+    },
+    {
+      "name": "Антитоксин в крови",
+      "group": {
+        "en": "Ravnos",
+        "ru": "Равнос"
+      },
+      "en": "Antitoxin Blood"
+    },
+    {
+      "name": "Безмолвная преданность",
+      "group": {
+        "en": "Ravnos",
+        "ru": "Равнос"
+      },
+      "en": "Mute Devotion"
+    },
+    {
+      "name": "Брахман",
+      "group": {
+        "en": "Ravnos",
+        "ru": "Равнос"
+      },
+      "en": "Brahmin"
+    },
+    {
+      "name": "Вайшья",
+      "group": {
+        "en": "Ravnos",
+        "ru": "Равнос"
+      },
+      "en": "Vaishya"
+    },
+    {
+      "name": "Кшатрий",
+      "group": {
+        "en": "Ravnos",
+        "ru": "Равнос"
+      },
+      "en": "Kshatriya"
+    },
+    {
+      "name": "Ловкость рук",
+      "group": {
+        "en": "Ravnos",
+        "ru": "Равнос"
+      },
+      "en": "Legerdemain"
+    },
+    {
+      "name": "Дружелюбные зверьки",
+      "group": {
+        "en": "Ravnos",
+        "ru": "Равнос"
+      },
+      "en": "Critters"
+    },
+    {
+      "name": "Огрубевшее сердце",
+      "group": {
+        "en": "Ravnos",
+        "ru": "Равнос"
+      },
+      "en": "Heart of Needles"
+    },
+    {
+      "name": "Неизменность",
+      "group": {
+        "en": "Toreador",
+        "ru": "Тореадор"
+      },
+      "en": "Indelible"
+    },
+    {
+      "name": "Впечатляющее самообладание",
+      "group": {
+        "en": "Toreador",
+        "ru": "Тореадор"
+      },
+      "en": "Impressive Restraint"
+    },
+    {
+      "name": "Мастер Маскарада",
+      "group": {
+        "en": "Toreador",
+        "ru": "Тореадор"
+      },
+      "en": "Master of the Masquerade"
+    },
+    {
+      "name": "Медленная деградация",
+      "group": {
+        "en": "Toreador",
+        "ru": "Тореадор"
+      },
+      "en": "Slowed Degeneration"
+    },
+    {
+      "name": "Становление без чаши",
+      "group": {
+        "en": "Tremere",
+        "ru": "Тремер"
+      },
+      "en": "Embraced without the Cup"
+    },
+    {
+      "name": "Член тайного общества",
+      "group": {
+        "en": "Tremere",
+        "ru": "Тремер"
+      },
+      "en": "Secret Society Member"
+    },
+    {
+      "name": "Ключи от библиотеки",
+      "group": {
+        "en": "Tremere",
+        "ru": "Тремер"
+      },
+      "en": "Keys to the Library"
+    },
+    {
+      "name": "Внешнее убежище",
+      "group": {
+        "en": "Tremere",
+        "ru": "Тремер"
+      },
+      "en": "Outside Haven"
+    },
+    {
+      "name": "Антитрибу без метки",
+      "group": {
+        "en": "Tremere",
+        "ru": "Тремер"
+      },
+      "en": "Unmarked Antitribu"
+    },
+    {
+      "name": "Интендант",
+      "group": {
+        "en": "Tremere",
+        "ru": "Тремер"
+      },
+      "en": "Quartermaster"
+    },
+    {
+      "name": "Биолюминесценция",
+      "group": {
+        "en": "Tzimisce",
+        "ru": "Цимисхи"
+      },
+      "en": "Bioluminescence"
+    },
+    {
+      "name": "Терпимость к боли",
+      "group": {
+        "en": "Tzimisce",
+        "ru": "Цимисхи"
+      },
+      "en": "Pain Tolerance"
+    },
+    {
+      "name": "Дисциплины ревенантов",
+      "group": {
+        "en": "Tzimisce",
+        "ru": "Цимисхи"
+      },
+      "en": "Revenant Disciplines"
+    },
+    {
+      "name": "Темперамент Дракона",
+      "group": {
+        "en": "Tzimisce",
+        "ru": "Цимисхи"
+      },
+      "en": "Dracon’s Temperament"
+    },
+    {
+      "name": "Связь с убежищем",
+      "group": {
+        "en": "Tzimisce",
+        "ru": "Цимисхи"
+      },
+      "en": "Haven Affinity"
+    },
+    {
+      "name": "Прометеева глина",
+      "group": {
+        "en": "Tzimisce",
+        "ru": "Цимисхи"
+      },
+      "en": "Promethean Clay"
+    },
+    {
+      "name": "Личный Маскарад",
+      "group": {
+        "en": "Caitiff",
+        "ru": "Каитиф"
+      },
+      "en": "Personal Masquerade"
+    },
+    {
+      "name": "Миротворец",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Peacemaker"
+    },
+    {
+      "name": "Почётная нашивка",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Prized Patch"
+    },
+    {
+      "name": "Трибуна",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Soapbox"
+    },
+    {
+      "name": "Щедрый покровитель",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Sugar Daddy"
+    },
+    {
+      "name": "Амбидекстр",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Ambidextrous"
+    },
+    {
+      "name": "Железное нутро",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Eat Food"
+    },
+    {
+      "name": "Знакомое лицо",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Friendly Face"
+    },
+    {
+      "name": "Кошачья грация",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Catlike Balance"
+    },
+    {
+      "name": "Мордоворот",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Bruiser"
+    },
+    {
+      "name": "Ранняя пташка",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Early Riser"
+    },
+    {
+      "name": "Чуткое восприятие",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Acute Sense"
+    },
+    {
+      "name": "Здоровый вид",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Blush of Health"
+    },
+    {
+      "name": "Чарующий голос",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Enchanting Voice"
+    },
+    {
+      "name": "Каскадёр",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Daredevil"
+    },
+    {
+      "name": "Эффективное пищеварение",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Efficient Digestion"
+    },
+    {
+      "name": "Гигант",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Huge Size"
+    },
+    {
+      "name": "Здравый смысл",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Common Sense"
+    },
+    {
+      "name": "Концентрация",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Concentration"
+    },
+    {
+      "name": "Полезная информация",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Useful Knowledge"
+    },
+    {
+      "name": "Рефлексия",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Introspection"
+    },
+    {
+      "name": "Холодная логика",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Coldly Logical"
+    },
+    {
+      "name": "Чувство времени",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Time Sense"
+    },
+    {
+      "name": "Язык",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Language"
+    },
+    {
+      "name": "Кодекс чести",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Code of Honor"
+    },
+    {
+      "name": "Компьютерщик",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Computer Aptitude"
+    },
+    {
+      "name": "Полиглот",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Natural Linguist"
+    },
+    {
+      "name": "Чуткий сон",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Light Sleeper"
+    },
+    {
+      "name": "Эйдетическая память",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Eidetic Memory"
+    },
+    {
+      "name": "Железная воля",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Iron Will"
+    },
+    {
+      "name": "Предрасположенность",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Precocious"
+    },
+    {
+      "name": "Спокойный",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Calm Heart"
+    },
+    {
+      "name": "Безобидный",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Harmless"
+    },
+    {
+      "name": "Бывший гуль",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Former Ghoul"
+    },
+    {
+      "name": "Влиятельный сир",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Prestigious Sire"
+    },
+    {
+      "name": "Громкое имя",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Rep"
+    },
+    {
+      "name": "Завсегдатай Элизиума",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Elysium Regular"
+    },
+    {
+      "name": "Знаток Шабаша",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Sabbat Survivor"
+    },
+    {
+      "name": "Прирождённый лидер",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Natural Leader"
+    },
+    {
+      "name": "Протеже",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Protege"
+    },
+    {
+      "name": "Одолжение",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Boon"
+    },
+    {
+      "name": "Боевик",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Bullyboy"
+    },
+    {
+      "name": "Бывалый путешественник",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Open Road"
+    },
+    {
+      "name": "Друг законника",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Lawman's Friend"
+    },
+    {
+      "name": "Знаток врагов",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Scholar of Enemies"
+    },
+    {
+      "name": "Знаток иных",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Scholar of Others"
+    },
+    {
+      "name": "Святой",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Sanctity"
+    },
+    {
+      "name": "Старый друг",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Old Pal"
+    },
+    {
+      "name": "Восходящая звезда",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Rising Star"
+    },
+    {
+      "name": "Знаток подземелий",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Friend of the Underground"
+    },
+    {
+      "name": "Крот",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Mole"
+    },
+    {
+      "name": "Друг клана",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Clan Friendship"
+    },
+    {
+      "name": "Друг Примогена / Епископа",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Primogen/Bishop Friendship"
+    },
+    {
+      "name": "Разорванные узы",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Broken Bond"
+    },
+    {
+      "name": "Друг животных",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Inoffensive to Animals"
+    },
+    {
+      "name": "Затворяющее касание",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Healing Touch"
+    },
+    {
+      "name": "Обманчивая аура",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Deceptive Aura"
+    },
+    {
+      "name": "Медиум",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Medium"
+    },
+    {
+      "name": "Сопротивляемость чарам",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Magic Resistance"
+    },
+    {
+      "name": "Дух-наставник",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Spirit Mentor"
+    },
+    {
+      "name": "Оракул",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Oracular Ability"
+    },
+    {
+      "name": "Счастливчик",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Lucky"
+    },
+    {
+      "name": "Таинство диаблери",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Hidden Diablerie"
+    },
+    {
+      "name": "Истинная любовь",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "True Love"
+    },
+    {
+      "name": "Дополнительная Дисциплина",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Additional Discipline"
+    },
+    {
+      "name": "Непокорный",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Unbondable"
+    },
+    {
+      "name": "Девять жизней",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Nine Lives"
+    },
+    {
+      "name": "Истинная Вера",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "True Faith"
+    },
+    {
+      "name": "Благосклонность трофейного клана",
+      "group": {
+        "en": "Alastors",
+        "ru": "Аласторы"
+      },
+      "en": "Trophy Allegiance"
+    }
+  ],
+  "flaws": [
+    {
+      "name": "Падальное присутствие",
+      "group": {
+        "en": "Baali",
+        "ru": "Баали"
+      },
+      "en": "Carrion Presence"
+    },
+    {
+      "name": "Тёмная аура",
+      "group": {
+        "en": "Baali",
+        "ru": "Баали"
+      },
+      "en": "Dark Aura"
+    },
+    {
+      "name": "Демоническая напасть",
+      "group": {
+        "en": "Baali",
+        "ru": "Баали"
+      },
+      "en": "Plague of Demons"
+    },
+    {
+      "name": "Будущая банши",
+      "group": {
+        "en": "Daughters of Cacophony",
+        "ru": "Дочери Какофонии"
+      },
+      "en": "Banshee-in-Waiting"
+    },
+    {
+      "name": "Каменный язык",
+      "group": {
+        "en": "Gargoyles",
+        "ru": "Горгульи"
+      },
+      "en": "Stone Tongue"
+    },
+    {
+      "name": "Слабость крови",
+      "group": {
+        "en": "Gargoyles",
+        "ru": "Горгульи"
+      },
+      "en": "Blood Weakness"
+    },
+    {
+      "name": "Несанкционированное Становление",
+      "group": {
+        "en": "Harbingers of Skulls",
+        "ru": "Предвестники Черепов"
+      },
+      "en": "Unsanctioned Embrace"
+    },
+    {
+      "name": "Отмеченный Тенью",
+      "group": {
+        "en": "Harbingers of Skulls",
+        "ru": "Предвестники Черепов"
+      },
+      "en": "Shadow Scarred"
+    },
+    {
+      "name": "Слабый желудок",
+      "group": {
+        "en": "Kiasyd",
+        "ru": "Киасиды"
+      },
+      "en": "Lightweight"
+    },
+    {
+      "name": "Неграмотный",
+      "group": {
+        "en": "Kiasyd",
+        "ru": "Киасиды"
+      },
+      "en": "Illiterate"
+    },
+    {
+      "name": "Утончённый вкус",
+      "group": {
+        "en": "Kiasyd",
+        "ru": "Киасиды"
+      },
+      "en": "Refined Palate"
+    },
+    {
+      "name": "Ужасная Мара",
+      "group": {
+        "en": "Kiasyd",
+        "ru": "Киасиды"
+      },
+      "en": "Dreadful Mara"
+    },
+    {
+      "name": "Огромная пасть",
+      "group": {
+        "en": "Nagaraja",
+        "ru": "Нагараджа"
+      },
+      "en": "The Largest Maw"
+    },
+    {
+      "name": "След из тел",
+      "group": {
+        "en": "Nagaraja",
+        "ru": "Нагараджа"
+      },
+      "en": "Body Trail"
+    },
+    {
+      "name": "Восьмой",
+      "group": {
+        "en": "Salubri",
+        "ru": "Салюбри"
+      },
+      "en": "The Eighth"
+    },
+    {
+      "name": "Неисчезающий третий глаз",
+      "group": {
+        "en": "Salubri",
+        "ru": "Салюбри"
+      },
+      "en": "Permanent Third Eye"
+    },
+    {
+      "name": "Хрупкое тело",
+      "group": {
+        "en": "Samedi",
+        "ru": "Самеди"
+      },
+      "en": "Brittle Body"
+    },
+    {
+      "name": "Отголоски смертной жизни",
+      "group": {
+        "en": "Samedi",
+        "ru": "Самеди"
+      },
+      "en": "Mortal Flashbacks"
+    },
+    {
+      "name": "Не в фазе",
+      "group": {
+        "en": "True Brujah",
+        "ru": "Истинные Бруха"
+      },
+      "en": "Out of Phase"
+    },
+    {
+      "name": "Изгнанник",
+      "group": {
+        "en": "Assamites",
+        "ru": "Ассамиты"
+      },
+      "en": "Outcast"
+    },
+    {
+      "name": "Многочисленные проклятия",
+      "group": {
+        "en": "Assamites",
+        "ru": "Ассамиты"
+      },
+      "en": "Multiple Curses"
+    },
+    {
+      "name": "Сломленный антитрибу",
+      "group": {
+        "en": "Assamites",
+        "ru": "Ассамиты"
+      },
+      "en": "Broken Antitribu"
+    },
+    {
+      "name": "Повадки хищника",
+      "group": {
+        "en": "Brujah",
+        "ru": "Бруха"
+      },
+      "en": "Obvious Predator"
+    },
+    {
+      "name": "Необычные предпочтения",
+      "group": {
+        "en": "Ventrue",
+        "ru": "Вентру"
+      },
+      "en": "Uncommon Vitae Preference"
+    },
+    {
+      "name": "Крыса в клетке",
+      "group": {
+        "en": "Gangrel",
+        "ru": "Гангрелы"
+      },
+      "en": "Rat in a Cage"
+    },
+    {
+      "name": "Член стаи",
+      "group": {
+        "en": "Gangrel",
+        "ru": "Гангрелы"
+      },
+      "en": "Member of the Pack"
+    },
+    {
+      "name": "Плод инбридинга",
+      "group": {
+        "en": "Giovanni",
+        "ru": "Джованни"
+      },
+      "en": "Inbred"
+    },
+    {
+      "name": "Идущий в тени",
+      "group": {
+        "en": "Giovanni",
+        "ru": "Джованни"
+      },
+      "en": "Shadow Walker"
+    },
+    {
+      "name": "Неуправляемое ночное зрение",
+      "group": {
+        "en": "Lasombra",
+        "ru": "Ласомбра"
+      },
+      "en": "Uncontrollable Night Sight"
+    },
+    {
+      "name": "Недостойный",
+      "group": {
+        "en": "Lasombra",
+        "ru": "Ласомбра"
+      },
+      "en": "Unproven"
+    },
+    {
+      "name": "Непослушный",
+      "group": {
+        "en": "Lasombra",
+        "ru": "Ласомбра"
+      },
+      "en": "Insubordinate"
+    },
+    {
+      "name": "Бумажный след",
+      "group": {
+        "en": "Malkavians",
+        "ru": "Малкавиане"
+      },
+      "en": "Paper Trail"
+    },
+    {
+      "name": "Стигматы",
+      "group": {
+        "en": "Malkavians",
+        "ru": "Малкавиане"
+      },
+      "en": "Stigmata"
+    },
+    {
+      "name": "Заразный",
+      "group": {
+        "en": "Malkavians",
+        "ru": "Малкавиане"
+      },
+      "en": "Infectious"
+    },
+    {
+      "name": "Сверхвосприимчивый",
+      "group": {
+        "en": "Malkavians",
+        "ru": "Малкавиане"
+      },
+      "en": "Overstimulated"
+    },
+    {
+      "name": "Мёртвый внутри",
+      "group": {
+        "en": "Malkavians",
+        "ru": "Малкавиане"
+      },
+      "en": "Dead Inside"
+    },
+    {
+      "name": "Вонь",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Stench"
+    },
+    {
+      "name": "Опасная тайна",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Dangerous Secret"
+    },
+    {
+      "name": "Потеря обоняния",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Anosmia"
+    },
+    {
+      "name": "Рассадник паразитов",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Parasitic Infestation"
+    },
+    {
+      "name": "Вражеский выводок",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Enemy Brood"
+    },
+    {
+      "name": "Зверьё",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Bestial"
+    },
+    {
+      "name": "Гниение",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Putrescent"
+    },
+    {
+      "name": "Бессвязная речь",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Incoherent"
+    },
+    {
+      "name": "Заражение",
+      "group": {
+        "en": "Nosferatu",
+        "ru": "Носферату"
+      },
+      "en": "Contagious"
+    },
+    {
+      "name": "Чешуя",
+      "group": {
+        "en": "Followers of Set",
+        "ru": "Последователи Сета"
+      },
+      "en": "Scales"
+    },
+    {
+      "name": "Раздвоенный язык",
+      "group": {
+        "en": "Followers of Set",
+        "ru": "Последователи Сета"
+      },
+      "en": "Forked Tongue"
+    },
+    {
+      "name": "Ядовитый укус",
+      "group": {
+        "en": "Followers of Set",
+        "ru": "Последователи Сета"
+      },
+      "en": "Venomous Bite"
+    },
+    {
+      "name": "Бессердечный",
+      "group": {
+        "en": "Followers of Set",
+        "ru": "Последователи Сета"
+      },
+      "en": "Heartless"
+    },
+    {
+      "name": "Аура Тифона",
+      "group": {
+        "en": "Followers of Set",
+        "ru": "Последователи Сета"
+      },
+      "en": "Aura of the Typhon"
+    },
+    {
+      "name": "Несовершенная реальность",
+      "group": {
+        "en": "Ravnos",
+        "ru": "Равнос"
+      },
+      "en": "Flawed Reality"
+    },
+    {
+      "name": "Чандала",
+      "group": {
+        "en": "Ravnos",
+        "ru": "Равнос"
+      },
+      "en": "Chandala"
+    },
+    {
+      "name": "Клятвопреступник",
+      "group": {
+        "en": "Ravnos",
+        "ru": "Равнос"
+      },
+      "en": "Oathbreaker"
+    },
+    {
+      "name": "Утраченная свадхарма",
+      "group": {
+        "en": "Ravnos",
+        "ru": "Равнос"
+      },
+      "en": "Lost Svadharma"
+    },
+    {
+      "name": "Художник-перфекционист",
+      "group": {
+        "en": "Toreador",
+        "ru": "Тореадор"
+      },
+      "en": "Tortured Artist"
+    },
+    {
+      "name": "Частная жизнь",
+      "group": {
+        "en": "Toreador",
+        "ru": "Тореадор"
+      },
+      "en": "Private Life"
+    },
+    {
+      "name": "Магическое проклятие",
+      "group": {
+        "en": "Tremere",
+        "ru": "Тремер"
+      },
+      "en": "Arcane Curse"
+    },
+    {
+      "name": "Затворник",
+      "group": {
+        "en": "Tremere",
+        "ru": "Тремер"
+      },
+      "en": "Cloistered"
+    },
+    {
+      "name": "Метка предателя",
+      "group": {
+        "en": "Tremere",
+        "ru": "Тремер"
+      },
+      "en": "Betrayer’s Mark"
+    },
+    {
+      "name": "Узы клана",
+      "group": {
+        "en": "Tremere",
+        "ru": "Тремер"
+      },
+      "en": "Bound to the Clan"
+    },
+    {
+      "name": "Кровь мага",
+      "group": {
+        "en": "Tremere",
+        "ru": "Тремер"
+      },
+      "en": "Mage Blood"
+    },
+    {
+      "name": "Неспособность к Тауматургии",
+      "group": {
+        "en": "Tremere",
+        "ru": "Тремер"
+      },
+      "en": "Thaumaturgically Inept"
+    },
+    {
+      "name": "Немигающий взгляд",
+      "group": {
+        "en": "Tzimisce",
+        "ru": "Цимисхи"
+      },
+      "en": "Unblinking"
+    },
+    {
+      "name": "Зависимость от земли предков",
+      "group": {
+        "en": "Tzimisce",
+        "ru": "Цимисхи"
+      },
+      "en": "Ancestral Soil Dependence"
+    },
+    {
+      "name": "Без лица",
+      "group": {
+        "en": "Tzimisce",
+        "ru": "Цимисхи"
+      },
+      "en": "Faceless"
+    },
+    {
+      "name": "Одержимость уединением",
+      "group": {
+        "en": "Tzimisce",
+        "ru": "Цимисхи"
+      },
+      "en": "Privacy Obsession"
+    },
+    {
+      "name": "Слабость ревенантов",
+      "group": {
+        "en": "Tzimisce",
+        "ru": "Цимисхи"
+      },
+      "en": "Revenant Weakness"
+    },
+    {
+      "name": "Поглощение",
+      "group": {
+        "en": "Tzimisce",
+        "ru": "Цимисхи"
+      },
+      "en": "Consumption"
+    },
+    {
+      "name": "Изъян клана",
+      "group": {
+        "en": "Caitiff",
+        "ru": "Каитиф"
+      },
+      "en": "Clan Weakness"
+    },
+    {
+      "name": "Невежество",
+      "group": {
+        "en": "Caitiff",
+        "ru": "Каитиф"
+      },
+      "en": "Ignorance"
+    },
+    {
+      "name": "Отсутствие клыков",
+      "group": {
+        "en": "Caitiff",
+        "ru": "Каитиф"
+      },
+      "en": "Fangless"
+    },
+    {
+      "name": "Булимия",
+      "group": {
+        "en": "Caitiff",
+        "ru": "Каитиф"
+      },
+      "en": "Bulimia"
+    },
+    {
+      "name": "Срок годности",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Expiration Date"
+    },
+    {
+      "name": "Белая ворона",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Black Sheep"
+    },
+    {
+      "name": "Коротышка",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Short"
+    },
+    {
+      "name": "Могильный запах",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Smell of the Grave"
+    },
+    {
+      "name": "Нервный тик",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Tic/Twitch"
+    },
+    {
+      "name": "Тугоухость",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Hard of Hearing"
+    },
+    {
+      "name": "Плохое зрение",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Bad Sight"
+    },
+    {
+      "name": "Четырнадцатое поколение",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Fourteenth Generation"
+    },
+    {
+      "name": "Уродство",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Disfigured"
+    },
+    {
+      "name": "Тупые клыки",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Dulled Bite"
+    },
+    {
+      "name": "Заразный укус",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Infectious Bite"
+    },
+    {
+      "name": "Одноглазый",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "One Eye"
+    },
+    {
+      "name": "Уязвимость к серебру",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Vulnerability to Silver"
+    },
+    {
+      "name": "Кровоточащая рана",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Open Wound"
+    },
+    {
+      "name": "Лень",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Lazy"
+    },
+    {
+      "name": "Медленное заживление",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Slow Healing"
+    },
+    {
+      "name": "Незаживающая рана",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Permanent Wound"
+    },
+    {
+      "name": "Пристрастие",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Addiction"
+    },
+    {
+      "name": "Ребёнок",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Child"
+    },
+    {
+      "name": "Светящиеся глаза",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Glowing Eyes"
+    },
+    {
+      "name": "Торчащие клыки",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Permanent Fangs"
+    },
+    {
+      "name": "Увечье",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Deformity"
+    },
+    {
+      "name": "Хромота",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Lame"
+    },
+    {
+      "name": "Чудовищная внешность",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Monstrous"
+    },
+    {
+      "name": "Глухота",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Deaf"
+    },
+    {
+      "name": "Немота",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Mute"
+    },
+    {
+      "name": "Пятнадцатое поколение",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Fifteenth Generation"
+    },
+    {
+      "name": "Разносчик заразы",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Disease Carrier"
+    },
+    {
+      "name": "Слабая кровь",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Thin Blood"
+    },
+    {
+      "name": "Бесплодная витэ",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Infertile Vitae"
+    },
+    {
+      "name": "Мёртвая плоть",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Flesh of the Corpse"
+    },
+    {
+      "name": "Слепота",
+      "group": {
+        "en": "Physical",
+        "ru": "Физические"
+      },
+      "en": "Blind"
+    },
+    {
+      "name": "Глубокий сон",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Deep Sleeper"
+    },
+    {
+      "name": "Дефект речи",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Speech Impediment"
+    },
+    {
+      "name": "Кошмары",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Nightmares"
+    },
+    {
+      "name": "Мягкосердечность",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Soft-Hearted"
+    },
+    {
+      "name": "Неблагонадёжность",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Unconvinced"
+    },
+    {
+      "name": "Нетерпеливость",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Impatient"
+    },
+    {
+      "name": "Разборчивость",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Prey Exclusion"
+    },
+    {
+      "name": "Робость",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Shy"
+    },
+    {
+      "name": "Амнезия",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Amnesia"
+    },
+    {
+      "name": "Вспыльчивость",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Short Fuse"
+    },
+    {
+      "name": "Жажда невинности",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Thirst for Innocence"
+    },
+    {
+      "name": "Жертва Маскарада",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Victim of the Masquerade"
+    },
+    {
+      "name": "Лунный психоз",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Lunacy"
+    },
+    {
+      "name": "Мстительность",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Vengeful"
+    },
+    {
+      "name": "Территориальность",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Territorial"
+    },
+    {
+      "name": "Фобия",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Phobia"
+    },
+    {
+      "name": "Ходячий стереотип",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Stereotype"
+    },
+    {
+      "name": "Слабоволие",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Weak-Willed"
+    },
+    {
+      "name": "Людоед",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Conspicuous Consumption"
+    },
+    {
+      "name": "Угрызения совести",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Guilt-Wracked"
+    },
+    {
+      "name": "Мучительные воспоминания",
+      "group": {
+        "en": "Mental",
+        "ru": "Ментальные"
+      },
+      "en": "Flashbacks"
+    },
+    {
+      "name": "Диссидент",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Sympathizer"
+    },
+    {
+      "name": "Досадная помеха",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Expendable"
+    },
+    {
+      "name": "Мрачная тайна",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Dark Secret"
+    },
+    {
+      "name": "Недопонимание",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Incomplete Understanding"
+    },
+    {
+      "name": "Отверженное дитя",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Sire's Resentment"
+    },
+    {
+      "name": "Пащенок",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "New Kid"
+    },
+    {
+      "name": "Презренный сир",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Infamous Sire"
+    },
+    {
+      "name": "Приезжий",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "New Arrival"
+    },
+    {
+      "name": "Потенциальный рекрут",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Recruitment Target"
+    },
+    {
+      "name": "Путаница",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Mistaken Identity"
+    },
+    {
+      "name": "Сорванный дебют",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Botched Presentation"
+    },
+    {
+      "name": "Тягостная обязанность",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Special Responsibility"
+    },
+    {
+      "name": "Враг",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Enemy"
+    },
+    {
+      "name": "Бремя неудачи",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Failure"
+    },
+    {
+      "name": "Бывший друг",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Old Flame"
+    },
+    {
+      "name": "Вассал",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Bound"
+    },
+    {
+      "name": "Мишень",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Hunted"
+    },
+    {
+      "name": "Нарушитель Маскарада",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Masquerade Breaker"
+    },
+    {
+      "name": "Спесь",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Uppity"
+    },
+    {
+      "name": "Списанное орудие",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Catspaw"
+    },
+    {
+      "name": "Ссора сиров",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Rival Sires"
+    },
+    {
+      "name": "Украденное дитя",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Escaped Target"
+    },
+    {
+      "name": "Бывший Принц",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Former Prince"
+    },
+    {
+      "name": "В постели с врагом",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Sleeping With the Enemy"
+    },
+    {
+      "name": "Доносчик",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Narc"
+    },
+    {
+      "name": "Загнанный зверь",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Hunted Like a Dog"
+    },
+    {
+      "name": "Паршивая овца",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Disgrace to the Blood"
+    },
+    {
+      "name": "Враг клана",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Clan Enmity"
+    },
+    {
+      "name": "Испытательный срок",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Probationary Sect Member"
+    },
+    {
+      "name": "Ненавистный сюзерен",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Loathsome Regnant"
+    },
+    {
+      "name": "Хапуга",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Overextended"
+    },
+    {
+      "name": "Цель Кровавой Охоты",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Blood Hunted"
+    },
+    {
+      "name": "Посмешище",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Laughingstock"
+    },
+    {
+      "name": "Красный Список",
+      "group": {
+        "en": "Social",
+        "ru": "Социальные"
+      },
+      "en": "Red List"
+    },
+    {
+      "name": "Леденящее касание",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Touch of Frost"
+    },
+    {
+      "name": "Отвращение к чесноку",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Repulsed by Garlic"
+    },
+    {
+      "name": "Отсутствие отражения",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Cast No Reflection"
+    },
+    {
+      "name": "Холодный ветер",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Cold Breeze"
+    },
+    {
+      "name": "Проклятие",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Cursed"
+    },
+    {
+      "name": "Зерцало смерти",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Deathsight"
+    },
+    {
+      "name": "Зловещее присутствие",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Eerie Presence"
+    },
+    {
+      "name": "Повелитель мух",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Lord of the Flies"
+    },
+    {
+      "name": "Светоч тьмы",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Beacon of the Unholy"
+    },
+    {
+      "name": "Боязнь крестов",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Repelled by Crosses"
+    },
+    {
+      "name": "Водная преграда",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Can't Cross Running Water"
+    },
+    {
+      "name": "Мстительный призрак",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Haunted"
+    },
+    {
+      "name": "Поцелуй Проклятого",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Grip of the Damned"
+    },
+    {
+      "name": "Рок",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Dark Fate"
+    },
+    {
+      "name": "Светобоязнь",
+      "group": {
+        "en": "Supernatural",
+        "ru": "Сверхъестественные"
+      },
+      "en": "Light-Sensitive"
+    },
+    {
+      "name": "Трофейное высокомерие",
+      "group": {
+        "en": "Alastors",
+        "ru": "Аласторы"
+      },
+      "en": "Trophy Arrogance"
+    }
+  ],
+  "backgrounds": [
+    {
+      "en": "Allies",
+      "ru": "Союзники"
+    },
+    {
+      "en": "Alternate Identity",
+      "ru": "Альтер эго"
+    },
+    {
+      "en": "Anarch Information Exchange",
+      "ru": "Информационная Биржа анархов"
+    },
+    {
+      "en": "Anarch Status",
+      "ru": "Статус среди анархов"
+    },
+    {
+      "en": "Armory",
+      "ru": "Арсенал"
+    },
+    {
+      "en": "Black Hand Membership",
+      "ru": "Членство в Чёрной Руке"
+    },
+    {
+      "en": "Blasphemous Shrine",
+      "ru": "Кощунственное святилище"
+    },
+    {
+      "en": "Communal Haven",
+      "ru": "Общее убежище"
+    },
+    {
+      "en": "Communal Haven: Luxury",
+      "ru": "Общее убежище: удобства"
+    },
+    {
+      "en": "Communal Haven: Size",
+      "ru": "Общее убежище: размер"
+    },
+    {
+      "en": "Communal Haven: Security",
+      "ru": "Общее убежище: защита"
+    },
+    {
+      "en": "Contacts",
+      "ru": "Информаторы"
+    },
+    {
+      "en": "Cult",
+      "ru": "Культ"
+    },
+    {
+      "en": "Domain",
+      "ru": "Домен"
+    },
+    {
+      "en": "Domain: Size",
+      "ru": "Домен: размер"
+    },
+    {
+      "en": "Domain: Security",
+      "ru": "Домен: защита"
+    },
+    {
+      "en": "Fame",
+      "ru": "Слава"
+    },
+    {
+      "en": "Generation",
+      "ru": "Поколение"
+    },
+    {
+      "en": "Herd",
+      "ru": "Стадо"
+    },
+    {
+      "en": "Influence",
+      "ru": "Влияние"
+    },
+    {
+      "en": "Memento de Morte",
+      "ru": "Память о смерти"
+    },
+    {
+      "en": "Mentor",
+      "ru": "Ментор"
+    },
+    {
+      "en": "Resources",
+      "ru": "Богатство"
+    },
+    {
+      "en": "Retainers",
+      "ru": "Подручные"
+    },
+    {
+      "en": "Rituals",
+      "ru": "Обряды"
+    },
+    {
+      "en": "Spirit Slaves",
+      "ru": "Духи-рабы"
+    },
+    {
+      "en": "Status",
+      "ru": "Статус"
+    },
+    {
+      "en": "Status: Camarilla",
+      "ru": "Статус в Камарилье"
+    },
+    {
+      "en": "Status: Sabbat",
+      "ru": "Статус в Шабаше"
+    }
+  ]
+}

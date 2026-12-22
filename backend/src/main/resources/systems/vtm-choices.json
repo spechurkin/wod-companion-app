@@ -1,0 +1,876 @@
+{
+  "archetypes": [
+    {
+      "en": "Architect",
+      "ru": "Творец"
+    },
+    {
+      "en": "Autocrat",
+      "ru": "Автократ"
+    },
+    {
+      "en": "Bon Vivant",
+      "ru": "Бонвиван"
+    },
+    {
+      "en": "Bravo",
+      "ru": "Головорез"
+    },
+    {
+      "en": "Capitalist",
+      "ru": "Капиталист"
+    },
+    {
+      "en": "Caregiver",
+      "ru": "Опекун"
+    },
+    {
+      "en": "Celebrant",
+      "ru": "Подвижник"
+    },
+    {
+      "en": "Chameleon",
+      "ru": "Хамелеон"
+    },
+    {
+      "en": "Child",
+      "ru": "Ребёнок"
+    },
+    {
+      "en": "Competitor",
+      "ru": "Победитель"
+    },
+    {
+      "en": "Conformist",
+      "ru": "Конформист"
+    },
+    {
+      "en": "Conniver",
+      "ru": "Махинатор"
+    },
+    {
+      "en": "Creep Show",
+      "ru": "Фрик"
+    },
+    {
+      "en": "Curmudgeon",
+      "ru": "Брюзга"
+    },
+    {
+      "en": "Dabbler",
+      "ru": "Непоседа"
+    },
+    {
+      "en": "Deviant",
+      "ru": "Девиант"
+    },
+    {
+      "en": "Director",
+      "ru": "Организатор"
+    },
+    {
+      "en": "Enigma",
+      "ru": "Загадка"
+    },
+    {
+      "en": "Eye of the Storm",
+      "ru": "Око бури"
+    },
+    {
+      "en": "Fanatic",
+      "ru": "Фанатик"
+    },
+    {
+      "en": "Gallant",
+      "ru": "Нарцисс"
+    },
+    {
+      "en": "Guru",
+      "ru": "Гуру"
+    },
+    {
+      "en": "Idealist",
+      "ru": "Идеалист"
+    },
+    {
+      "en": "Judge",
+      "ru": "Судья"
+    },
+    {
+      "en": "Loner",
+      "ru": "Одиночка"
+    },
+    {
+      "en": "Martyr",
+      "ru": "Мученик"
+    },
+    {
+      "en": "Masochist",
+      "ru": "Мазохист"
+    },
+    {
+      "en": "Monster",
+      "ru": "Чудовище"
+    },
+    {
+      "en": "Pedagogue",
+      "ru": "Наставник"
+    },
+    {
+      "en": "Penitent",
+      "ru": "Кающийся грешник"
+    },
+    {
+      "en": "Perfectionist",
+      "ru": "Перфекционист"
+    },
+    {
+      "en": "Rebel",
+      "ru": "Бунтарь"
+    },
+    {
+      "en": "Rogue",
+      "ru": "Эгоцентрист"
+    },
+    {
+      "en": "Sadist",
+      "ru": "Садист"
+    },
+    {
+      "en": "Scientist",
+      "ru": "Исследователь"
+    },
+    {
+      "en": "Sociopath",
+      "ru": "Социопат"
+    },
+    {
+      "en": "Soldier",
+      "ru": "Солдат"
+    },
+    {
+      "en": "Survivor",
+      "ru": "Борец"
+    },
+    {
+      "en": "Thrill-Seeker",
+      "ru": "Сорвиголова"
+    },
+    {
+      "en": "Traditionalist",
+      "ru": "Традиционалист"
+    },
+    {
+      "en": "Trickster",
+      "ru": "Трикстер"
+    },
+    {
+      "en": "Visionary",
+      "ru": "Визионер"
+    }
+  ],
+  "concepts": [
+    {
+      "en": "Entertainer",
+      "ru": "Артист"
+    },
+    {
+      "en": "Soldier",
+      "ru": "Боец"
+    },
+    {
+      "en": "Drifter",
+      "ru": "Бродяга"
+    },
+    {
+      "en": "Outsider",
+      "ru": "Изгой"
+    },
+    {
+      "en": "Intellectual",
+      "ru": "Интеллектуал"
+    },
+    {
+      "en": "Scenester",
+      "ru": "Неформал"
+    },
+    {
+      "en": "Kid",
+      "ru": "Подросток"
+    },
+    {
+      "en": "Politician",
+      "ru": "Политик"
+    },
+    {
+      "en": "Criminal",
+      "ru": "Преступник"
+    },
+    {
+      "en": "Professional",
+      "ru": "Профессионал"
+    },
+    {
+      "en": "Worker",
+      "ru": "Работяга"
+    },
+    {
+      "en": "Reporter",
+      "ru": "Репортёр"
+    },
+    {
+      "en": "Socialite",
+      "ru": "Светский лев"
+    },
+    {
+      "en": "Investigator",
+      "ru": "Сыщик"
+    }
+  ],
+  "paths": [
+    {
+      "en": "Humanity",
+      "ru": "Человечность"
+    },
+    {
+      "en": "Path of Asakku",
+      "ru": "Путь Асакку"
+    },
+    {
+      "en": "Path of Blood",
+      "ru": "Путь Крови"
+    },
+    {
+      "en": "Path of Bones",
+      "ru": "Путь Костей"
+    },
+    {
+      "en": "Path of Caine",
+      "ru": "Путь Каина"
+    },
+    {
+      "en": "Path of Cathari",
+      "ru": "Путь Катаров"
+    },
+    {
+      "en": "Path of Death and the Soul",
+      "ru": "Путь Смерти и Души"
+    },
+    {
+      "en": "Path of Ecstasy",
+      "ru": "Путь Экстаза"
+    },
+    {
+      "en": "Path of Entelechy",
+      "ru": "Путь Энтелехии"
+    },
+    {
+      "en": "Path of Evil Revelations",
+      "ru": "Путь Откровений Зла"
+    },
+    {
+      "en": "Path of the Feral Heart",
+      "ru": "Путь Дикого Сердца"
+    },
+    {
+      "en": "Path of Harmony",
+      "ru": "Путь Гармонии"
+    },
+    {
+      "en": "Path of the Hive",
+      "ru": "Путь Улья"
+    },
+    {
+      "en": "Path of Honorable Accord",
+      "ru": "Путь Чести"
+    },
+    {
+      "en": "Path of Lilith",
+      "ru": "Путь Лилит"
+    },
+    {
+      "en": "Path of Metamorphosis",
+      "ru": "Путь Преображения"
+    },
+    {
+      "en": "Path of Night",
+      "ru": "Путь Ночи"
+    },
+    {
+      "en": "Path of Orion",
+      "ru": "Путь Ориона"
+    },
+    {
+      "en": "Path of Paradox (Mayaparisatya)",
+      "ru": "Путь Парадокса"
+    },
+    {
+      "en": "Path of Paradox (Samsara)",
+      "ru": "Путь Парадокса Сансары"
+    },
+    {
+      "en": "Path of Paradox (Weig)",
+      "ru": "Путь Парадокса Вейга"
+    },
+    {
+      "en": "Path of Power and the Inner Voice",
+      "ru": "Путь Власти и Внутреннего Голоса"
+    },
+    {
+      "en": "Path of Redemption",
+      "ru": "Путь Искупления"
+    },
+    {
+      "en": "Path of Typhon",
+      "ru": "Путь Тифона"
+    },
+    {
+      "en": "Path of Self-Focus",
+      "ru": "Путь Внутреннего Фокуса"
+    },
+    {
+      "en": "Path of the Scorched Heart",
+      "ru": "Путь Выжженного Сердца"
+    },
+    {
+      "en": "Sharia El-Sama",
+      "ru": "Шариа эль-Сама"
+    },
+    {
+      "en": "Path of the Warrior",
+      "ru": "Путь Воина"
+    }
+  ],
+  "clans": [
+    {
+      "en": "Ahrimanes",
+      "ru": "Аримейн",
+      "aliases": [
+        "Ангра-Майнью"
+      ],
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    },
+    {
+      "en": "Anda",
+      "ru": "Анда",
+      "group": {
+        "en": "Exterminated bloodlines",
+        "ru": "Истреблённые линии крови"
+      }
+    },
+    {
+      "en": "Angellis Ater",
+      "ru": "Ангелис Атер",
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    },
+    {
+      "en": "Assamite",
+      "ru": "Ассамит",
+      "aliases": [
+        "Ассамиты"
+      ],
+      "group": {
+        "en": "Independent",
+        "ru": "Независимые"
+      }
+    },
+    {
+      "en": "Assamite Antitribu",
+      "ru": "Антитрибу Ассамит",
+      "aliases": [
+        "Антитрибу Ассамиты"
+      ],
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Assamite Sorcerer",
+      "ru": "Чародей Ассамитов",
+      "aliases": [
+        "Чародеи Ассамитов"
+      ],
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    },
+    {
+      "en": "Assamite Vizier",
+      "ru": "Визирь Ассамитов",
+      "aliases": [
+        "Визири Ассамитов"
+      ],
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    },
+    {
+      "en": "Baali",
+      "ru": "Баали",
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    },
+    {
+      "en": "Blood Brothers",
+      "ru": "Кровные Братья",
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Brahman",
+      "ru": "Брахман",
+      "aliases": [
+        "Брахманы"
+      ],
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    },
+    {
+      "en": "Brujah",
+      "ru": "Бруха",
+      "group": {
+        "en": "Camarilla",
+        "ru": "Камарилья"
+      }
+    },
+    {
+      "en": "Brujah Antitribu",
+      "ru": "Антитрибу Бруха",
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Caitiff",
+      "ru": "Каитиф",
+      "aliases": [
+        "Каитифы"
+      ],
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    },
+    {
+      "en": "Cappadocian",
+      "ru": "Каппадокиец",
+      "aliases": [
+        "Каппадокийцы"
+      ],
+      "group": {
+        "en": "Exterminated bloodlines",
+        "ru": "Истреблённые линии крови"
+      }
+    },
+    {
+      "en": "Children of Osiris",
+      "ru": "Дети Осириса",
+      "group": {
+        "en": "Exterminated bloodlines",
+        "ru": "Истреблённые линии крови"
+      }
+    },
+    {
+      "en": "City Gangrel",
+      "ru": "Городской Гангрел",
+      "aliases": [
+        "Городские Гангрелы"
+      ],
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Country Gangrel",
+      "ru": "Дикий Гангрел",
+      "aliases": [
+        "Дикие Гангрелы"
+      ],
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Daitya",
+      "ru": "Дайтья",
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    },
+    {
+      "en": "Daughters of Cacophony",
+      "ru": "Дочери Какофонии",
+      "group": {
+        "en": "Camarilla bloodlines",
+        "ru": "Линии крови Камарильи"
+      }
+    },
+    {
+      "en": "Dominate Malkavians",
+      "ru": "Малкавиан-Доминатор",
+      "aliases": [
+        "Малкавиане-Доминаторы"
+      ],
+      "group": {
+        "en": "Camarilla bloodlines",
+        "ru": "Линии крови Камарильи"
+      }
+    },
+    {
+      "en": "Followers of Set",
+      "ru": "Последователи Сета",
+      "group": {
+        "en": "Independent",
+        "ru": "Независимые"
+      }
+    },
+    {
+      "en": "Gangrel",
+      "ru": "Гангрел",
+      "aliases": [
+        "Гангрелы"
+      ],
+      "group": {
+        "en": "Camarilla",
+        "ru": "Камарилья"
+      }
+    },
+    {
+      "en": "Gargoyles",
+      "ru": "Горгулья",
+      "aliases": [
+        "Горгульи"
+      ],
+      "group": {
+        "en": "Camarilla bloodlines",
+        "ru": "Линии крови Камарильи"
+      }
+    },
+    {
+      "en": "Giovanni",
+      "ru": "Джованни",
+      "group": {
+        "en": "Independent",
+        "ru": "Независимые"
+      }
+    },
+    {
+      "en": "Harbingers of Skulls",
+      "ru": "Предвестники Черепов",
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Kiasyd",
+      "ru": "Киасид",
+      "aliases": [
+        "Киасиды"
+      ],
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Kolduns",
+      "ru": "Колдун",
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Lamia",
+      "ru": "Ламия",
+      "aliases": [
+        "Ламии"
+      ],
+      "group": {
+        "en": "Exterminated bloodlines",
+        "ru": "Истреблённые линии крови"
+      }
+    },
+    {
+      "en": "Lasombra",
+      "ru": "Ласомбра",
+      "group": {
+        "en": "Sabbat",
+        "ru": "Шабаш"
+      }
+    },
+    {
+      "en": "Lasombra Antitribu",
+      "ru": "Антитрибу Ласомбра",
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    },
+    {
+      "en": "Lhiannan",
+      "ru": "Лианнан",
+      "group": {
+        "en": "Exterminated bloodlines",
+        "ru": "Истреблённые линии крови"
+      }
+    },
+    {
+      "en": "Malkavian",
+      "ru": "Малкавиан",
+      "aliases": [
+        "Малкавиане"
+      ],
+      "group": {
+        "en": "Camarilla",
+        "ru": "Камарилья"
+      }
+    },
+    {
+      "en": "Malkavian Antitribu",
+      "ru": "Антитрибу Малкавиан",
+      "aliases": [
+        "Антитрибу Малкавиане"
+      ],
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Mariners",
+      "ru": "Мореплаватель",
+      "aliases": [
+        "Мореплаватели"
+      ],
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    },
+    {
+      "en": "Nagaraja",
+      "ru": "Нагараджа",
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    },
+    {
+      "en": "Noiad",
+      "ru": "Нойад",
+      "aliases": [
+        "Нойады"
+      ],
+      "group": {
+        "en": "Exterminated bloodlines",
+        "ru": "Истреблённые линии крови"
+      }
+    },
+    {
+      "en": "Nosferatu",
+      "ru": "Носферату",
+      "group": {
+        "en": "Camarilla",
+        "ru": "Камарилья"
+      }
+    },
+    {
+      "en": "Nosferatu Antitribu",
+      "ru": "Антитрибу Носферату",
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Old Clan Tzimisce",
+      "ru": "Старый клан Цимисхов",
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Pander",
+      "ru": "Пандер",
+      "aliases": [
+        "Пандеры"
+      ],
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Ravnos",
+      "ru": "Равнос",
+      "group": {
+        "en": "Independent",
+        "ru": "Независимые"
+      }
+    },
+    {
+      "en": "Ravnos Antitribu",
+      "ru": "Антитрибу Равнос",
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Salubri",
+      "ru": "Салюбри",
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    },
+    {
+      "en": "Salubri Antitribu",
+      "ru": "Антитрибу Салюбри",
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Samedi",
+      "ru": "Самеди",
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    },
+    {
+      "en": "Serpents Of The Light",
+      "ru": "Змеи Света",
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Telyavelic Tremere",
+      "ru": "Телявели",
+      "group": {
+        "en": "Exterminated bloodlines",
+        "ru": "Истреблённые линии крови"
+      }
+    },
+    {
+      "en": "Tlacique",
+      "ru": "Тлацик",
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    },
+    {
+      "en": "Toreador",
+      "ru": "Тореадор",
+      "group": {
+        "en": "Camarilla",
+        "ru": "Камарилья"
+      }
+    },
+    {
+      "en": "Toreador Antitribu",
+      "ru": "Антитрибу Тореадор",
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Tremere",
+      "ru": "Тремер",
+      "group": {
+        "en": "Camarilla",
+        "ru": "Камарилья"
+      }
+    },
+    {
+      "en": "Tremere Antitribu",
+      "ru": "Антитрибу Тремер",
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "True Brujah",
+      "ru": "Истинный Бруха",
+      "aliases": [
+        "Истинные Бруха"
+      ],
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    },
+    {
+      "en": "Tzimisce",
+      "ru": "Цимисх",
+      "aliases": [
+        "Цимисхи"
+      ],
+      "group": {
+        "en": "Sabbat",
+        "ru": "Шабаш"
+      }
+    },
+    {
+      "en": "Ventrue",
+      "ru": "Вентру",
+      "group": {
+        "en": "Camarilla",
+        "ru": "Камарилья"
+      }
+    },
+    {
+      "en": "Ventrue Antitribu",
+      "ru": "Антитрибу Вентру",
+      "group": {
+        "en": "Sabbat bloodlines",
+        "ru": "Линии крови Шабаша"
+      }
+    },
+    {
+      "en": "Warrior Setites",
+      "ru": "Воины Сета",
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    },
+    {
+      "en": "Wu Zao",
+      "ru": "У-Дзао",
+      "group": {
+        "en": "Independent bloodlines",
+        "ru": "Линии крови независимых"
+      }
+    }
+  ]
+}

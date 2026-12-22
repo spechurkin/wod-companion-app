@@ -1,0 +1,923 @@
+{
+  "disciplines": [
+    {
+      "name": "Animalism",
+      "aliases": [
+        "Animalism",
+        "Анимализм"
+      ]
+    },
+    {
+      "name": "Assamite Sorcery",
+      "aliases": [
+        "Assamite Sorcery",
+        "Чародейство Ассамитов"
+      ]
+    },
+    {
+      "name": "Auspex",
+      "aliases": [
+        "Auspex",
+        "Ясновидение"
+      ]
+    },
+    {
+      "name": "Bardo",
+      "aliases": [
+        "Bardo",
+        "Бардо"
+      ]
+    },
+    {
+      "name": "Celerity",
+      "aliases": [
+        "Celerity",
+        "Стремительность"
+      ]
+    },
+    {
+      "name": "Chimerstry",
+      "aliases": [
+        "Chimerstry",
+        "Фантасмагория"
+      ]
+    },
+    {
+      "name": "Daimonion",
+      "aliases": [
+        "Daimonion",
+        "Демонион",
+        "Daimoinon"
+      ]
+    },
+    {
+      "name": "Dementation",
+      "aliases": [
+        "Dementation",
+        "Помешательство"
+      ]
+    },
+    {
+      "name": "Dominate",
+      "aliases": [
+        "Dominate",
+        "Доминирование"
+      ]
+    },
+    {
+      "name": "Fortitude",
+      "aliases": [
+        "Fortitude",
+        "Стойкость"
+      ]
+    },
+    {
+      "name": "Flight",
+      "aliases": [
+        "Flight",
+        "Полёт"
+      ]
+    },
+    {
+      "name": "Koldunic Sorcery",
+      "aliases": [
+        "Koldunic Sorcery",
+        "Колдовство"
+      ]
+    },
+    {
+      "name": "Melpominee",
+      "aliases": [
+        "Melpominee",
+        "Мельпомения"
+      ]
+    },
+    {
+      "name": "Mytherceria",
+      "aliases": [
+        "Mytherceria",
+        "Мистификация"
+      ]
+    },
+    {
+      "name": "Necromancy",
+      "aliases": [
+        "Necromancy",
+        "Некромантия"
+      ]
+    },
+    {
+      "name": "Obeah",
+      "aliases": [
+        "Obeah",
+        "Обеа"
+      ]
+    },
+    {
+      "name": "Obfuscate",
+      "aliases": [
+        "Obfuscate",
+        "Сокрытие"
+      ]
+    },
+    {
+      "name": "Obtenebration",
+      "aliases": [
+        "Obtenebration",
+        "Затмение"
+      ]
+    },
+    {
+      "name": "Ogham",
+      "aliases": [
+        "Ogham",
+        "Огам"
+      ]
+    },
+    {
+      "name": "Potence",
+      "aliases": [
+        "Potence",
+        "Мощь"
+      ]
+    },
+    {
+      "name": "Presence",
+      "aliases": [
+        "Presence",
+        "Величие"
+      ]
+    },
+    {
+      "name": "Protean",
+      "aliases": [
+        "Protean",
+        "Метаморфозы"
+      ]
+    },
+    {
+      "name": "Quietus",
+      "aliases": [
+        "Quietus",
+        "Упокоение"
+      ]
+    },
+    {
+      "name": "Sanguinus",
+      "aliases": [
+        "Sanguinus",
+        "Сангвинус"
+      ]
+    },
+    {
+      "name": "Serpentis",
+      "aliases": [
+        "Serpentis",
+        "Серпентис"
+      ]
+    },
+    {
+      "name": "Spiritus",
+      "aliases": [
+        "Spiritus",
+        "Спиритус"
+      ]
+    },
+    {
+      "name": "Temporis",
+      "aliases": [
+        "Temporis",
+        "Темпорис"
+      ]
+    },
+    {
+      "name": "Thanatosis",
+      "aliases": [
+        "Thanatosis",
+        "Танатозис"
+      ]
+    },
+    {
+      "name": "Thaumaturgy",
+      "aliases": [
+        "Thaumaturgy",
+        "Тауматургия"
+      ]
+    },
+    {
+      "name": "Valeren",
+      "aliases": [
+        "Valeren",
+        "Валерен"
+      ]
+    },
+    {
+      "name": "Vicissitude",
+      "aliases": [
+        "Vicissitude",
+        "Преображение"
+      ]
+    },
+    {
+      "name": "Visceratika",
+      "aliases": [
+        "Visceratika",
+        "Висцератика"
+      ]
+    }
+  ],
+  "clans": [
+    {
+      "name": "Ahrimanes",
+      "aliases": [
+        "Ahrimanes",
+        "Ангра-Майнью",
+        "Аримейн"
+      ],
+      "disciplines": [
+        "Animalism",
+        "Presence",
+        "Spiritus"
+      ]
+    },
+    {
+      "name": "Anda",
+      "aliases": [
+        "Anda",
+        "Анда"
+      ],
+      "disciplines": [
+        "Animalism",
+        "Fortitude",
+        "Protean"
+      ]
+    },
+    {
+      "name": "Angellis Ater",
+      "aliases": [
+        "Angellis Ater",
+        "Ангелис Атер"
+      ],
+      "manual": true
+    },
+    {
+      "name": "Assamite",
+      "aliases": [
+        "Assamite",
+        "Ассамиты",
+        "Ассамит"
+      ],
+      "disciplines": [
+        "Celerity",
+        "Obfuscate",
+        "Quietus"
+      ]
+    },
+    {
+      "name": "Assamite Antitribu",
+      "aliases": [
+        "Assamite Antitribu",
+        "Антитрибу Ассамиты",
+        "Антитрибу Ассамит"
+      ],
+      "disciplines": [
+        "Celerity",
+        "Obfuscate",
+        "Quietus"
+      ]
+    },
+    {
+      "name": "Assamite Sorcerer",
+      "aliases": [
+        "Assamite Sorcerer",
+        "Чародеи Ассамитов",
+        "Чародей Ассамитов"
+      ],
+      "disciplines": [
+        "Assamite Sorcery",
+        "Obfuscate",
+        "Quietus"
+      ]
+    },
+    {
+      "name": "Assamite Vizier",
+      "aliases": [
+        "Assamite Vizier",
+        "Визири Ассамитов",
+        "Визирь Ассамитов"
+      ],
+      "disciplines": [
+        "Auspex",
+        "Celerity",
+        "Quietus"
+      ]
+    },
+    {
+      "name": "Baali",
+      "aliases": [
+        "Baali",
+        "Баали"
+      ],
+      "disciplines": [
+        "Daimonion",
+        "Obfuscate",
+        "Presence"
+      ]
+    },
+    {
+      "name": "Blood Brothers",
+      "aliases": [
+        "Blood Brothers",
+        "Кровные Братья"
+      ],
+      "disciplines": [
+        "Fortitude",
+        "Potence",
+        "Sanguinus"
+      ]
+    },
+    {
+      "name": "Brahman",
+      "aliases": [
+        "Brahman",
+        "Брахманы",
+        "Брахман"
+      ],
+      "disciplines": [
+        "Animalism",
+        "Auspex",
+        "Chimerstry"
+      ]
+    },
+    {
+      "name": "Brujah",
+      "aliases": [
+        "Brujah",
+        "Бруха"
+      ],
+      "disciplines": [
+        "Celerity",
+        "Potence",
+        "Presence"
+      ]
+    },
+    {
+      "name": "Brujah Antitribu",
+      "aliases": [
+        "Brujah Antitribu",
+        "Антитрибу Бруха"
+      ],
+      "disciplines": [
+        "Celerity",
+        "Potence",
+        "Presence"
+      ]
+    },
+    {
+      "name": "Caitiff",
+      "aliases": [
+        "Caitiff",
+        "Каитиф",
+        "Каитифы"
+      ],
+      "freeChoice": true
+    },
+    {
+      "name": "Cappadocian",
+      "aliases": [
+        "Cappadocian",
+        "Каппадокийцы",
+        "Каппадокиец"
+      ],
+      "disciplines": [
+        "Auspex",
+        "Fortitude",
+        "Necromancy"
+      ]
+    },
+    {
+      "name": "Children of Osiris",
+      "aliases": [
+        "Children of Osiris",
+        "Дети Осириса"
+      ],
+      "manual": true
+    },
+    {
+      "name": "City Gangrel",
+      "aliases": [
+        "City Gangrel",
+        "Городские Гангрелы",
+        "Городской Гангрел"
+      ],
+      "disciplines": [
+        "Celerity",
+        "Obfuscate",
+        "Protean"
+      ]
+    },
+    {
+      "name": "Country Gangrel",
+      "aliases": [
+        "Country Gangrel",
+        "Дикие Гангрелы",
+        "Дикий Гангрел"
+      ],
+      "disciplines": [
+        "Animalism",
+        "Fortitude",
+        "Protean"
+      ]
+    },
+    {
+      "name": "Daitya",
+      "aliases": [
+        "Daitya",
+        "Дайтья"
+      ],
+      "disciplines": [
+        "Presence",
+        "Obfuscate",
+        "Serpentis"
+      ]
+    },
+    {
+      "name": "Daughters of Cacophony",
+      "aliases": [
+        "Daughters of Cacophony",
+        "Дочери Какофонии"
+      ],
+      "disciplines": [
+        "Fortitude",
+        "Melpominee",
+        "Presence"
+      ]
+    },
+    {
+      "name": "Dominate Malkavians",
+      "aliases": [
+        "Dominate Malkavians",
+        "Малкавиане-Доминаторы",
+        "Малкавиан-Доминатор"
+      ],
+      "disciplines": [
+        "Auspex",
+        "Dominate",
+        "Obfuscate"
+      ]
+    },
+    {
+      "name": "Followers of Set",
+      "aliases": [
+        "Followers of Set",
+        "Последователи Сета"
+      ],
+      "disciplines": [
+        "Obfuscate",
+        "Presence",
+        "Serpentis"
+      ]
+    },
+    {
+      "name": "Gangrel",
+      "aliases": [
+        "Gangrel",
+        "Гангрелы",
+        "Гангрел"
+      ],
+      "disciplines": [
+        "Animalism",
+        "Fortitude",
+        "Protean"
+      ]
+    },
+    {
+      "name": "Gargoyles",
+      "aliases": [
+        "Gargoyles",
+        "Горгульи",
+        "Горгулья"
+      ],
+      "disciplines": [
+        "Flight",
+        "Fortitude",
+        "Potence",
+        "Visceratika"
+      ],
+      "freeFirstDot": "Flight"
+    },
+    {
+      "name": "Giovanni",
+      "aliases": [
+        "Giovanni",
+        "Джованни"
+      ],
+      "disciplines": [
+        "Dominate",
+        "Necromancy",
+        "Potence"
+      ]
+    },
+    {
+      "name": "Harbingers of Skulls",
+      "aliases": [
+        "Harbingers of Skulls",
+        "Предвестники Черепов"
+      ],
+      "disciplines": [
+        "Auspex",
+        "Fortitude",
+        "Necromancy"
+      ]
+    },
+    {
+      "name": "Kiasyd",
+      "aliases": [
+        "Kiasyd",
+        "Киасиды",
+        "Киасид"
+      ],
+      "disciplines": [
+        "Dominate",
+        "Mytherceria",
+        "Obtenebration"
+      ]
+    },
+    {
+      "name": "Kolduns",
+      "aliases": [
+        "Kolduns",
+        "Колдун"
+      ],
+      "manual": true
+    },
+    {
+      "name": "Lamia",
+      "aliases": [
+        "Lamia",
+        "Ламии",
+        "Ламия"
+      ],
+      "disciplines": [
+        "Fortitude",
+        "Necromancy",
+        "Potence"
+      ]
+    },
+    {
+      "name": "Lasombra",
+      "aliases": [
+        "Lasombra",
+        "Ласомбра"
+      ],
+      "disciplines": [
+        "Dominate",
+        "Obtenebration",
+        "Potence"
+      ]
+    },
+    {
+      "name": "Lasombra Antitribu",
+      "aliases": [
+        "Lasombra Antitribu",
+        "Антитрибу Ласомбра"
+      ],
+      "disciplines": [
+        "Dominate",
+        "Obtenebration",
+        "Potence"
+      ]
+    },
+    {
+      "name": "Lhiannan",
+      "aliases": [
+        "Lhiannan",
+        "Лианнан"
+      ],
+      "disciplines": [
+        "Animalism",
+        "Ogham",
+        "Presence"
+      ]
+    },
+    {
+      "name": "Malkavian",
+      "aliases": [
+        "Malkavian",
+        "Малкавиане",
+        "Малкавиан"
+      ],
+      "disciplines": [
+        "Auspex",
+        "Dementation",
+        "Obfuscate"
+      ]
+    },
+    {
+      "name": "Malkavian Antitribu",
+      "aliases": [
+        "Malkavian Antitribu",
+        "Антитрибу Малкавиане",
+        "Антитрибу Малкавиан"
+      ],
+      "disciplines": [
+        "Auspex",
+        "Dementation",
+        "Obfuscate"
+      ]
+    },
+    {
+      "name": "Mariners",
+      "aliases": [
+        "Mariners",
+        "Мореплаватели",
+        "Мореплаватель"
+      ],
+      "disciplines": [
+        "Animalism",
+        "Fortitude",
+        "Protean"
+      ]
+    },
+    {
+      "name": "Nagaraja",
+      "aliases": [
+        "Nagaraja",
+        "Нагараджа"
+      ],
+      "disciplines": [
+        "Auspex",
+        "Dominate",
+        "Necromancy"
+      ]
+    },
+    {
+      "name": "Noiad",
+      "aliases": [
+        "Noiad",
+        "Нойады",
+        "Нойад"
+      ],
+      "disciplines": [
+        "Animalism",
+        "Auspex",
+        "Protean"
+      ]
+    },
+    {
+      "name": "Nosferatu",
+      "aliases": [
+        "Nosferatu",
+        "Носферату"
+      ],
+      "disciplines": [
+        "Animalism",
+        "Obfuscate",
+        "Potence"
+      ]
+    },
+    {
+      "name": "Nosferatu Antitribu",
+      "aliases": [
+        "Nosferatu Antitribu",
+        "Антитрибу Носферату"
+      ],
+      "disciplines": [
+        "Animalism",
+        "Obfuscate",
+        "Potence"
+      ]
+    },
+    {
+      "name": "Old Clan Tzimisce",
+      "aliases": [
+        "Old Clan Tzimisce",
+        "Старый клан Цимисхов"
+      ],
+      "disciplines": [
+        "Animalism",
+        "Auspex",
+        "Dominate"
+      ]
+    },
+    {
+      "name": "Pander",
+      "aliases": [
+        "Pander",
+        "Пандер",
+        "Пандеры"
+      ],
+      "freeChoice": true
+    },
+    {
+      "name": "Ravnos",
+      "aliases": [
+        "Ravnos",
+        "Равнос"
+      ],
+      "disciplines": [
+        "Animalism",
+        "Chimerstry",
+        "Fortitude"
+      ]
+    },
+    {
+      "name": "Ravnos Antitribu",
+      "aliases": [
+        "Ravnos Antitribu",
+        "Антитрибу Равнос"
+      ],
+      "disciplines": [
+        "Animalism",
+        "Chimerstry",
+        "Fortitude"
+      ]
+    },
+    {
+      "name": "Salubri",
+      "aliases": [
+        "Salubri",
+        "Салюбри"
+      ],
+      "disciplines": [
+        "Auspex",
+        "Fortitude",
+        "Obeah"
+      ]
+    },
+    {
+      "name": "Salubri Antitribu",
+      "aliases": [
+        "Salubri Antitribu",
+        "Антитрибу Салюбри"
+      ],
+      "disciplines": [
+        "Auspex",
+        "Fortitude",
+        "Valeren"
+      ]
+    },
+    {
+      "name": "Samedi",
+      "aliases": [
+        "Samedi",
+        "Самеди"
+      ],
+      "disciplines": [
+        "Fortitude",
+        "Obfuscate",
+        "Thanatosis"
+      ]
+    },
+    {
+      "name": "Serpents Of The Light",
+      "aliases": [
+        "Serpents Of The Light",
+        "Змеи Света"
+      ],
+      "disciplines": [
+        "Presence",
+        "Obfuscate",
+        "Serpentis"
+      ]
+    },
+    {
+      "name": "Telyavelic Tremere",
+      "aliases": [
+        "Telyavelic Tremere",
+        "Телявели"
+      ],
+      "disciplines": [
+        "Auspex",
+        "Presence",
+        "Thaumaturgy"
+      ]
+    },
+    {
+      "name": "Tlacique",
+      "aliases": [
+        "Tlacique",
+        "Тлацик"
+      ],
+      "disciplines": [
+        "Obfuscate",
+        "Presence",
+        "Protean"
+      ]
+    },
+    {
+      "name": "Toreador",
+      "aliases": [
+        "Toreador",
+        "Тореадор"
+      ],
+      "disciplines": [
+        "Auspex",
+        "Celerity",
+        "Presence"
+      ]
+    },
+    {
+      "name": "Toreador Antitribu",
+      "aliases": [
+        "Toreador Antitribu",
+        "Антитрибу Тореадор"
+      ],
+      "disciplines": [
+        "Auspex",
+        "Celerity",
+        "Presence"
+      ]
+    },
+    {
+      "name": "Tremere",
+      "aliases": [
+        "Tremere",
+        "Тремер"
+      ],
+      "disciplines": [
+        "Auspex",
+        "Dominate",
+        "Thaumaturgy"
+      ]
+    },
+    {
+      "name": "Tremere Antitribu",
+      "aliases": [
+        "Tremere Antitribu",
+        "Антитрибу Тремер"
+      ],
+      "disciplines": [
+        "Auspex",
+        "Dominate",
+        "Thaumaturgy"
+      ]
+    },
+    {
+      "name": "True Brujah",
+      "aliases": [
+        "True Brujah",
+        "Истинные Бруха",
+        "Истинный Бруха"
+      ],
+      "disciplines": [
+        "Potence",
+        "Presence",
+        "Temporis"
+      ]
+    },
+    {
+      "name": "Tzimisce",
+      "aliases": [
+        "Tzimisce",
+        "Цимисхи",
+        "Цимисх"
+      ],
+      "disciplines": [
+        "Animalism",
+        "Auspex",
+        "Vicissitude"
+      ]
+    },
+    {
+      "name": "Ventrue",
+      "aliases": [
+        "Ventrue",
+        "Вентру"
+      ],
+      "disciplines": [
+        "Dominate",
+        "Fortitude",
+        "Presence"
+      ]
+    },
+    {
+      "name": "Ventrue Antitribu",
+      "aliases": [
+        "Ventrue Antitribu",
+        "Антитрибу Вентру"
+      ],
+      "manual": true
+    },
+    {
+      "name": "Warrior Setites",
+      "aliases": [
+        "Warrior Setites",
+        "Воины Сета"
+      ],
+      "disciplines": [
+        "Potence",
+        "Presence",
+        "Serpentis"
+      ]
+    },
+    {
+      "name": "Wu Zao",
+      "aliases": [
+        "Wu Zao",
+        "У-Дзао"
+      ],
+      "manual": true
+    }
+  ]
+}

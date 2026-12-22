@@ -12,29 +12,49 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Loads and serves SystemManifest definitions. MVP Stage 1 registers vtm-v20.
+ * Loads and serves bundled SystemManifest definitions.
  */
 public final class SystemRegistry {
-    private static final List<String> BUNDLED_SYSTEMS = List.of("vtm-v20");
+
+    private static final List<String> BUNDLED_SYSTEMS = List.of(
+            "v20/vtm-v20",
+            "revised/vtm-revised"
+    );
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
     private final Map<String, SystemManifest> manifests;
 
     public SystemRegistry() {
         Map<String, SystemManifest> loaded = new LinkedHashMap<>();
-        for (String id : BUNDLED_SYSTEMS) {
-            String path = "/systems/" + id + ".json";
+        for (String resourcePath : BUNDLED_SYSTEMS) {
+            String path = "/systems/" + resourcePath + ".json";
             try (InputStream in = SystemRegistry.class.getResourceAsStream(path)) {
                 if (in == null) {
                     throw new IllegalStateException("Missing bundled system manifest: " + path);
                 }
                 SystemManifest manifest = MAPPER.readValue(in, SystemManifest.class);
-                loaded.put(manifest.id(), manifest);
+                validateManifest(manifest, resourcePath, path);
+                if (loaded.putIfAbsent(manifest.id(), manifest) != null) {
+                    throw new IllegalStateException(
+                            "Duplicate bundled system id " + manifest.id() + " in " + path);
+                }
             } catch (IOException e) {
                 throw new IllegalStateException("Failed to load system manifest " + path, e);
             }
         }
         this.manifests = Collections.unmodifiableMap(loaded);
+    }
+
+    private static void validateManifest(
+            SystemManifest manifest, String resourcePath, String path) {
+        if (manifest.id() == null || manifest.id().isBlank()
+                || manifest.edition() == null || manifest.edition().isBlank()
+                || !resourcePath.startsWith(manifest.edition() + "/")
+                || manifest.titleKey() == null || manifest.titleKey().isBlank()
+                || manifest.skinId() == null || manifest.skinId().isBlank()
+                || manifest.sections() == null || manifest.sections().isEmpty()) {
+            throw new IllegalStateException("Invalid bundled system manifest: " + path);
+        }
     }
 
     public SystemManifest require(String systemId) {
@@ -54,8 +74,9 @@ public final class SystemRegistry {
             return Optional.empty();
         }
         return manifests.values().stream()
-            .filter(m -> m.interopProfile() != null && vtmclKey.equalsIgnoreCase(m.interopProfile().vtmclSystemKey()))
-            .findFirst();
+                .filter(m -> m.interopProfile() != null && vtmclKey.equalsIgnoreCase(
+                        m.interopProfile().vtmclSystemKey()))
+                .findFirst();
     }
 
     public List<SystemManifest.SystemSummary> summaries() {
