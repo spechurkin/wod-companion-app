@@ -72,6 +72,8 @@ export interface SystemManifest {
   titleKey: string;
   skinId: string;
   rulesCalculatorId: string;
+  interopProfile?: { vtmclSystemKey?: string };
+  creationRules?: { freebieCosts?: Record<string, number> };
   dictionaries: Record<string, string[]>;
   sections: SectionDef[];
 }
@@ -83,24 +85,73 @@ export interface MediaRef {
   remoteUrl: string | null;
 }
 
+export interface PortraitIdentity {
+  assetId?: string | null;
+  sha256?: string | null;
+  legacyImage?: string | null;
+}
+
 export interface NamedTrait {
   id: string;
   name: string;
   value: number;
   specialty: string;
+  abilityGroup?: "talents" | "skills" | "knowledges" | null;
+  clanDiscipline?: boolean | null;
 }
 
 export interface CostedTrait {
   id: string;
   name: string;
   cost: number;
+  detail?: string;
 }
+
+export type DetailTextField =
+    | "history"
+    | "goals"
+    | "appearanceDescription"
+    | "dateOfBirth"
+    | "apparentAge"
+    | "dateOfDeath"
+    | "sex"
+    | "race"
+    | "hair"
+    | "eyes"
+    | "heightWeight"
+    | "build"
+    | "nationality"
+    | "alliesAndContacts"
+    | "possessions";
+
+export interface RitualEntry {
+  id: string;
+  name: string;
+  level: string;
+}
+
+export interface CombatEntry {
+  id: string;
+  name: string;
+  difficulty: string;
+  damage: string;
+  range: string;
+  rate: string;
+  clip: string;
+  size: string;
+}
+
+export type CharacterDetails = Record<DetailTextField, string> & {
+  otherTraits: NamedTrait[];
+  rituals: RitualEntry[];
+  combat: CombatEntry[];
+};
 
 export interface CharacterDocument {
   id: string;
   systemId: string;
   schemaVersion: number;
-  mode: "creation" | "experience";
+  mode: "creation" | "freebie" | "experience";
   name: string;
   player: string;
   chronicle: string;
@@ -119,6 +170,8 @@ export interface CharacterDocument {
   disciplines: NamedTrait[];
   backgrounds: NamedTrait[];
   virtues: Record<string, number>;
+  virtueKinds?: Record<string, string>;
+  initialVirtues?: Record<string, number>;
   merits: CostedTrait[];
   flaws: CostedTrait[];
   pathName: string;
@@ -129,7 +182,9 @@ export interface CharacterDocument {
   bloodPool: number;
   health: HealthState[];
   experienceTotal: number;
+  experienceText: string;
   notes: string;
+  details?: CharacterDetails;
   extraFields: Record<string, unknown>;
 }
 
@@ -147,6 +202,8 @@ export interface PoolStatus {
 }
 
 export interface FreebieBreakdown {
+  started: boolean;
+  traitCosts: Record<string, number>;
   baseBudget: number;
   flawBonus: number;
   flawBonusRaw: number;
@@ -165,20 +222,32 @@ export interface ValidationIssue {
 }
 
 export interface AssistantReport {
-  mode: "creation" | "experience";
+  mode: "creation" | "freebie" | "experience";
   generation: number;
+  generationFlaws: Record<number, { id: string; name: string; cost: number; aliases: string[] }>;
   traitMax: number;
+  attributeMinimums: Record<string, number>;
+  traitLimits: Record<number, number>;
   bloodPoolMax: number;
+  bloodPoolLimits: Record<number, number>;
   bloodPerTurn: number;
+  bloodPerTurnLimits: Record<number, number>;
   baselineHumanity: number;
   baselineWillpower: number;
+  virtuePath: string;
+  pathVirtues: Record<string, string>;
+  extraBruisedHealth: boolean;
+  earlySpecialtyAbilities: string[];
   attributePriorities: PriorityAllocation[];
   abilityPriorities: PriorityAllocation[];
+  disciplineClassifications: Record<string, "clan" | "other" | "unknown">;
   disciplines: PoolStatus;
   backgrounds: PoolStatus;
   virtues: PoolStatus;
   freebies: FreebieBreakdown;
   totalXp: number;
+  xpQuotes: Record<string, Array<{ current: number; cost: number }>>;
+  maximumXpQuotes: Record<string, Array<{ current: number; cost: number }>>;
   issues: ValidationIssue[];
 }
 
@@ -187,6 +256,8 @@ export interface CharacterState {
   report: AssistantReport;
   revision: number;
   updatedAt: string;
+  canUndo: boolean;
+  canRedo: boolean;
 }
 
 export interface CharacterSummary {
@@ -218,4 +289,17 @@ export interface TraitPatch {
   namedList?: NamedTrait[];
   costedList?: CostedTrait[];
   stringList?: string[];
+  baseNamedList?: NamedTrait[];
+  baseCostedList?: CostedTrait[];
+  forceListConflict?: boolean;
+  acceptRemoteListConflict?: boolean;
+  baseStringValue?: string;
+  baseIntValue?: number;
+  generationFlawId?: string;
+  baseVirtueKinds?: Record<string, string>;
+  pathVirtues?: Record<string, string>;
+  ritualList?: RitualEntry[];
+  baseRitualList?: RitualEntry[];
+  combatList?: CombatEntry[];
+  baseCombatList?: CombatEntry[];
 }
