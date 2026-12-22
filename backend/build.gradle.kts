@@ -400,7 +400,7 @@ tasks.register("jpackage") {
         "(override with -PjpackageTypes=exe,msi|dmg,pkg|deb,rpm)."
     dependsOn(jpackageImage, prepareJpackageResources)
     inputs.dir(jpackageImageDir)
-    inputs.dir(jpackageResourcesDir)
+    inputs.files(prepareJpackageResources)
     inputs.property("appVersion", appVersion)
     inputs.property("jpackageVersion", jpackageVersion)
     inputs.property("hostOs", hostOs)
