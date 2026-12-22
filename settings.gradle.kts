@@ -1,3 +1,3 @@
-rootProject.name = "wod-desktop"
+rootProject.name = "wod-companion-app"
 
 include(":backend")

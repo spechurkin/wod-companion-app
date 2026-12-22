@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a bug or regression in wod-v20-desktop
+description: Report a bug or regression in wod-companion-app
 title: "[Bug]: "
 labels: [ "bug" ]
 body:

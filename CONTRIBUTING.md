@@ -37,7 +37,7 @@ Check [docs/architecture.md](docs/architecture.md) before adding a subsystem:
 ## Repository layout
 
 ```text
-wod-v20-desktop/
+wod-companion-app/
 ├── backend/
 │   ├── packaging/                 # OS icons, WiX template, macOS DMG background
 │   └── src/

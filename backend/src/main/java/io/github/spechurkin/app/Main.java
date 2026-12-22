@@ -54,7 +54,7 @@ public final class Main {
         LocalHttpServer server = new LocalHttpServer(port, bridge, mediaStore, frontendDist);
         server.start();
 
-        LOG.info("wod-v20-desktop backend listening on http://127.0.0.1:{}", server.port());
+        LOG.info("wod-companion-app backend listening on http://127.0.0.1:{}", server.port());
         LOG.info("App data directory: {}", paths.rootDir());
 
         CountDownLatch shutdown = new CountDownLatch(1);
@@ -74,7 +74,8 @@ public final class Main {
             if (serverOnly) {
                 shutdown.await();
             } else {
-                Krema.app().title("World of Darkness V20").size(1280, 800).minSize(720, 540)
+                Krema.app().title("World of Darkness Companion App")
+                        .size(1280, 800).minSize(720, 540)
                         .noBuiltinApis().noBuiltinPlugins()
                         .events(events -> {
                             if (System.getProperty("os.name", "").toLowerCase(Locale.ROOT)

@@ -125,12 +125,12 @@ history capped at 50 entries in `CharacterWorkspace`.
 
 ## App data paths
 
-`AppPaths.defaultPaths()` picks a per-OS folder named `wod-v20-desktop` unless `-Dwod.appDataDir`
+`AppPaths.defaultPaths()` picks a per-OS folder named `wod-companion-app` unless `-Dwod.appDataDir`
 overrides it:
 
-- Windows: `%LOCALAPPDATA%\wod-v20-desktop` (fallback `~/AppData/Local`)
-- macOS: `~/Library/Application Support/wod-v20-desktop`
-- Linux: `$XDG_DATA_HOME/wod-v20-desktop` (fallback `~/.local/share`)
+- Windows: `%LOCALAPPDATA%\wod-companion-app` (fallback `~/AppData/Local`)
+- macOS: `~/Library/Application Support/wod-companion-app`
+- Linux: `$XDG_DATA_HOME/wod-companion-app` (fallback `~/.local/share`)
 
 Inside that directory, `ensureDirectories()` creates `media/blobs/`, `locales/`, and
 `custom-sheets/`, and `StorageEngine` opens `wod.sqlite`.

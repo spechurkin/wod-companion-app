@@ -192,7 +192,7 @@ public final class LocalHttpServer implements AutoCloseable {
 
     private void handleStatic(HttpExchange ex) throws IOException {
         if (staticDir == null || !Files.isDirectory(staticDir)) {
-            sendJson(ex, 200, Map.of("status", "ok", "service", "wod-v20-desktop-backend"));
+            sendJson(ex, 200, Map.of("status", "ok", "service", "wod-companion-app-backend"));
             return;
         }
         String reqPath = ex.getRequestURI().getPath();

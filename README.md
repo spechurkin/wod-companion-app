@@ -49,9 +49,9 @@ editor. See [docs/vtmcl-interop.md](docs/vtmcl-interop.md) for field-level detai
 
 Back up this folder to keep your characters, portraits, and custom translations:
 
-- Windows: `%LOCALAPPDATA%\wod-v20-desktop`
-- macOS: `~/Library/Application Support/wod-v20-desktop`
-- Linux: `~/.local/share/wod-v20-desktop` (or `$XDG_DATA_HOME/wod-v20-desktop`)
+- Windows: `%LOCALAPPDATA%\wod-companion-app`
+- macOS: `~/Library/Application Support/wod-companion-app`
+- Linux: `~/.local/share/wod-companion-app` (or `$XDG_DATA_HOME/wod-companion-app`)
 
 Inside you will find `wod.sqlite` (characters and settings), `media/blobs/` (portraits), and
 `locales/` (your language overrides).

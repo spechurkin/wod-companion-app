@@ -1,5 +1,5 @@
 {
-  "name": "wod-v20-desktop-frontend",
+  "name": "wod-companion-app-frontend",
   "private": true,
   "type": "module",
   "scripts": {

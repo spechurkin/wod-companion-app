@@ -33,7 +33,7 @@ public record AppPaths(Path rootDir) {
                     ? Path.of(xdg)
                     : Path.of(System.getProperty("user.home"), ".local", "share");
         }
-        return new AppPaths(base.resolve("wod-v20-desktop"));
+        return new AppPaths(base.resolve("wod-companion-app"));
     }
 
     public Path databasePath() {

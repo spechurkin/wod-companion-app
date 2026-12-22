@@ -141,11 +141,11 @@ val artifactArch = when (kremaArch) {
 }
 
 val jpackageAppName = "WoD Desktop"
-val jpackageArtifactPrefix = "wod-desktop"
+val jpackageArtifactPrefix = "wod-companion-app"
 val jpackageVendor = "Svyatoslav Pechurkin"
 val jpackageDescription = "Desktop character sheet manager for World of Darkness"
 val jpackageCopyright = "Copyright (c) 2026 Svyatoslav Pechurkin"
-val jpackageAboutUrl = "https://github.com/spechurkin/wod-desktop"
+val jpackageAboutUrl = "https://github.com/spechurkin/wod-companion-app"
 val jpackageWinUpgradeUuid = "6b56f0d8-3d7a-4b4e-9f25-3c1a8d7e4b19"
 val jpackageMacIdentifier = "io.github.spechurkin.woddesktop"
 val jpackageModules = "java.base,java.desktop,java.logging,java.net.http,java.sql,jdk.httpserver"

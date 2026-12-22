@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Participate in `wod-v20-desktop` respectfully, regardless of background, experience, or identity.
+Participate in `wod-companion-app` respectfully, regardless of background, experience, or identity.
 
 ## Expected behavior
 
