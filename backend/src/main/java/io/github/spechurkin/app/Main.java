@@ -69,6 +69,7 @@ public final class Main {
         };
         Runtime.getRuntime().addShutdownHook(new Thread(close, "wod-shutdown"));
         AtomicReference<WindowsCloseGuard> closeGuard = new AtomicReference<>();
+        AtomicReference<WindowsWindowIcon> windowIcon = new AtomicReference<>();
         try {
             if (serverOnly) {
                 shutdown.await();
@@ -78,15 +79,19 @@ public final class Main {
                         .events(events -> {
                             if (System.getProperty("os.name", "").toLowerCase(Locale.ROOT)
                                     .contains("win")) {
-                                WindowsCloseGuard guard = new WindowsCloseGuard(
-                                        WebViewCLibEngine.getActive());
+                                WebViewCLibEngine engine = WebViewCLibEngine.getActive();
+                                WindowsCloseGuard guard = new WindowsCloseGuard(engine);
                                 closeGuard.set(guard);
                                 bridge.setNativeCloseControl(guard);
+                                windowIcon.set(WindowsWindowIcon.apply(engine));
                             }
                         })
                         .devUrl("http://127.0.0.1:" + server.port()).run();
             }
         } finally {
+            if (windowIcon.get() != null) {
+                windowIcon.get().close();
+            }
             if (closeGuard.get() != null) {
                 closeGuard.get().close();
             }

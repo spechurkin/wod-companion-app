@@ -99,6 +99,9 @@ tasks.processResources {
     filesMatching("interop/vtmcl.json") {
         filter { line -> line.replace("@appVersion@", appVersion) }
     }
+    from(layout.projectDirectory.file("packaging/icon.ico")) {
+        into("icons")
+    }
 }
 
 tasks.withType<JavaCompile>().configureEach {
