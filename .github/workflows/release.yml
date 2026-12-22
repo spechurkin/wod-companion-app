@@ -1,0 +1,184 @@
+name: Package and Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+    branches:
+      - "master"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate release tag
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Release tag '$tag' must match vMAJOR.MINOR.PATCH" >&2
+            exit 1
+          fi
+          app_version="$(grep -E '^appVersion=' gradle.properties | cut -d= -f2- | tr -d '\r')"
+          if [[ "${tag#v}" != "$app_version" ]]; then
+            echo "Release tag '$tag' does not match appVersion='$app_version' in gradle.properties" >&2
+            exit 1
+          fi
+          git fetch --no-tags origin +refs/heads/master:refs/remotes/origin/master
+          tag_commit="$(git rev-list -n 1 "$GITHUB_REF")"
+          if ! git merge-base --is-ancestor "$tag_commit" refs/remotes/origin/master; then
+            echo "Release tag '$tag' ($tag_commit) is not reachable from origin/master" >&2
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+        working-directory: frontend
+
+      - run: npm test
+        working-directory: frontend
+
+      - run: sh ./gradlew lint :backend:test --continue
+
+  package:
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: windows-x64
+            os: windows-2025
+            java-distribution: temurin
+            types: exe,msi
+          - id: windows-arm64
+            os: windows-11-arm
+            java-distribution: microsoft
+            types: exe,msi
+          - id: macos-arm64
+            os: macos-15
+            java-distribution: temurin
+            types: dmg,pkg
+          - id: macos-x64
+            os: macos-15-intel
+            java-distribution: temurin
+            types: dmg,pkg
+          - id: linux-x64
+            os: ubuntu-24.04
+            java-distribution: temurin
+            types: deb,rpm
+          - id: linux-arm64
+            os: ubuntu-24.04-arm
+            java-distribution: temurin
+            types: deb,rpm
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: ${{ matrix.java-distribution }}
+          java-version: "25"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install WiX 5 for Windows installers
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          dotnet tool update --global wix --version 5.0.2
+          $toolsDir = Join-Path $env:USERPROFILE ".dotnet\tools"
+          $toolsDir | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          $env:PATH = "$toolsDir;$env:PATH"
+          wix extension add --global WixToolset.Util.wixext/5.0.2
+          wix extension add --global WixToolset.UI.wixext/5.0.2
+
+      - name: Install Linux packaging tools
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fakeroot rpm libwebkit2gtk-4.1-0
+
+      - run: npm ci
+        working-directory: frontend
+
+      - name: Build jpackage installers (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\gradlew.bat jpackage "-PjpackageTypes=${{ matrix.types }}" --console=plain
+
+      - name: Build jpackage installers (macOS/Linux)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: sh ./gradlew jpackage "-PjpackageTypes=${{ matrix.types }}" --console=plain
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v7
+        with:
+          name: installers-${{ matrix.id }}
+          path: backend/build/jpackage/installers/*
+          if-no-files-found: error
+
+  release:
+    needs:
+      - verify
+      - package
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: installers-*
+          path: dist
+          merge-multiple: true
+
+      - name: Generate SHA-256 checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --verify-tag \
+            --generate-notes \
+            --title "Release ${GITHUB_REF_NAME#v}"

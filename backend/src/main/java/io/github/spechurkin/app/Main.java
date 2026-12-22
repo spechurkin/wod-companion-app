@@ -11,6 +11,7 @@ import io.github.spechurkin.systems.SystemRegistry;
 import io.github.spechurkin.workspace.CharacterWorkspace;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Locale;
@@ -94,29 +95,59 @@ public final class Main {
     }
 
     private static Path resolveFrontendDist() {
-        try {
-            Path location = Path.of(
-                    Main.class.getProtectionDomain().getCodeSource().getLocation().toURI());
-            if (Files.isRegularFile(location)) {
-                Path libraryDir = location.toAbsolutePath().getParent();
-                if (libraryDir != null && libraryDir.getParent() != null) {
-                    Path bundled = libraryDir.getParent().resolve("frontend");
-                    if (Files.isRegularFile(bundled.resolve("index.html"))) {
-                        return bundled;
+        return resolveFrontendDist(
+                System.getProperty("wod.frontendDir"),
+                codeSourceLocation(),
+                Path.of("")
+        );
+    }
+
+    static Path resolveFrontendDist(String configuredDir, Path codeLocation, Path workingDir) {
+        if (configuredDir != null && !configuredDir.isBlank()) {
+            try {
+                Path configured = Path.of(configuredDir).toAbsolutePath().normalize();
+                if (Files.isRegularFile(configured.resolve("index.html"))) {
+                    return configured;
+                }
+            } catch (InvalidPathException e) {
+                LOG.debug("Ignoring invalid wod.frontendDir value: {}", configuredDir, e);
+            }
+        }
+        if (codeLocation != null && Files.isRegularFile(codeLocation)) {
+            Path libraryDir = codeLocation.toAbsolutePath().normalize().getParent();
+            if (libraryDir != null) {
+                Path appFrontend = libraryDir.resolve("frontend");
+                if (Files.isRegularFile(appFrontend.resolve("index.html"))) {
+                    return appFrontend;
+                }
+                if (libraryDir.getParent() != null) {
+                    Path distFrontend = libraryDir.getParent().resolve("frontend");
+                    if (Files.isRegularFile(distFrontend.resolve("index.html"))) {
+                        return distFrontend;
                     }
                 }
             }
-        } catch (URISyntaxException | IllegalArgumentException | SecurityException e) {
-            LOG.debug("Could not locate bundled frontend", e);
         }
-        Path cwdDist = Path.of("frontend", "dist");
+        Path base = workingDir == null ? Path.of("") : workingDir;
+        Path cwdDist = base.resolve("frontend").resolve("dist");
         if (Files.isRegularFile(cwdDist.resolve("index.html"))) {
             return cwdDist;
         }
-        Path parentDist = Path.of("..", "frontend", "dist");
+        Path parentDist = base.resolve("..").resolve("frontend").resolve("dist").normalize();
         if (Files.isRegularFile(parentDist.resolve("index.html"))) {
             return parentDist;
         }
         return null;
+    }
+
+    private static Path codeSourceLocation() {
+        try {
+            return Path.of(
+                    Main.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+        } catch (URISyntaxException | IllegalArgumentException | NullPointerException
+                | SecurityException e) {
+            LOG.debug("Could not locate bundled frontend", e);
+            return null;
+        }
     }
 }

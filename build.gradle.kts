@@ -15,6 +15,18 @@ tasks.register("lint") {
     dependsOn(":backend:checkstyleMain", ":backend:checkstyleTest", "lintFrontend")
 }
 
+tasks.register("jpackageImage") {
+    group = "distribution"
+    description = "Build a self-contained jpackage app-image for the current OS."
+    dependsOn(":backend:jpackageImage")
+}
+
+tasks.register("jpackage") {
+    group = "distribution"
+    description = "Build native jpackage installer(s) for the current OS."
+    dependsOn(":backend:jpackage")
+}
+
 subprojects {
     group = rootProject.group
     version = rootProject.version
