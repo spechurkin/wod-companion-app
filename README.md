@@ -1,6 +1,7 @@
 # World of Darkness Companion App
 
 [![Test](https://github.com/spechurkin/wod-companion-app/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/spechurkin/wod-companion-app/actions/workflows/test.yml)
+[![Package and Release](https://github.com/spechurkin/wod-companion-app/actions/workflows/release.yml/badge.svg?branch=master)](https://github.com/spechurkin/wod-companion-app/actions/workflows/release.yml)
 [![Version](https://img.shields.io/github/v/tag/spechurkin/wod-companion-app?sort=semver&label=version)](https://github.com/spechurkin/wod-companion-app/tags)
 
 Offline desktop editor for World of Darkness character sheets. Version `0.1.0` supports Vampire: The
