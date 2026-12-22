@@ -1,0 +1,830 @@
+@use "sass:map";
+
+// Single source of truth for World of Darkness game-line and historical-era palettes.
+// Polarity (light/dark chrome) lives in themes/_{light,dark}.scss; this layer sets
+// book-inspired identity tokens for both .app-shell (frame, header, active accents)
+// and .sheet-canvas (sheet surface, borders, rules, dot shapes, typography, print accent).
+// All text/surface and solid/on-solid pairs are verified >= 4.5:1 (WCAG AA).
+
+$serif-gothic: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
+$serif-editorial: "Palatino Linotype", "Book Antiqua", "Georgia", serif;
+$serif-slab: "Rockwell", "Georgia", "Courier New", serif;
+$sans-ui: "Segoe UI", system-ui, -apple-system, sans-serif;
+$mono-dossier: "Consolas", "Courier New", ui-monospace, monospace;
+$palettes: (
+  // Vampire: The Masquerade V20 — jade-green marble
+    "vtm-v20": (
+        font-heading: $serif-gothic,
+        font-body: $sans-ui,
+        dot-radius: 50%,
+        dot-transform: none,
+        banner-border: 3px double,
+        frame-style: solid,
+        print-accent: #0f5c4d,
+        light: (
+            frame: #0b4237,
+            accent: #0f5c4d,
+            secondary: #2e6e5d,
+            solid: #0f5c4d,
+            solid-hover: #0a4237,
+            bg: #f4f8f6,
+            bg-end: #e9f0ed,
+            ink: #13201c,
+            muted: #40544d,
+            border: #7a9189,
+            rule: #0f5c4d,
+            dot-border: #1e3b33,
+            dot-fill: #0f5c4d,
+            texture-tint: #0f5c4d,
+            texture-alpha: 6%
+        ),
+        dark: (
+            frame: #3a8c79,
+            accent: #72d4be,
+            secondary: #9ac6b9,
+            solid: #126b5a,
+            solid-hover: #0d5245,
+            bg: #121a18,
+            bg-end: #0e1413,
+            ink: #e6efec,
+            muted: #9db4ac,
+            border: #556e66,
+            rule: #49a892,
+            dot-border: #8cb5a9,
+            dot-fill: #5cc4ac,
+            texture-tint: #72d4be,
+            texture-alpha: 8%
+        )
+    ),
+  // Vampire: The Masquerade Revised — cooler 90s emerald-slate marble
+    "vtm-revised": (
+        font-heading: $serif-gothic,
+        font-body: $sans-ui,
+        dot-radius: 50%,
+        dot-transform: none,
+        banner-border: 2px solid,
+        frame-style: solid,
+        print-accent: #1b5852,
+        light: (
+            frame: #13403b,
+            accent: #1b5852,
+            secondary: #436662,
+            solid: #1b5852,
+            solid-hover: #13403b,
+            bg: #f3f7f6,
+            bg-end: #e6eeec,
+            ink: #161f1e,
+            muted: #435350,
+            border: #778a87,
+            rule: #1b5852,
+            dot-border: #253d3a,
+            dot-fill: #1b5852,
+            texture-tint: #1b5852,
+            texture-alpha: 5%
+        ),
+        dark: (
+            frame: #468a82,
+            accent: #76cfc6,
+            secondary: #9ec0bc,
+            solid: #1d645c,
+            solid-hover: #154c46,
+            bg: #131919,
+            bg-end: #0e1313,
+            ink: #e5eceb,
+            muted: #9fb3b0,
+            border: #596e6b,
+            rule: #4fa69d,
+            dot-border: #90b0ac,
+            dot-fill: #61bfb6,
+            texture-tint: #76cfc6,
+            texture-alpha: 7%
+        )
+    ),
+  // Mage: The Ascension V20 — royal amethyst violet & mystic gold
+    "mta-v20": (
+        font-heading: $serif-editorial,
+        font-body: $sans-ui,
+        dot-radius: 2px,
+        dot-transform: rotate(45deg) scale(0.84),
+        banner-border: 3px double,
+        frame-style: solid,
+        print-accent: #5b2d86,
+        light: (
+            frame: #411f61,
+            accent: #5b2d86,
+            secondary: #8c6a1f,
+            solid: #5b2d86,
+            solid-hover: #442166,
+            bg: #f8f5fc,
+            bg-end: #eee7f5,
+            ink: #1c1524,
+            muted: #50425f,
+            border: #879,
+            rule: #5b2d86,
+            dot-border: #3a2452,
+            dot-fill: #5b2d86,
+            texture-tint: #8c6a1f,
+            texture-alpha: 6%
+        ),
+        dark: (
+            frame: #8f63bd,
+            accent: #cba6f7,
+            secondary: #e6c675,
+            solid: #6c389e,
+            solid-hover: #562b80,
+            bg: #17131e,
+            bg-end: #110e17,
+            ink: #efe9f6,
+            muted: #b6a5cc,
+            border: #6c5b82,
+            rule: #9c72c9,
+            dot-border: #b39bd0,
+            dot-fill: #b88ce8,
+            texture-tint: #cba6f7,
+            texture-alpha: 9%
+        )
+    ),
+  // Demon: The Fallen — abyssal sapphire blue
+    "dtf": (
+        font-heading: $serif-gothic,
+        font-body: $sans-ui,
+        dot-radius: 2px,
+        dot-transform: rotate(45deg) scale(0.84),
+        banner-border: 2px solid,
+        frame-style: solid,
+        print-accent: #1d467a,
+        light: (
+            frame: #133159,
+            accent: #1d467a,
+            secondary: #4e6582,
+            solid: #1d467a,
+            solid-hover: #15345c,
+            bg: #f4f6fb,
+            bg-end: #e6ebf5,
+            ink: #131a26,
+            muted: #424f66,
+            border: #7888a3,
+            rule: #1d467a,
+            dot-border: #1e3354,
+            dot-fill: #1d467a,
+            texture-tint: #1d467a,
+            texture-alpha: 6%
+        ),
+        dark: (
+            frame: #4c7ec0,
+            accent: #8fbbf5,
+            secondary: #a8b7cc,
+            solid: #245799,
+            solid-hover: #1b4378,
+            bg: #121620,
+            bg-end: #0d1018,
+            ink: #e6ecf7,
+            muted: #9fb2d1,
+            border: #556682,
+            rule: #5f94d9,
+            dot-border: #8fa6c9,
+            dot-fill: #78aaf0,
+            texture-tint: #8fbbf5,
+            texture-alpha: 8%
+        )
+    ),
+  // Hunter: The Reckoning — signal burnt orange
+    "htr": (
+        font-heading: $serif-slab,
+        font-body: $sans-ui,
+        dot-radius: 2px,
+        dot-transform: none,
+        banner-border: 3px solid,
+        frame-style: solid,
+        print-accent: #a13e08,
+        light: (
+            frame: #7a2d05,
+            accent: #a13e08,
+            secondary: #bf5a17,
+            solid: #a13e08,
+            solid-hover: #7d2f05,
+            bg: #fcf7f2,
+            bg-end: #f3e8dc,
+            ink: #211610,
+            muted: #5d4739,
+            border: #9c8270,
+            rule: #bf5a17,
+            dot-border: #4f2c17,
+            dot-fill: #a13e08,
+            texture-tint: #c9621a,
+            texture-alpha: 6%
+        ),
+        dark: (
+            frame: #cf6f2d,
+            accent: #ffb278,
+            secondary: #f29a57,
+            solid: #b3470b,
+            solid-hover: #8f3707,
+            bg: #1c1512,
+            bg-end: #140f0c,
+            ink: #f5eae2,
+            muted: #ccb09d,
+            border: #7f6554,
+            rule: #db7e3d,
+            dot-border: #cfa488,
+            dot-fill: #f09756,
+            texture-tint: #ffb278,
+            texture-alpha: 8%
+        )
+    ),
+  // Hunters Hunted 2 — dossier kraft & muted rust-orange
+    "hh2": (
+        font-heading: $mono-dossier,
+        font-body: $sans-ui,
+        dot-radius: 2px,
+        dot-transform: none,
+        banner-border: 2px dashed,
+        frame-style: solid,
+        print-accent: #8e4016,
+        light: (
+            frame: #6b2e0e,
+            accent: #8e4016,
+            secondary: #755b48,
+            solid: #8e4016,
+            solid-hover: #6b2e0e,
+            bg: #f7f2ea,
+            bg-end: #ece3d5,
+            ink: #211a14,
+            muted: #59483a,
+            border: #94806f,
+            rule: #8e4016,
+            dot-border: #473222,
+            dot-fill: #8e4016,
+            texture-tint: #8e4016,
+            texture-alpha: 4%
+        ),
+        dark: (
+            frame: #b86a3b,
+            accent: #f0ae7f,
+            secondary: #c9b09a,
+            solid: #9e4819,
+            solid-hover: #7d3712,
+            bg: #1a1613,
+            bg-end: #13100e,
+            ink: #f0e7dc,
+            muted: #c4b09d,
+            border: #786555,
+            rule: #c77b4c,
+            dot-border: #bfa38e,
+            dot-fill: #df9664,
+            texture-tint: #f0ae7f,
+            texture-alpha: 6%
+        )
+    ),
+  // Werewolf: The Apocalypse — reddish-brown (russet umber)
+    "wta-v20": (
+        font-heading: $serif-slab,
+        font-body: $sans-ui,
+        dot-radius: 50%,
+        dot-transform: none,
+        banner-border: 3px double,
+        frame-style: solid,
+        print-accent: #742c1a,
+        light: (
+            frame: #541d10,
+            accent: #742c1a,
+            secondary: #8c5a32,
+            solid: #742c1a,
+            solid-hover: #571f12,
+            bg: #f8f4f0,
+            bg-end: #ede4dc,
+            ink: #221612,
+            muted: #5c453c,
+            border: #967c72,
+            rule: #742c1a,
+            dot-border: #45261e,
+            dot-fill: #742c1a,
+            texture-tint: #742c1a,
+            texture-alpha: 6%
+        ),
+        dark: (
+            frame: #b35a42,
+            accent: #e89c84,
+            secondary: #d4a67d,
+            solid: #8a3520,
+            solid-hover: #6c2817,
+            bg: #1b1412,
+            bg-end: #130e0c,
+            ink: #f2e7e1,
+            muted: #c9aca1,
+            border: #7a6056,
+            rule: #bf6b54,
+            dot-border: #c9a194,
+            dot-fill: #d98268,
+            texture-tint: #e89c84,
+            texture-alpha: 8%
+        )
+    ),
+  // Changeling: The Dreaming V20 — royal blue & antique gold (Seelie default)
+    "ctd-v20": (
+        font-heading: $serif-editorial,
+        font-body: $sans-ui,
+        dot-radius: 50%,
+        dot-transform: none,
+        banner-border: 3px double,
+        frame-style: solid,
+        print-accent: #1d4c8f,
+        light: (
+            frame: #15396e,
+            accent: #1d4c8f,
+            secondary: #b08524,
+            solid: #1d4c8f,
+            solid-hover: #15386b,
+            bg: #f5f7fc,
+            bg-end: #eaeff8,
+            ink: #151a24,
+            muted: #445066,
+            border: #808ea6,
+            rule: #b08524,
+            dot-border: #223b66,
+            dot-fill: #1d4c8f,
+            texture-tint: #c99a2e,
+            texture-alpha: 7%
+        ),
+        dark: (
+            frame: #4c82cc,
+            accent: #91b9f7,
+            secondary: #e8c468,
+            solid: #235aa8,
+            solid-hover: #1b4685,
+            bg: #131722,
+            bg-end: #0e111a,
+            ink: #e8eef8,
+            muted: #a2b4d1,
+            border: #596b8c,
+            rule: #cfa84d,
+            dot-border: #96aed4,
+            dot-fill: #7da9f0,
+            texture-tint: #e8c468,
+            texture-alpha: 8%
+        )
+    ),
+  // Changeling: The Dreaming V20 (Autumn/Unseelie variant) — warm orange & gold
+    "ctd-v20-autumn": (
+        font-heading: $serif-editorial,
+        font-body: $sans-ui,
+        dot-radius: 50%,
+        dot-transform: none,
+        banner-border: 3px double,
+        frame-style: solid,
+        print-accent: #9a450e,
+        light: (
+            frame: #753208,
+            accent: #9a450e,
+            secondary: #b08524,
+            solid: #9a450e,
+            solid-hover: #753308,
+            bg: #fcf6ee,
+            bg-end: #f4e8d8,
+            ink: #221811,
+            muted: #5c4738,
+            border: #9e846c,
+            rule: #b08524,
+            dot-border: #4f2f16,
+            dot-fill: #9a450e,
+            texture-tint: #c99a2e,
+            texture-alpha: 7%
+        ),
+        dark: (
+            frame: #cc7939,
+            accent: #f7b377,
+            secondary: #e8c468,
+            solid: #ab4d10,
+            solid-hover: #873b0a,
+            bg: #1c1511,
+            bg-end: #140f0c,
+            ink: #f5ebe0,
+            muted: #cbb19a,
+            border: #806853,
+            rule: #cfa84d,
+            dot-border: #cfa988,
+            dot-fill: #e89f61,
+            texture-tint: #e8c468,
+            texture-alpha: 8%
+        )
+    ),
+  // Mummy: The Resurrection — pale sandstone yellow & carved limestone grey
+    "mtr": (
+        font-heading: $serif-editorial,
+        font-body: $sans-ui,
+        dot-radius: 1px,
+        dot-transform: none,
+        banner-border: 3px double,
+        frame-style: solid,
+        print-accent: #4f5357,
+        light: (
+            frame: #4f5357,
+            accent: #4f5357,
+            secondary: #b09b52,
+            solid: #4f5357,
+            solid-hover: #3b3e42,
+            bg: #f8f5e6,
+            bg-end: #efe9cf,
+            ink: #23231f,
+            muted: #555449,
+            border: #96917d,
+            rule: #9c8843,
+            dot-border: #3d3f42,
+            dot-fill: #4f5357,
+            texture-tint: #c7b164,
+            texture-alpha: 10%
+        ),
+        dark: (
+            frame: #a69866,
+            accent: #e3d28f,
+            secondary: #9ba1a6,
+            solid: #5d6266,
+            solid-hover: #494d51,
+            bg: #1b1c1c,
+            bg-end: #141514,
+            ink: #f0ece0,
+            muted: #bdb8a4,
+            border: #6e6c62,
+            rule: #b8a76a,
+            dot-border: #b8b29b,
+            dot-fill: #d1be77,
+            texture-tint: #e3d28f,
+            texture-alpha: 7%
+        )
+    ),
+  // Wraith: The Oblivion (Revised / Wr20) — exact spectral teal #005a65
+    "wto-revised": (
+        font-heading: $serif-gothic,
+        font-body: $sans-ui,
+        dot-radius: 2px,
+        dot-transform: rotate(45deg) scale(0.84),
+        banner-border: 2px solid,
+        frame-style: solid,
+        print-accent: #005a65,
+        light: (
+            frame: #00434c,
+            accent: #005a65,
+            secondary: #376d75,
+            solid: #005a65,
+            solid-hover: #00434c,
+            bg: #f3f8f9,
+            bg-end: #e5eff1,
+            ink: #101e20,
+            muted: #3d5357,
+            border: #728c91,
+            rule: #005a65,
+            dot-border: #173a40,
+            dot-fill: #005a65,
+            texture-tint: #005a65,
+            texture-alpha: 6%
+        ),
+        dark: (
+            frame: #278894,
+            accent: #70cbd6,
+            secondary: #91bac0,
+            solid: #006975,
+            solid-hover: #004f59,
+            bg: #10181a,
+            bg-end: #0b1214,
+            ink: #e4f0f2,
+            muted: #99b5ba,
+            border: #4e696e,
+            rule: #3fa1ad,
+            dot-border: #86b3ba,
+            dot-fill: #59bcc7,
+            texture-tint: #70cbd6,
+            texture-alpha: 9%
+        )
+    ),
+  // Dark Ages: Vampire — medieval parchment, patinated iron-jade & bronze
+    "da-vampire": (
+        font-heading: $serif-gothic,
+        font-body: $serif-editorial,
+        dot-radius: 2px,
+        dot-transform: rotate(45deg) scale(0.84),
+        banner-border: 3px double,
+        frame-style: solid,
+        print-accent: #265242,
+        light: (
+            frame: #3e3021,
+            accent: #265242,
+            secondary: #8a6434,
+            solid: #265242,
+            solid-hover: #1b3b2f,
+            bg: #f4ecda,
+            bg-end: #e8dcc2,
+            ink: #221c15,
+            muted: #56493a,
+            border: #8f7f67,
+            rule: #785832,
+            dot-border: #3a3126,
+            dot-fill: #265242,
+            texture-tint: #8a6434,
+            texture-alpha: 9%
+        ),
+        dark: (
+            frame: #8f6f46,
+            accent: #86c9ae,
+            secondary: #d1ab73,
+            solid: #2c5e4c,
+            solid-hover: #214739,
+            bg: #191612,
+            bg-end: #12100d,
+            ink: #efe5d1,
+            muted: #bfaf96,
+            border: #6e604c,
+            rule: #9e7d50,
+            dot-border: #b5a389,
+            dot-fill: #70b89b,
+            texture-tint: #d1ab73,
+            texture-alpha: 8%
+        )
+    ),
+  // Dark Ages (general era palette) — illuminated parchment, sepia iron & bronze
+    "dark-ages": (
+        font-heading: $serif-gothic,
+        font-body: $serif-editorial,
+        dot-radius: 2px,
+        dot-transform: rotate(45deg) scale(0.84),
+        banner-border: 3px double,
+        frame-style: solid,
+        print-accent: #5c3f26,
+        light: (
+            frame: #422d1a,
+            accent: #5c3f26,
+            secondary: #8c6638,
+            solid: #5c3f26,
+            solid-hover: #422d1a,
+            bg: #f3ecdd,
+            bg-end: #e6dbc4,
+            ink: #231b14,
+            muted: #594839,
+            border: #917c65,
+            rule: #705033,
+            dot-border: #3f2f22,
+            dot-fill: #5c3f26,
+            texture-tint: #8c6638,
+            texture-alpha: 9%
+        ),
+        dark: (
+            frame: #9e764d,
+            accent: #dfb080,
+            secondary: #c9a479,
+            solid: #6e4c2e,
+            solid-hover: #543a22,
+            bg: #191512,
+            bg-end: #120f0c,
+            ink: #efe6d8,
+            muted: #bfa993,
+            border: #705f4e,
+            rule: #ab8257,
+            dot-border: #bda38a,
+            dot-fill: #cf9c69,
+            texture-tint: #dfb080,
+            texture-alpha: 8%
+        )
+    ),
+  // Victorian Age — gaslight ivory, antique brass & deep bottle-green velvet
+    "victorian": (
+        font-heading: $serif-editorial,
+        font-body: $serif-editorial,
+        dot-radius: 50%,
+        dot-transform: none,
+        banner-border: 3px double,
+        frame-style: double,
+        print-accent: #1e4b40,
+        light: (
+            frame: #7a5c22,
+            accent: #1e4b40,
+            secondary: #9c772e,
+            solid: #1e4b40,
+            solid-hover: #14362e,
+            bg: #f6efe1,
+            bg-end: #ebe1cd,
+            ink: #1d1b18,
+            muted: #554c40,
+            border: #91846b,
+            rule: #9c772e,
+            dot-border: #303b37,
+            dot-fill: #1e4b40,
+            texture-tint: #9c772e,
+            texture-alpha: 8%
+        ),
+        dark: (
+            frame: #b89242,
+            accent: #89cfb8,
+            secondary: #dfc075,
+            solid: #245c4e,
+            solid-hover: #1a453a,
+            bg: #161614,
+            bg-end: #10100e,
+            ink: #f0eadc,
+            muted: #bfb4a0,
+            border: #6e6556,
+            rule: #ba9649,
+            dot-border: #b3aa96,
+            dot-fill: #70bd9e,
+            texture-tint: #dfc075,
+            texture-alpha: 8%
+        )
+    ),
+  // Wild West — frontier kraft, sun-baked terracotta & weathered leather
+    "wild-west": (
+        font-heading: $serif-slab,
+        font-body: $sans-ui,
+        dot-radius: 1px,
+        dot-transform: none,
+        banner-border: 3px solid,
+        frame-style: solid,
+        print-accent: #7b391a,
+        light: (
+            frame: #542d1a,
+            accent: #7b391a,
+            secondary: #9e6836,
+            solid: #7b391a,
+            solid-hover: #5c2a12,
+            bg: #f3e8d4,
+            bg-end: #e6d6b8,
+            ink: #231811,
+            muted: #5b4434,
+            border: #967c62,
+            rule: #7b391a,
+            dot-border: #472b1c,
+            dot-fill: #7b391a,
+            texture-tint: #9e6836,
+            texture-alpha: 10%
+        ),
+        dark: (
+            frame: #b5683d,
+            accent: #e8a076,
+            secondary: #d4a674,
+            solid: #8c411e,
+            solid-hover: #6e3216,
+            bg: #1a1410,
+            bg-end: #120e0b,
+            ink: #f0e3d0,
+            muted: #c4aa92,
+            border: #78604c,
+            rule: #bd7348,
+            dot-border: #c2a186,
+            dot-fill: #d98c60,
+            texture-tint: #e8a076,
+            texture-alpha: 8%
+        )
+    ),
+  // Neutral slate for user-defined custom sheets
+    "custom": (
+        font-heading: $serif-gothic,
+        font-body: $sans-ui,
+        dot-radius: 50%,
+        dot-transform: none,
+        banner-border: 2px solid,
+        frame-style: solid,
+        print-accent: #3c4b5c,
+        light: (
+            frame: #2b3745,
+            accent: #3c4b5c,
+            secondary: #627182,
+            solid: #3c4b5c,
+            solid-hover: #2b3745,
+            bg: #f6f7f8,
+            bg-end: #ebedf0,
+            ink: #1a1d21,
+            muted: #4f565e,
+            border: #87919c,
+            rule: #3c4b5c,
+            dot-border: #323c47,
+            dot-fill: #3c4b5c,
+            texture-tint: #3c4b5c,
+            texture-alpha: 4%
+        ),
+        dark: (
+            frame: #6b8099,
+            accent: #9fb6d1,
+            secondary: #b4c0cf,
+            solid: #47596d,
+            solid-hover: #364556,
+            bg: #16181c,
+            bg-end: #101215,
+            ink: #e9edf2,
+            muted: #a8b2bd,
+            border: #5a636e,
+            rule: #7488a1,
+            dot-border: #97a5b5,
+            dot-fill: #89a2bf,
+            texture-tint: #9fb6d1,
+            texture-alpha: 5%
+        )
+    )
+);
+
+@mixin emit-shell-tokens($mode-map) {
+  --app-frame-border: #{map.get($mode-map, frame)};
+  --app-accent: #{map.get($mode-map, accent)};
+  --app-accent-secondary: #{map.get($mode-map, secondary)};
+  --app-accent-solid: #{map.get($mode-map, solid)};
+  --app-accent-solid-hover: #{map.get($mode-map, solid-hover)};
+  --app-accent-on-solid: #fff;
+  --app-accent-soft: color-mix(in srgb, var(--app-accent) 14%, transparent);
+  --app-focus-ring: #{map.get($mode-map, accent)};
+  --app-toast-border: var(--app-frame-border);
+  --bs-focus-ring-color: color-mix(in srgb, var(--app-focus-ring) 34%, transparent);
+}
+
+@mixin emit-sheet-tokens($cfg, $mode-map) {
+  --sheet-bg: #{map.get($mode-map, bg)};
+  --sheet-ink: #{map.get($mode-map, ink)};
+  --sheet-muted: #{map.get($mode-map, muted)};
+  --sheet-accent: #{map.get($mode-map, accent)};
+  --sheet-accent-secondary: #{map.get($mode-map, secondary)};
+  --sheet-print-accent: #{map.get($cfg, print-accent)};
+  --sheet-border: #{map.get($mode-map, border)};
+  --sheet-rule: #{map.get($mode-map, rule)};
+  --sheet-dot-border: #{map.get($mode-map, dot-border)};
+  --sheet-dot-fill: #{map.get($mode-map, dot-fill)};
+  --sheet-dot-radius: #{map.get($cfg, dot-radius)};
+  --sheet-dot-transform: #{map.get($cfg, dot-transform)};
+  --sheet-font-heading: #{map.get($cfg, font-heading)};
+  --sheet-font-body: #{map.get($cfg, font-body)};
+  --sheet-banner-border: #{map.get($cfg, banner-border)} var(--sheet-rule);
+  --sheet-frame-style: #{map.get($cfg, frame-style)};
+
+  background-image: radial-gradient(
+      circle at top right,
+      color-mix(in srgb, #{map.get($mode-map, texture-tint)} #{map.get($mode-map, texture-alpha)}, transparent),
+      transparent 48%
+  ),
+  linear-gradient(180deg, #{map.get($mode-map, bg)} 0%, #{map.get($mode-map, bg-end)} 100%);
+  border: 2px var(--sheet-frame-style) var(--sheet-rule);
+}
+
+@layer sheet-skins {
+  @each $id, $cfg in $palettes {
+    $light: map.get($cfg, light);
+    $dark: map.get($cfg, dark);
+
+    .app-shell[data-app-theme="light"][data-sheet-skin="#{$id}"] {
+      @include emit-shell-tokens($light);
+    }
+
+    .app-shell[data-app-theme="dark"][data-sheet-skin="#{$id}"] {
+      @include emit-shell-tokens($dark);
+    }
+
+    .sheet-canvas[data-sheet-skin="#{$id}"] {
+      @include emit-sheet-tokens($cfg, $light);
+    }
+
+    [data-app-theme="dark"] .sheet-canvas[data-sheet-skin="#{$id}"] {
+      @include emit-sheet-tokens($cfg, $dark);
+    }
+
+    [data-app-theme="light"] .system-swatch[data-sheet-skin="#{$id}"] {
+      background: #{map.get($light, accent)};
+      border-color: #{map.get($light, frame)};
+    }
+
+    [data-app-theme="dark"] .system-swatch[data-sheet-skin="#{$id}"] {
+      background: #{map.get($dark, accent)};
+      border-color: #{map.get($dark, frame)};
+    }
+  }
+
+  // Alias: Wr20 shares the exact Wraith #005a65 spectral teal palette.
+  $wraith: map.get($palettes, "wto-revised");
+
+  .app-shell[data-app-theme="light"][data-sheet-skin="wr20"] {
+    @include emit-shell-tokens(map.get($wraith, light));
+  }
+
+  .app-shell[data-app-theme="dark"][data-sheet-skin="wr20"] {
+    @include emit-shell-tokens(map.get($wraith, dark));
+  }
+
+  .sheet-canvas[data-sheet-skin="wr20"] {
+    @include emit-sheet-tokens($wraith, map.get($wraith, light));
+  }
+
+  [data-app-theme="dark"] .sheet-canvas[data-sheet-skin="wr20"] {
+    @include emit-sheet-tokens($wraith, map.get($wraith, dark));
+  }
+
+  // Changeling autumn/Unseelie variant via data-sheet-variant="autumn".
+  $ctd-autumn: map.get($palettes, "ctd-v20-autumn");
+
+  .app-shell[data-app-theme="light"][data-sheet-skin="ctd-v20"][data-sheet-variant="autumn"] {
+    @include emit-shell-tokens(map.get($ctd-autumn, light));
+  }
+
+  .app-shell[data-app-theme="dark"][data-sheet-skin="ctd-v20"][data-sheet-variant="autumn"] {
+    @include emit-shell-tokens(map.get($ctd-autumn, dark));
+  }
+
+  .sheet-canvas[data-sheet-skin="ctd-v20"][data-sheet-variant="autumn"] {
+    @include emit-sheet-tokens($ctd-autumn, map.get($ctd-autumn, light));
+  }
+
+  [data-app-theme="dark"] .sheet-canvas[data-sheet-skin="ctd-v20"][data-sheet-variant="autumn"] {
+    @include emit-sheet-tokens($ctd-autumn, map.get($ctd-autumn, dark));
+  }
+}

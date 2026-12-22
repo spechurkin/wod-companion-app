@@ -1,11 +1,13 @@
+@use "sass:meta";
 @use "themes/light";
 @use "themes/dark";
 @use "skins/base-sheet";
+@use "skins/palettes";
 @use "skins/vtm-v20";
 @use "components/shell";
 
 @layer bootstrap {
-  @import "bootstrap/scss/bootstrap";
+  @include meta.load-css("bootstrap/scss/bootstrap");
 }
 
 @layer reset {
@@ -19,8 +21,22 @@
   body,
   #root {
     height: 100%;
-    margin: 0;
     padding: 0;
+    margin: 0;
     overflow: hidden;
+  }
+
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+
+    .sheet-canvas .gap-3 {
+      gap: 0.4rem !important;
+    }
+
+    .sheet-canvas .mt-3 {
+      margin-top: 0.4rem !important;
+    }
   }
 }
