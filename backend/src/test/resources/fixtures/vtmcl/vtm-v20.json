@@ -1,0 +1,219 @@
+{
+  "Settings": {
+    "backgroundColor": "#404040",
+    "charsheetBackColor": "#ffffff",
+    "charsheetBackImage_v2": "",
+    "charsheetBackMode": "charsheet-color"
+  },
+  "Version": "0.7.0",
+  "Charsheet": {
+    "preset": "vampire_v20",
+    "profile": {
+      "name": "Лис",
+      "player": "Alice",
+      "chronicle": "Montreal",
+      "nature": "",
+      "age": "85",
+      "sex": "",
+      "demeanor": "",
+      "concept": "",
+      "clan": "Toreador",
+      "generation": "4-е",
+      "sire": "",
+      "court": "",
+      "house": "",
+      "kith": "",
+      "primaryLegacy": "",
+      "secondaryLegacy": "",
+      "motley": "",
+      "seeming": "",
+      "residence": "",
+      "essence": "",
+      "affiliation": "",
+      "sect": ""
+    },
+    "abilities": {
+      "alertness": 0,
+      "athletics": 0,
+      "brawl": 0,
+      "empathy": 0,
+      "expression": 0,
+      "intimidation": 0,
+      "leadership": 0,
+      "streetwise": 0,
+      "subterfuge": 0,
+      "awareness": 0,
+      "animalken": 3,
+      "crafts": 0,
+      "drive": 0,
+      "etiquette": 0,
+      "firearms": 0,
+      "melee": 0,
+      "performance": 0,
+      "stealth": 0,
+      "survival": 0,
+      "larceny": 0,
+      "academics": 0,
+      "computer": 0,
+      "finance": 0,
+      "investigation": 0,
+      "law": 0,
+      "medicine": 0,
+      "occult": 0,
+      "politics": 0,
+      "science": 0,
+      "technology": 0,
+      "enigmas": 0,
+      "gremayre": 0,
+      "kenning": 0,
+      "legerdemain": 0,
+      "archery": 0,
+      "commerce": 0,
+      "ride": 0,
+      "hearthWisdom": 0,
+      "seneschal": 0,
+      "theology": 0,
+      "dodge": 0,
+      "security": 0,
+      "linguistics": 0,
+      "enigmas_mta": 0,
+      "art": 0,
+      "martialArts": 0,
+      "meditation": 0,
+      "research": 0,
+      "cosmology": 0,
+      "esoterica": 0
+    },
+    "abilitiesExtension": {
+      "talentName1": "",
+      "talentValue1": 0,
+      "talentName2": "",
+      "talentValue2": 0,
+      "skillName1": "",
+      "skillValue1": 0,
+      "skillName2": "Dance",
+      "skillValue2": 3,
+      "knowledgeName1": "",
+      "knowledgeValue1": 0,
+      "knowledgeName2": "",
+      "knowledgeValue2": 0
+    },
+    "attributes": {
+      "strength": 1,
+      "dexterity": 1,
+      "stamina": 1,
+      "charisma": 4,
+      "manipulation": 1,
+      "appearance": 1,
+      "perception": 1,
+      "intelligence": 1,
+      "wits": 1
+    },
+    "backgrounds": [
+      {
+        "name": "Allies",
+        "value": 2
+      }
+    ],
+    "disciplines": [
+      {
+        "name": "Presence",
+        "value": 3
+      }
+    ],
+    "disciplinePaths": [],
+    "rituals": [
+      {
+        "name": "Ward",
+        "level": "2"
+      }
+    ],
+    "flaws": [
+      "Тугоухость (1 пункт)",
+      "Story hook"
+    ],
+    "merits": [
+      "Ambidextrous (1pt)"
+    ],
+    "notes": "Первая строка\nSecond line",
+    "charHistory": "",
+    "goals": "",
+    "virtues": {
+      "conscience": 1,
+      "self_control": 1,
+      "courage": 1
+    },
+    "state": {
+      "willpowerRating": 7,
+      "willpowerPool": 5,
+      "experience": "12 / 25",
+      "humanity": 6,
+      "pathName": "",
+      "bearingName": "",
+      "bearingModifier": "",
+      "bloodpool": 18,
+      "bloodPerTurn": "8",
+      "weakness": "Music",
+      "antithesis": "",
+      "thresholds": "",
+      "birthrightsFrailties": "",
+      "glamourRating": 0,
+      "glamourPool": 0,
+      "banalityRating": 0,
+      "banalityPool": 0,
+      "nightmare": 0,
+      "faith": 0,
+      "roadValue": 0,
+      "roadName": "",
+      "auraName": "",
+      "auraModifier": "",
+      "arete": 0,
+      "quintessence": 0,
+      "paradox": 0
+    },
+    "health": {
+      "bruised": 3,
+      "hurt": 2,
+      "injured": 1,
+      "wounded": 0,
+      "mauled": 0,
+      "crippled": 0,
+      "incapacitated": 0
+    },
+    "healthChimerical": {
+      "bruised": 0,
+      "hurt": 0,
+      "injured": 0,
+      "wounded": 0,
+      "mauled": 0,
+      "crippled": 0,
+      "incapacitated": 0
+    },
+    "arts": [],
+    "realms": {
+      "actor": 0,
+      "fae": 0,
+      "nature": 0,
+      "prop": 0,
+      "scene": 0,
+      "time": 0
+    },
+    "otherTraits": [],
+    "appearanceDescription": "",
+    "characterImage": "",
+    "alliesAndContacts": "",
+    "possessions": "",
+    "numinaAndOtherTraits": [],
+    "spheres": {
+      "correspondence": 0,
+      "entropy": 0,
+      "forces": 0,
+      "life": 0,
+      "matter": 0,
+      "mind": 0,
+      "prime": 0,
+      "spirit": 0,
+      "time": 0
+    }
+  }
+}
