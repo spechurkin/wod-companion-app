@@ -8,6 +8,7 @@ import java.util.Locale;
  * Resolves application data directories in an OS-appropriate location.
  */
 public record AppPaths(Path rootDir) {
+
     public AppPaths {
         rootDir = rootDir.toAbsolutePath().normalize();
     }
@@ -22,15 +23,15 @@ public record AppPaths(Path rootDir) {
         if (os.contains("win")) {
             String localAppData = System.getenv("LOCALAPPDATA");
             base = (localAppData != null && !localAppData.isBlank())
-                ? Path.of(localAppData)
-                : Path.of(System.getProperty("user.home"), "AppData", "Local");
+                    ? Path.of(localAppData)
+                    : Path.of(System.getProperty("user.home"), "AppData", "Local");
         } else if (os.contains("mac")) {
             base = Path.of(System.getProperty("user.home"), "Library", "Application Support");
         } else {
             String xdg = System.getenv("XDG_DATA_HOME");
             base = (xdg != null && !xdg.isBlank())
-                ? Path.of(xdg)
-                : Path.of(System.getProperty("user.home"), ".local", "share");
+                    ? Path.of(xdg)
+                    : Path.of(System.getProperty("user.home"), ".local", "share");
         }
         return new AppPaths(base.resolve("wod-v20-desktop"));
     }
@@ -58,7 +59,8 @@ public record AppPaths(Path rootDir) {
             Files.createDirectories(localesDir());
             Files.createDirectories(customSheetsDir());
         } catch (Exception e) {
-            throw new IllegalStateException("Failed to initialize application directories at " + rootDir, e);
+            throw new IllegalStateException(
+                    "Failed to initialize application directories at " + rootDir, e);
         }
     }
 }
