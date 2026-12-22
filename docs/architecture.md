@@ -1,300 +1,302 @@
-# Architecture Specification
+# Architecture
 
-## Design Principles
+All domain rules, point math, validation, SQLite storage, portrait handling, and locale loading
+live in Java 25 under `backend/`. The React 19 frontend under `frontend/` handles rendering,
+optimistic updates, and retry/conflict prompts.
 
-1. **Deep modules over thin pass-throughs.** Each backend module owns a narrow semantic interface and hides meaningful complexity. Avoid chains such as `Controller -> Facade -> Service -> Manager -> Helper -> DAO`.
-2. **Information hiding for volatile decisions.** SQL/migrations, `vtmcl` JSON layout, physical media paths, locale discovery/fallback, point formulas, and validation stay inside their owning modules.
-3. **Pull complexity downward.** Lower modules normalize legacy keys, resolve fallbacks, and enforce invariants so callers stay simple.
-4. **Special-general decomposition.** The declarative `SystemManifest` + `SheetRenderer` handles standard traits, dots, pools, tracks, text fields, and dynamic lists. System-specific mechanics (Mage Arete/Paradox, Changeling Glamour/Banality/Arts+Realms, Vampire Generation/Blood Pool) live in small `RulesCalculator` plugins under `io.github.spechurkin.systems.calculators`.
-5. **Make invalid states unrepresentable/safe.** Missing translations fall back to `en` (then the raw key); missing portraits render a safe placeholder; unknown `vtmcl` fields are preserved in `extraFields`.
+## Module boundaries
 
-All domain logic, creation assistant math, validation, persistence, media handling, and localization live in **Java 25**. React 19 remains a thin presentation and input layer.
+Each backend package owns one piece of volatile detail so changes stay local:
 
-## Component Architecture
+- `io.github.spechurkin.app` wires startup (`Main`), OS data directories (`AppPaths`), the
+  loopback HTTP/SSE transport (`LocalHttpServer`), and Windows close deferral (`WindowsCloseGuard`).
+- `io.github.spechurkin.bridge` holds `KremaBridge`, the single command dispatcher and event hub
+  between the UI and Java modules.
+- `io.github.spechurkin.workspace` holds `CharacterWorkspace`, `CharacterDocument`,
+  `CharacterDetails`, `TraitPatch`, `FreebieBaseline`, conflict merging, and the 50-step
+  in-memory undo/redo stack per editor session.
+- `io.github.spechurkin.systems` loads bundled manifests (`SystemRegistry`, `SystemManifest`) and
+  runs rule calculators (`VampireV20Rules`, `ClanDisciplines`).
+- `io.github.spechurkin.interop` owns `vtmcl` JSON and legacy flat-format conversion (`InteropCodec`,
+  `CostedTraitCatalog`).
+- `io.github.spechurkin.storage` holds all SQL, WAL setup, and migrations (`StorageEngine`).
+- `io.github.spechurkin.media` owns content-addressed portrait files (`MediaStore`, `MediaRef`).
+- `io.github.spechurkin.i18n` discovers, merges, formats, and hot-reloads JSON locales (`LocaleManager`).
+
+Missing translations fall back to `en` and then the raw key. Missing or corrupted portraits return
+an inline SVG placeholder. Unknown fields in imported `vtmcl` JSON stay intact for re-export.
+
+## Current runtime vs planned seams
+
+Today `Main` opens a Krema 0.3.2 WebView with `.noBuiltinApis().noBuiltinPlugins()` and loads the
+frontend from `LocalHttpServer`, bound strictly to `127.0.0.1`. On Windows, `WindowsCloseGuard`
+subclasses `WM_CLOSE` via Java FFM so the window waits for pending saves before closing. Native
+Krema `@KremaCommand` IPC is not wired yet.
 
 ```mermaid
 flowchart TB
-    subgraph UI["Frontend: React 19 + TypeScript + Bootstrap 5 / SCSS / Modern CSS"]
-        Shell["AppShell\n(2-3px themed outer frame)"]
-        Header["TopHeader\n(Left Toggle | Active System Title | Right Toggle)"]
-        LeftPanel["LeftDrawer (Collapsible, Full Height)\nCharacters, System Picker, Custom Sheets,\nImport/Export, Print, Settings, Themes, i18n"]
-        SheetCanvas["SheetRenderer (Central Area)\nDeclarative Renderer + data-sheet-skin"]
-        RightPanel["RightAssistant (Collapsible, Top-Right)\nCreation Wizard, Points/Freebie/XP Tracker, Warnings"]
-        I18nClient["i18n Store\n(ICU/CLDR Pluralization + Hot-Reload Listener)"]
-        BridgeClient["Typed Krema IPC Client"]
+  subgraph UI["Frontend (React 19 + TypeScript + Bootstrap 5 / SCSS)"]
+    Shell["AppShell (3px themed frame)"]
+    Header["TopHeader (3 items)"]
+    Left["LeftDrawer"]
+    Sheet["VampireV20Sheet / BackPage"]
+    Right["RightAssistant"]
+    I18n["I18nProvider (intl-messageformat)"]
+    Client["api/client.ts (HTTP POST + SSE)"]
+    Shell --> Header
+    Shell --> Left
+    Shell --> Sheet
+    Shell --> Right
+    Left & Sheet & Right --> I18n
+    Left & Sheet & Right --> Client
+  end
 
-        Shell --> Header
-        Shell --> LeftPanel
-        Shell --> SheetCanvas
-        Shell --> RightPanel
-        LeftPanel & SheetCanvas & RightPanel --> I18nClient
-        LeftPanel & SheetCanvas & RightPanel --> BridgeClient
-    end
+  subgraph Transport["Current transport (127.0.0.1)"]
+    HTTP["LocalHttpServer\nPOST /api/command | GET /api/events | GET /media/*"]
+  end
 
-    subgraph Krema["Krema Desktop Runtime (Native WebView + IPC)"]
-        IPC["Command / Event Bridge (JSON-RPC)"]
-        MediaProto["Local Media Endpoint / Asset Resolver"]
-    end
+  subgraph Backend["Backend (Java 25)"]
+    Bridge["KremaBridge.dispatch()"]
+    WS["CharacterWorkspace"]
+    Sys["SystemRegistry + VampireV20Rules"]
+    Codec["InteropCodec"]
+    Loc["LocaleManager"]
+    Media["MediaStore"]
+    DBEng["StorageEngine"]
+    Bridge --> WS
+    Bridge --> Sys
+    Bridge --> Codec
+    Bridge --> Loc
+    Bridge --> Media
+    WS --> Sys
+    WS --> DBEng
+    Codec --> Sys
+    Codec --> Media
+    Media --> DBEng
+  end
 
-    subgraph Backend["Backend: Java 25 (Records, Sealed Types, Virtual Threads)"]
-        BridgeAPI["KremaBridge\n(Single Typed Entrypoint, No Domain Logic)"]
+  subgraph Disk["Local data (appData)"]
+    SQLite[("wod.sqlite (WAL)")]
+    Blobs[("media/blobs/{sha256}.{ext}")]
+    LocFiles[("locales/*.json")]
+    CustomDir[("custom-sheets/ (created, not loaded yet)")]
+  end
 
-        subgraph Core["Deep Domain Modules"]
-            Workspace["CharacterWorkspace\n(CRUD, Patch Commands, Autosave, Undo/Redo)"]
-            SysEngine["SystemRegistry & RulesEngine\n(Built-in + Custom Manifests, Calculations, Validation)"]
-            Codec["InteropCodec\n(vtmcl JSON Import/Export + extraFields)"]
-            LocaleMgr["LocaleManager\n(Auto-Discovery, WatchService Hot-Reload, en Fallback)"]
-            MediaStore["MediaStore\n(SHA-256 Local Blobs + Cache-First URL Contract)"]
-            Storage["StorageEngine\n(Deep Persistence Boundary + SQL Migrations)"]
-        end
-
-        BridgeAPI --> Workspace
-        BridgeAPI --> SysEngine
-        BridgeAPI --> Codec
-        BridgeAPI --> LocaleMgr
-        BridgeAPI --> MediaStore
-        Workspace --> SysEngine
-        Workspace --> Storage
-        Codec --> SysEngine
-    end
-
-    subgraph LocalFS["Local Persistence (Stage 1-2)"]
-        DB[("SQLite WAL / libSQL-compatible\ncharacters, custom_sheets, media_assets, app_settings")]
-        Blobs[("Local Media & Cache\n<appData>/media/blobs/{sha256}.{ext}")]
-        LocaleFiles[("Locale JSON Files\nbundled + <appData>/locales/*.json")]
-        ManifestFiles[("System & Custom Manifests\nbundled systems/*.json + <appData>/custom-sheets/*.json")]
-    end
-
-    subgraph FutureCloud["Stage 3 Seam (Deferred, Not Implemented Now)"]
-        SyncAdapter["SyncEngine\n(Turso / libSQL Replicas or REST Sync)"]
-        RemoteDB[("Remote Turso / Cloud DB")]
-        RemoteCDN[("Remote Media Storage / URLs")]
-    end
-
-    BridgeClient <--> IPC
-    SheetCanvas -. "Portrait by assetId" .-> MediaProto
-    MediaProto --> MediaStore
-    IPC <--> BridgeAPI
-
-    Storage <--> DB
-    MediaStore <--> Blobs
-    LocaleMgr <--> LocaleFiles
-    SysEngine <--> ManifestFiles
-
-    Storage -. "Stage 3 Seam" .-> SyncAdapter
-    SyncAdapter -.-> RemoteDB
-    MediaStore -. "Stage 3 Cache-Through" .-> RemoteCDN
+  Client <--> HTTP
+  Sheet -. " portrait by assetId " .-> HTTP
+  HTTP --> Bridge
+  HTTP --> Media
+  DBEng <--> SQLite
+  Media <--> Blobs
+  Loc <--> LocFiles
 ```
 
-## Edit, Assistant Evaluation, and Autosave Flow
+Stage 3 (cloud sync via Turso/libSQL Embedded Replicas or REST, plus fetching `remoteUrl`
+portraits through the local cache) is deferred. No network sync code exists in the repo.
+
+## Edit and autosave flow
 
 ```mermaid
 sequenceDiagram
-    actor User
-    participant UI as React 19 Sheet / RightAssistant
-    participant IPC as Krema IPC Bridge
-    participant WS as Java CharacterWorkspace
-    participant Rules as Java RulesEngine
-    participant DB as SQLite/libSQL StorageEngine
-
-    User->>UI: Changes field (dot / pool / text / discipline)
-    UI->>IPC: send(ApplyCharacterPatch)
-    IPC->>WS: applyPatch(characterId, patches)
-    WS->>Rules: applyAndEvaluate(character, manifest, patches)
-    Rules-->>WS: UpdatedCharacter + AssistantReport (remaining, freebies, xp, issues)
-    WS->>DB: upsertCharacter(character, revision + 1, updatedAt, syncState='DIRTY')
-    DB-->>WS: OK
-    WS-->>IPC: CharacterUpdated(character, report)
-    IPC-->>UI: Updates sheet and assistant panel
+  actor User
+  participant UI as React UI
+  participant HTTP as LocalHttpServer
+  participant Bridge as KremaBridge
+  participant WS as CharacterWorkspace
+  participant Rules as VampireV20Rules
+  participant DB as StorageEngine
+  User ->> UI: Change trait, pool, or text field
+  UI ->> HTTP: POST /api/command (ApplyCharacterPatch)
+  HTTP ->> Bridge: dispatch("ApplyCharacterPatch", payload)
+  Bridge ->> WS: applyPatches(id, patches, editorSessionId)
+  WS ->> Rules: evaluate(character, manifest)
+  Rules -->> WS: AssistantReport (pools, freebies, XP, issues)
+  WS ->> DB: updateCharacterIfCurrent(...)
+  DB -->> WS: updated revision
+  WS -->> Bridge: CharacterState
+  Bridge -->> HTTP: SSE CharacterUpdated + JSON response
+  HTTP -->> UI: Reconcile optimistic state
 ```
 
-## Media Lifecycle (`MediaStore` / `MediaRef`)
+The frontend tracks `pendingEdits` and applies them optimistically while saves run in sequence on
+`patchQueue`. On `TRAIT_CONFLICT`, the user chooses whether to overwrite with local edits or accept
+the saved version. `UndoCharacterEdit` and `RedoCharacterEdit` operate on a per-session in-memory
+history capped at 50 entries in `CharacterWorkspace`.
 
-```mermaid
-flowchart LR
-    Req["UI requests portrait\nby MediaRef.assetId"] --> CheckLocal{"File exists in\nmedia/blobs/{sha256}?"}
-    CheckLocal -- "Yes (offline)" --> ServeLocal["Serve local file\nvia MediaProto / Data URL"]
-    CheckLocal -- "No" --> CheckRemote{"Stage 3: remoteUrl set\nand online?"}
-    CheckRemote -- "Yes (Stage 3)" --> Fetch["Download, verify SHA-256,\nsave to media/blobs/"] --> ServeLocal
-    CheckRemote -- "No (Stage 1-2 / offline)" --> Fallback["Serve system\nSVG placeholder"]
-```
+## App data paths
 
-Characters store only a structured `MediaRef`:
+`AppPaths.defaultPaths()` picks a per-OS folder named `wod-v20-desktop` unless `-Dwod.appDataDir`
+overrides it:
+
+- Windows: `%LOCALAPPDATA%\wod-v20-desktop` (fallback `~/AppData/Local`)
+- macOS: `~/Library/Application Support/wod-v20-desktop`
+- Linux: `$XDG_DATA_HOME/wod-v20-desktop` (fallback `~/.local/share`)
+
+Inside that directory, `ensureDirectories()` creates `media/blobs/`, `locales/`, and
+`custom-sheets/`, and `StorageEngine` opens `wod.sqlite`.
+
+## Media lifecycle (`MediaStore` / `MediaRef`)
+
+Characters store a structured reference rather than a filesystem path:
 
 ```java
 public record MediaRef(
     String assetId,
     String sha256,
     String mimeType,
-    String remoteUrl // null in Stage 1-2; optional URL in Stage 3
-) {}
+    String remoteUrl // null in Stage 1-2; reserved for Stage 3
+) {
+
+}
 ```
 
-Blobs are content-addressed under `<appData>/media/blobs/<sha256>.<ext>`. The frontend never receives raw filesystem paths.
-
-## Window Layout and Styling Rules
-
-- **Outer frame:** continuous `2px–3px solid var(--app-frame-border)` around the whole viewport, unaffected by sheet scrolling.
-- **Top header (fixed):** contains **exactly 3 items**:
-  1. Left: toggle button for the collapsible left control drawer.
-  2. Center: active system title only (**no system switcher in the header**).
-  3. Right: toggle button for the collapsible right assistant panel.
-- **Left drawer (full height from header to bottom frame):** saved characters and search/filter, new character creation (built-in or custom sheet), custom manifest editor/import, `vtmcl` JSON import/export, print/PDF export, app settings (theme, dynamic language list from `LocaleManager`, assistant mode).
-- **Center canvas:** scrollable, centered sheet styled via `data-sheet-skin`. Uses CSS Container Queries (`container-type: inline-size`) so the sheet adapts when drawers open or close.
-- **Right assistant (top-right, does not need full viewport height):** creation priorities, starting points, freebie points, XP tracker, and validation warnings from Java `RulesEngine`.
-
-Orthogonal styling attributes:
-- App theme on `<html>` / `.app-shell`: `data-app-theme="light | dark"`
-- Sheet skin on `.sheet-canvas`: `data-sheet-skin="vtm-v20 | da-vampire | vtm-revised | hh2 | ctd-v20 | mta-v20 | victorian | wild-west | v5 | custom"`
-
-Required CSS layer order (`frontend/src/styles/main.scss`):
-
-```scss
-@layer reset, bootstrap, app-theme, sheet-skins, components, utilities;
-
-@use "bootstrap/scss/bootstrap" as * with (
-  $enable-dark-mode: true
-);
-@use "themes/light";
-@use "themes/dark";
-@use "skins/base-sheet";
-@use "skins/vtm-v20";
-@use "skins/da-vampire";
-@use "skins/vtm-revised";
-@use "skins/hh2";
-@use "skins/ctd-v20";
-@use "skins/mta-v20";
-@use "skins/custom";
-```
+`MediaStore` accepts `image/png`, `image/jpeg` (`image/jpg` normalizes to `image/jpeg`),
+`image/webp`, `image/gif`, and `image/svg+xml` up to 10 MiB. It deduplicates blobs by SHA-256 under
+`media/blobs/<sha256>.<ext>`, writes atomically via a temp file (retrying briefly on Windows
+`AccessDeniedException`), and re-checks the hash on every read. Missing files, path escapes, or
+hash mismatches return the built-in SVG placeholder. `LocalHttpServer` answers `/media/<assetId>`
+with `Cache-Control: no-store`, returns 404 for unknown IDs (except `placeholder`), and attaches a
+sandboxed `Content-Security-Policy` header to SVG responses.
 
 ## Persistence (`StorageEngine`)
 
-All SQL lives inside `io.github.spechurkin.storage`. On startup, enable `PRAGMA journal_mode=WAL;`, `PRAGMA foreign_keys=ON;`, and `PRAGMA busy_timeout=5000;`, then apply versioned migrations from `backend/src/main/resources/db/migrations/V1__init.sql`.
-
-Planned `V1__init.sql` schema (SQLite / libSQL / Turso compatible):
+`StorageEngine` enables `PRAGMA journal_mode=WAL;`, `PRAGMA foreign_keys=ON;`, and
+`PRAGMA busy_timeout=5000;`, creates `schema_migrations`, and applies
+[V1__init.sql](../backend/src/main/resources/db/migrations/V1__init.sql) once inside a
+`BEGIN IMMEDIATE` transaction. All operations open short-lived connections guarded by a local
+`writeLock` for writes, using parameterized `PreparedStatement` queries.
 
 ```sql
-CREATE TABLE IF NOT EXISTS characters (
-    id              TEXT PRIMARY KEY,               -- UUIDv7
-    system_id       TEXT NOT NULL,                  -- 'vtm-v20', 'custom:my-sheet', ...
-    name            TEXT NOT NULL DEFAULT '',
-    player          TEXT NOT NULL DEFAULT '',
-    chronicle       TEXT NOT NULL DEFAULT '',
-    portrait_id     TEXT,                           -- FK -> media_assets.id
-    payload_json    TEXT NOT NULL,                  -- Full document + extraFields
-    schema_version  INTEGER NOT NULL DEFAULT 1,
-    revision        INTEGER NOT NULL DEFAULT 1,     -- Monotonic counter for Stage 3 sync
-    created_at      TEXT NOT NULL,                  -- ISO-8601 UTC
-    updated_at      TEXT NOT NULL,                  -- ISO-8601 UTC
-    deleted_at      TEXT,                           -- Soft-delete tombstone for Stage 3 sync
-    sync_state      TEXT NOT NULL DEFAULT 'LOCAL',  -- 'LOCAL' | 'DIRTY' | 'SYNCED' | 'CONFLICT'
-    FOREIGN KEY (portrait_id) REFERENCES media_assets(id) ON DELETE SET NULL
+CREATE TABLE IF NOT EXISTS characters
+(
+  id             TEXT PRIMARY KEY,
+  system_id      TEXT    NOT NULL,
+  name           TEXT    NOT NULL DEFAULT '',
+  player         TEXT    NOT NULL DEFAULT '',
+  chronicle      TEXT    NOT NULL DEFAULT '',
+  portrait_id    TEXT,
+  payload_json   TEXT    NOT NULL,
+  schema_version INTEGER NOT NULL DEFAULT 1,
+  revision       INTEGER NOT NULL DEFAULT 1,
+  created_at     TEXT    NOT NULL,
+  updated_at     TEXT    NOT NULL,
+  deleted_at     TEXT,
+  sync_state     TEXT    NOT NULL DEFAULT 'LOCAL',
+  FOREIGN KEY (portrait_id) REFERENCES media_assets (id) ON DELETE SET NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_characters_active
-    ON characters(deleted_at, updated_at DESC);
+  ON characters (deleted_at, updated_at DESC);
 CREATE INDEX IF NOT EXISTS idx_characters_system
-    ON characters(system_id) WHERE deleted_at IS NULL;
+  ON characters (system_id) WHERE deleted_at IS NULL;
 
-CREATE TABLE IF NOT EXISTS custom_sheets (
-    id              TEXT PRIMARY KEY,               -- 'custom:<uuid>'
-    title           TEXT NOT NULL,
-    base_skin_id    TEXT NOT NULL DEFAULT 'custom',
-    manifest_json   TEXT NOT NULL,
-    revision        INTEGER NOT NULL DEFAULT 1,
-    created_at      TEXT NOT NULL,
-    updated_at      TEXT NOT NULL,
-    deleted_at      TEXT,
-    sync_state      TEXT NOT NULL DEFAULT 'LOCAL'
+CREATE TABLE IF NOT EXISTS custom_sheets
+(
+  id            TEXT PRIMARY KEY,
+  title         TEXT    NOT NULL,
+  base_skin_id  TEXT    NOT NULL DEFAULT 'custom',
+  manifest_json TEXT    NOT NULL,
+  revision      INTEGER NOT NULL DEFAULT 1,
+  created_at    TEXT    NOT NULL,
+  updated_at    TEXT    NOT NULL,
+  deleted_at    TEXT,
+  sync_state    TEXT    NOT NULL DEFAULT 'LOCAL'
 );
 
-CREATE TABLE IF NOT EXISTS media_assets (
-    id              TEXT PRIMARY KEY,               -- UUIDv7 (assetId)
-    sha256          TEXT NOT NULL,
-    mime_type       TEXT NOT NULL,
-    byte_size       INTEGER NOT NULL,
-    local_rel_path  TEXT,                           -- 'blobs/<sha256>.webp'
-    remote_url      TEXT,                           -- NULL in Stage 1-2; URL in Stage 3
-    cache_state     TEXT NOT NULL DEFAULT 'LOCAL',  -- 'LOCAL' | 'CACHED' | 'EVICTED' | 'MISSING'
-    created_at      TEXT NOT NULL,
-    updated_at      TEXT NOT NULL
+CREATE TABLE IF NOT EXISTS media_assets
+(
+  id             TEXT PRIMARY KEY,
+  sha256         TEXT    NOT NULL,
+  mime_type      TEXT    NOT NULL,
+  byte_size      INTEGER NOT NULL,
+  local_rel_path TEXT,
+  remote_url     TEXT,
+  cache_state    TEXT    NOT NULL DEFAULT 'LOCAL',
+  created_at     TEXT    NOT NULL,
+  updated_at     TEXT    NOT NULL
 );
 
-CREATE INDEX IF NOT EXISTS idx_media_sha256 ON media_assets(sha256);
+CREATE INDEX IF NOT EXISTS idx_media_sha256 ON media_assets (sha256);
 
-CREATE TABLE IF NOT EXISTS app_settings (
-    key             TEXT PRIMARY KEY,
-    value_json      TEXT NOT NULL,
-    updated_at      TEXT NOT NULL
+CREATE TABLE IF NOT EXISTS app_settings
+(
+  key        TEXT PRIMARY KEY,
+  value_json TEXT NOT NULL,
+  updated_at TEXT NOT NULL
 );
 ```
 
-Stage 3 swaps or wraps the `StorageEngine` adapter for Turso / libSQL Embedded Replicas without touching domain or UI code.
+`characters` uses soft deletes (`deleted_at`), monotonic `revision`, and `sync_state` (`LOCAL` /
+`DIRTY`) so a later Stage 3 adapter can swap or wrap `StorageEngine` without rewriting domain code.
+`custom_sheets` exists in the schema, though `StorageEngine` has no read/write methods for it yet.
 
 ## Localization (`LocaleManager`)
 
-- **Default locales:** `en` (canonical fallback) and `ru`.
-- **Zero-code expansion:** drop `<lang>.json` into `backend/src/main/resources/locales/` or `<appData>/locales/`. User files override bundled files with the same `_meta.code`.
-- **No language branching in code** (no `if (lang.equals("ru"))`).
-- **Pluralization & formatting:** ICU/CLDR via `icu4j` (supporting Russian `one / few / many / other`) and named placeholders.
-- **Fallback chain:** `<lang>-<REGION>` -> `<lang>` -> `en` -> raw key.
-- **Hot-reload:** Virtual Thread runs `java.nio.file.WatchService` on `<appData>/locales/` (and `src/main/resources/locales/` in dev mode) with ~200 ms debounce and emits `LocalesReloaded`.
+- Bundled locales: `en` (canonical fallback) and `ru`, loaded from
+  `backend/src/main/resources/locales/`.
+- User overrides and new languages: place `<lang>.json` in `<appData>/locales/`. A file with the
+  same `_meta.code` overlays the bundled keys instead of forcing you to copy the whole catalog.
+- No locale-code branching in application logic. Both backend (`icu4j`) and frontend (`intl-messageformat`) format
+  ICU/CLDR plural forms and named placeholders.
+- Resolution chain: exact tag, then base language (`ru-RU` -> `ru`), then `en`, then the raw key.
+- Hot-reload: a Virtual Thread (`locale-hot-reload`) watches `<appData>/locales/` with
+  `WatchService` and a 200 ms sleep debounce, then broadcasts `LocalesReloaded`. (Bundled resource
+  files in the repo are not watched.)
 
-Example locale file (`locales/ru.json`):
+Excerpt from `backend/src/main/resources/locales/ru.json`:
 
 ```json
 {
   "_meta": {
-    "code": "ru",
-    "nativeName": "Русский",
-    "englishName": "Russian",
+    "code": "en",
+    "nativeName": "English",
+    "englishName": "English",
     "direction": "ltr"
   },
   "app": {
     "header": {
-      "toggleLeft": "Открыть панель управления",
-      "toggleRight": "Открыть помощник создания"
-    },
-    "themes": {
-      "light": "Светлая",
-      "dark": "Тёмная"
+      "toggleLeft": "Open control panel",
+      "closeLeft": "Close control panel",
+      "toggleRight": "Open creation assistant",
+      "closeRight": "Close creation assistant"
     }
   },
   "assistant": {
-    "freebieRemaining": "{count, plural, one {Осталось # свободное очко} few {Осталось # свободных очка} many {Осталось # свободных очков} other {Осталось # свободных очков}}"
-  },
-  "systems": {
-    "vtm_v20": { "title": "Вампиры: Маскарад V20" },
-    "da_vampire": { "title": "Тёмные Века: Вампиры" },
-    "vtm_revised": { "title": "Вампиры: Маскарад Revised" },
-    "hh2": { "title": "Охота на Охотников 2" },
-    "ctd_v20": { "title": "Подменыши: Грёза V20" },
-    "mta_v20": { "title": "Маги: Восхождение V20" }
+    "freebieRemaining": "{count, plural, one {# freebie point remaining} other {# freebie points remaining}}"
   }
 }
 ```
 
-## Typed IPC Contract (`KremaBridge`)
+## Bridge command contract (`KremaBridge`)
 
-```java
-public sealed interface BridgeCommand {
-    record BootstrapApp() implements BridgeCommand {}
-    record CreateCharacter(String systemId, String initialName) implements BridgeCommand {}
-    record LoadCharacter(String characterId) implements BridgeCommand {}
-    record ApplyCharacterPatch(String characterId, List<TraitPatch> patches) implements BridgeCommand {}
-    record DeleteCharacter(String characterId) implements BridgeCommand {}
-    record ImportCharacterJson(String rawJson) implements BridgeCommand {}
-    record ExportCharacterJson(String characterId, boolean embedPortrait) implements BridgeCommand {}
-    record SetCharacterPortrait(String characterId, String mimeType, byte[] bytes) implements BridgeCommand {}
-    record SaveCustomSheet(String manifestJson) implements BridgeCommand {}
-    record UpdateAppSettings(String theme, String localeCode) implements BridgeCommand {}
-}
+`frontend/src/api/client.ts` posts `{ command, payload }` envelopes to `POST /api/command`, adding
+a per-tab `editorSessionId`. `KremaBridge.dispatch()` accepts these commands today:
 
-public sealed interface BridgeEvent {
-    record CharacterUpdated(CharacterDto character, AssistantReport report) implements BridgeEvent {}
-    record LocalesReloaded(List<LocaleMeta> available, LocaleBundle activeBundle) implements BridgeEvent {}
-    record SystemsCatalogUpdated(List<SystemSummary> systems) implements BridgeEvent {}
-}
+- Bootstrap and settings: `BootstrapApp`, `GetAppSettings`, `UpdateAppSettings`
+- Systems: `GetSystemManifest`
+- Characters and history: `ListCharacters`, `CreateCharacter`, `LoadCharacter`,
+  `ApplyCharacterPatch`, `UndoCharacterEdit`, `RedoCharacterEdit`, `DeleteCharacter`
+- Interop: `ImportCharacterJson`, `ExportCharacterJson`
+- Portraits: `SetCharacterPortrait`, `ClearCharacterPortrait`
+- Windows close guard: `ActivateNativeCloseGuard`, `CancelNativeClose`, `ConfirmNativeClose`
+
+`GET /api/events` streams server-sent events with two event types today: `CharacterUpdated` and
+`LocalesReloaded`. `SaveCustomSheet` and `SystemsCatalogUpdated` are not implemented yet.
+
+## Layout and styling layers
+
+The shell keeps a fixed 3px outer frame (`--app-frame-border`), a `TopHeader` with exactly three
+controls (left drawer toggle, active system title with no switcher, right assistant toggle), a
+full-height collapsible `LeftDrawer`, a scrollable center `.sheet-canvas` using CSS Container
+Queries (`container-type: inline-size`), and a top-right collapsible `RightAssistant`.
+
+CSS layer order lives in `frontend/src/styles/layers.css`:
+
+```css
+@layer reset, bootstrap, app-theme, sheet-skins, components, utilities;
 ```
 
-Krema permissions in future `krema.toml` must stay least-privilege (no blanket `fs:*` or `shell:execute`).
+`frontend/src/styles/main.scss` loads `themes/light`, `themes/dark`, `skins/base-sheet`,
+`skins/palettes`, `skins/vtm-v20`, and `components/shell`, plus Bootstrap 5 inside
+`@layer bootstrap`. Per-system layout SCSS files for unfinished game lines do not exist yet; see
+[docs/design-system.md](design-system.md) for palettes and accessibility checks.

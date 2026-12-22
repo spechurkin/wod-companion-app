@@ -1,33 +1,63 @@
 # System Manifest Specification (`manifestVersion: 1`)
 
-Every built-in game system and every user-created custom sheet is defined by a versioned JSON `SystemManifest`. Built-in manifests live under `backend/src/main/resources/systems/`; user manifests live under `<appData>/custom-sheets/`.
+A versioned JSON `SystemManifest` describes each game system and maps to
+`io.github.spechurkin.systems.SystemManifest`. Built-in manifests live under
+`backend/src/main/resources/systems/<edition>/<id>.json` (`v20/`, `revised/`), and shared Vampire
+catalogs (`vtm-choice-groups.json`, `vtm-choices.json`, `vtm-clan-disciplines.json`,
+`vtm-compendium.json`, `vtm-costed-traits.json`) sit directly in
+`backend/src/main/resources/systems/`.
 
-## Stage 1 Systems
+`SystemRegistry.BUNDLED_SYSTEMS` currently loads only `v20/vtm-v20` and `revised/vtm-revised`.
+`AppPaths` creates `<appData>/custom-sheets/`, but user manifests are not loaded yet.
 
-| `id` | Title | `skinId` | `rulesCalculatorId` | Notable Extensions |
-|---|---|---|---|---|
-| `vtm-v20` | Vampire: The Masquerade V20 | `vtm-v20` | `wod.v20.vampire` | Generation-scaled max & Blood Pool, Clan, Virtues, Humanity/Path |
-| `da-vampire` | Dark Ages: Vampire | `da-vampire` | TBD (vampire family) | Medieval abilities (*Archery*, *Ride*, *Seneschal*, *Theology*), Roads |
-| `vtm-revised` | Vampire: The Masquerade Revised | `vtm-revised` | TBD (vampire family) | Revised ability set, limits, and sheet styling |
-| `hh2` | Hunters Hunted 2 | `hh2` | TBD (mortal/hunter) | *Numina*, dossier-style skin |
-| `ctd-v20` | Changeling: The Dreaming V20 | `ctd-v20` | TBD (changeling) | `kith`, `seeming`, `court`, `house`, `legacies`, `arts`, `realms`, `glamour`, `banality`, `nightmare` |
-| `mta-v20` | Mage: The Ascension V20 | `mta-v20` | TBD (mage) | `spheres` with `affinitySphere`, `arete` (`1..10`), `quintessence_paradox` (`wheel_track`, 20 cells) |
-| `custom:<uuid>` | User custom sheet | `custom` (or chosen skin) | `wod.generic` | Editable/importable via left drawer |
+## System status
 
-## Supported Widget Types
+| `id`            | Title                           | `skinId`                  | `interopProfile.vtmclSystemKey` | Status in repo                                                                                                                    |
+|-----------------|---------------------------------|---------------------------|---------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| `vtm-v20`       | Vampire: The Masquerade V20     | `vtm-v20`                 | `vampire_v20`                   | Implemented (`v20/vtm-v20.json`, `VampireV20Rules`, `VampireV20Sheet`)                                                            |
+| `vtm-revised`   | Vampire: The Masquerade Revised | `vtm-revised`             | `vampire_v3_revised`            | Implemented (`revised/vtm-revised.json`, `VampireV20Rules`, `humanity` freebie cost `1`, no `technology` in early specialty list) |
+| `da-vampire`    | Dark Ages: Vampire              | `da-vampire`              | `vampire_da_v20`                | Planned; preset ID preserved on `vtmcl` round-trip while editing in V20                                                           |
+| `hh2`           | Hunters Hunted 2                | `hh2`                     | `hunter_v20`                    | Planned; preset ID preserved on `vtmcl` round-trip while editing in V20                                                           |
+| `ctd-v20`       | Changeling: The Dreaming V20    | `ctd-v20`                 | `changeling_v20`                | Planned; preset ID preserved on `vtmcl` round-trip while editing in V20                                                           |
+| `mta-v20`       | Mage: The Ascension V20         | `mta-v20`                 | `mage_v20`                      | Planned; preset ID preserved on `vtmcl` round-trip while editing in V20                                                           |
+| `custom:<uuid>` | User custom sheet               | `custom` (or chosen skin) | n/a                             | Planned (`custom_sheets` table exists, no loader or editor yet)                                                                   |
 
-- `text`, `text_area`, `number`, `select_number`, `combobox`
-- `dot_trait` (clickable dots with optional specialty & alternate names)
-- `dynamic_dot_list` (Disciplines, Backgrounds, Arts, Numina, etc.)
-- `named_dot_track` (Humanity / Road / Path with optional bearing support)
-- `dual_track` (permanent + temporary track, e.g., Willpower, Glamour, Banality)
-- `box_pool` (Blood Pool, Nightmare, rule-driven max/per-turn)
-- `wheel_track` (20-cell shared Quintessence / Paradox wheel)
-- `health_track` (states: `none`, `bashing`, `lethal`, `aggravated`)
-- `costed_list` (Merits & Flaws)
-- `portrait` (backed by `MediaRef.assetId`)
+## Schema fields (`SystemManifest.java`)
 
-## Reference Example (`vtm-v20.json`)
+Jackson deserializes manifests with `@JsonIgnoreProperties(ignoreUnknown = true)`.
+`SystemRegistry.validateManifest()` checks that `id`, `edition`, `titleKey`, `skinId`, and at least
+one section are present, and that the resource path starts with `<edition>/`.
+
+- Top level: `manifestVersion`, `id`, `edition`, `gameLine`, `titleKey`, `skinId`,
+  `rulesCalculatorId`, `interopProfile` (`vtmclSystemKey`, `preserveUnknownFields`), `limits`
+  (`defaultTraitMax`, `generationScaledMax`), `dictionaries` (`Map<String, List<String>>`),
+  `creationRules`, and `sections`.
+- `creationRules`: `attributePriorities`, `abilityPriorities`, `baseAttributeValue`,
+  `initialAbilityCap`, `earlySpecialtyAbilities`, `requiredSpecialtyAbilities`,
+  `generationBackgroundAliases`, `freebiePoints`, `maxFlawBonus`, `pools`, `freebieCosts`, and
+  `xpCosts` (each entry holds `formula` and optional JSON field `"new"`, mapped to `XpCost.newCost`).
+- `sections[]`: `id`, `layout`, `titleKey`, `fields[]`, and `groups[]`.
+- `fields[]`: `id`, `type`, `labelKey`, `dictionaryRef`, `min`, `max`, `defaultValue`,
+  `bearingSupport`, `permanentMax`, `temporaryMax`, `maxFromRule`, `perTurnFromRule`, `states`, and
+  `vtmclPath`.
+- `groups[]`: `id`, `titleKey`, `itemType`, `min`, `max`, `supportsSpecialty`,
+  `allowCustomEntries`, `allowAlternateNames`, `dictionaryRef`, and `items[]`.
+
+Field and group `type`/`itemType` values used by the Vampire manifests (plus reserved types for
+planned game lines):
+
+- Active in Vampire manifests: `text`, `combobox`, `select_number`, `number`, `dot_trait`,
+  `dynamic_dot_list`, `named_dot_track`, `dual_track`, `box_pool`, `health_track`, `costed_list`
+- Reserved in the spec for later lines: `text_area`, `wheel_track` (Mage Quintessence/Paradox),
+  `portrait`
+
+Note that the current UI still renders through `VampireV20Sheet` and `VampireV20BackPage` rather
+than a generic manifest-driven renderer.
+
+## Trimmed example (`v20/vtm-v20.json`)
+
+Full files: [vtm-v20.json](../backend/src/main/resources/systems/v20/vtm-v20.json) and
+[vtm-revised.json](../backend/src/main/resources/systems/revised/vtm-revised.json).
 
 ```json
 {
@@ -39,18 +69,61 @@ Every built-in game system and every user-created custom sheet is defined by a v
   "skinId": "vtm-v20",
   "rulesCalculatorId": "wod.v20.vampire",
   "interopProfile": {
-    "vtmclSystemKey": "vtm_v20",
+    "vtmclSystemKey": "vampire_v20",
     "preserveUnknownFields": true
   },
   "limits": {
     "defaultTraitMax": 5,
     "generationScaledMax": true
   },
+  "dictionaries": {
+    "archetypes": [
+      "architect",
+      "..."
+    ],
+    "vtm_v20_clans": [
+      "assamite",
+      "..."
+    ],
+    "vtm_v20_disciplines": [
+      "animalism",
+      "..."
+    ],
+    "vtm_v20_backgrounds": [
+      "allies",
+      "..."
+    ]
+  },
   "creationRules": {
-    "attributePriorities": [7, 5, 3],
-    "abilityPriorities": [13, 9, 5],
+    "attributePriorities": [
+      7,
+      5,
+      3
+    ],
+    "abilityPriorities": [
+      13,
+      9,
+      5
+    ],
     "baseAttributeValue": 1,
     "initialAbilityCap": 3,
+    "earlySpecialtyAbilities": [
+      "expression",
+      "crafts",
+      "performance",
+      "academics",
+      "law",
+      "science",
+      "technology"
+    ],
+    "requiredSpecialtyAbilities": [
+      "crafts",
+      "performance"
+    ],
+    "generationBackgroundAliases": [
+      "Generation",
+      "Поколение"
+    ],
     "freebiePoints": 15,
     "maxFlawBonus": 7,
     "pools": {
@@ -64,17 +137,42 @@ Every built-in game system and every user-created custom sheet is defined by a v
       "discipline": 7,
       "background": 1,
       "virtue": 2,
-      "humanity": 1,
+      "humanity": 2,
       "willpower": 1
     },
     "xpCosts": {
-      "attribute": { "formula": "current * 4" },
-      "ability": { "new": 3, "formula": "current * 2" },
-      "clanDiscipline": { "new": 10, "formula": "current * 5" },
-      "otherDiscipline": { "new": 10, "formula": "current * 7" },
-      "virtue": { "formula": "current * 2" },
-      "humanity": { "formula": "current * 2" },
-      "willpower": { "formula": "current * 1" }
+      "attribute": {
+        "formula": "current * 4"
+      },
+      "ability": {
+        "new": 3,
+        "formula": "current * 2"
+      },
+      "clanDiscipline": {
+        "new": 10,
+        "formula": "current * 5"
+      },
+      "otherDiscipline": {
+        "new": 10,
+        "formula": "current * 7"
+      },
+      "caitiffDiscipline": {
+        "new": 10,
+        "formula": "current * 6"
+      },
+      "secondaryPath": {
+        "new": 7,
+        "formula": "current * 4"
+      },
+      "virtue": {
+        "formula": "current * 2"
+      },
+      "humanity": {
+        "formula": "current * 2"
+      },
+      "willpower": {
+        "formula": "current * 1"
+      }
     }
   },
   "sections": [
@@ -83,119 +181,38 @@ Every built-in game system and every user-created custom sheet is defined by a v
       "layout": "grid-3",
       "titleKey": "sheet.sections.meta",
       "fields": [
-        { "id": "name", "type": "text", "labelKey": "sheet.fields.name", "vtmclPath": "name" },
-        { "id": "player", "type": "text", "labelKey": "sheet.fields.player", "vtmclPath": "player" },
-        { "id": "chronicle", "type": "text", "labelKey": "sheet.fields.chronicle", "vtmclPath": "chronicle" },
-        { "id": "nature", "type": "combobox", "labelKey": "sheet.fields.nature", "dictionaryRef": "archetypes", "vtmclPath": "nature" },
-        { "id": "demeanor", "type": "combobox", "labelKey": "sheet.fields.demeanor", "dictionaryRef": "archetypes", "vtmclPath": "demeanor" },
-        { "id": "concept", "type": "text", "labelKey": "sheet.fields.concept", "vtmclPath": "concept" },
-        { "id": "clan", "type": "combobox", "labelKey": "sheet.fields.clan", "dictionaryRef": "vtm_v20_clans", "vtmclPath": "clan" },
-        { "id": "generation", "type": "select_number", "labelKey": "sheet.fields.generation", "min": 4, "max": 15, "default": 13, "vtmclPath": "generation" },
-        { "id": "sire", "type": "text", "labelKey": "sheet.fields.sire", "vtmclPath": "sire" }
-      ]
-    },
-    {
-      "id": "attributes",
-      "layout": "columns-3",
-      "titleKey": "sheet.sections.attributes",
-      "groups": [
         {
-          "id": "physical",
-          "titleKey": "sheet.groups.physical",
-          "itemType": "dot_trait",
-          "min": 1,
-          "max": 5,
-          "supportsSpecialty": true,
-          "items": ["strength", "dexterity", "stamina"]
-        },
-        {
-          "id": "social",
-          "titleKey": "sheet.groups.social",
-          "itemType": "dot_trait",
-          "min": 1,
-          "max": 5,
-          "supportsSpecialty": true,
-          "items": ["charisma", "manipulation", "appearance"]
-        },
-        {
-          "id": "mental",
-          "titleKey": "sheet.groups.mental",
-          "itemType": "dot_trait",
-          "min": 1,
-          "max": 5,
-          "supportsSpecialty": true,
-          "items": ["perception", "intelligence", "wits"]
+          "id": "name",
+          "type": "text",
+          "labelKey": "sheet.fields.name",
+          "vtmclPath": "name"
         }
-      ]
-    },
-    {
-      "id": "abilities",
-      "layout": "columns-3",
-      "titleKey": "sheet.sections.abilities",
-      "groups": [
-        {
-          "id": "talents",
-          "titleKey": "sheet.groups.talents",
-          "itemType": "dot_trait",
-          "min": 0,
-          "max": 5,
-          "supportsSpecialty": true,
-          "allowCustomEntries": true,
-          "items": ["alertness", "athletics", "awareness", "brawl", "empathy", "expression", "intimidation", "leadership", "streetwise", "subterfuge"]
-        },
-        {
-          "id": "skills",
-          "titleKey": "sheet.groups.skills",
-          "itemType": "dot_trait",
-          "min": 0,
-          "max": 5,
-          "supportsSpecialty": true,
-          "allowCustomEntries": true,
-          "items": ["animal_ken", "crafts", "drive", "etiquette", "firearms", "larceny", "melee", "performance", "stealth", "survival"]
-        },
-        {
-          "id": "knowledges",
-          "titleKey": "sheet.groups.knowledges",
-          "itemType": "dot_trait",
-          "min": 0,
-          "max": 5,
-          "supportsSpecialty": true,
-          "allowCustomEntries": true,
-          "items": ["academics", "computer", "finance", "investigation", "law", "medicine", "occult", "politics", "science", "technology"]
-        }
-      ]
-    },
-    {
-      "id": "advantages",
-      "layout": "columns-3",
-      "titleKey": "sheet.sections.advantages",
-      "groups": [
-        { "id": "disciplines", "titleKey": "sheet.groups.disciplines", "itemType": "dynamic_dot_list", "min": 0, "max": 5, "dictionaryRef": "vtm_v20_disciplines" },
-        { "id": "backgrounds", "titleKey": "sheet.groups.backgrounds", "itemType": "dynamic_dot_list", "min": 0, "max": 5, "dictionaryRef": "vtm_v20_backgrounds" },
-        { "id": "virtues", "titleKey": "sheet.groups.virtues", "itemType": "dot_trait", "min": 1, "max": 5, "items": ["conscience", "self_control", "courage"], "allowAlternateNames": true }
-      ]
-    },
-    {
-      "id": "status_tracks",
-      "layout": "columns-3",
-      "titleKey": "sheet.sections.status",
-      "fields": [
-        { "id": "merits_flaws", "type": "costed_list", "labelKey": "sheet.fields.merits_flaws" },
-        { "id": "humanity_path", "type": "named_dot_track", "labelKey": "sheet.fields.humanity", "max": 10, "bearingSupport": true },
-        { "id": "willpower", "type": "dual_track", "labelKey": "sheet.fields.willpower", "permanentMax": 10, "temporaryMax": 10 },
-        { "id": "blood_pool", "type": "box_pool", "labelKey": "sheet.fields.blood_pool", "maxFromRule": "bloodPoolByGeneration", "perTurnFromRule": "bloodPerTurnByGeneration" },
-        { "id": "health", "type": "health_track", "labelKey": "sheet.fields.health", "states": ["none", "bashing", "lethal", "aggravated"] },
-        { "id": "experience", "type": "number", "labelKey": "sheet.fields.experience", "min": 0 }
       ]
     }
   ]
 }
 ```
 
-## Adding a New System (Stage 2)
+## Differences between `vtm-v20` and `vtm-revised`
 
-1. Add `backend/src/main/resources/systems/<id>.json` following `manifestVersion: 1`.
-2. Add translation keys under `systems.<id>.title` (and any new field/group keys) in `en.json` and `ru.json`.
-3. Add `frontend/src/styles/skins/_<skinId>.scss` and import it inside `@layer sheet-skins` in `main.scss`.
-4. If the line has unique point or resource rules, add a compact `RulesCalculator` under `io.github.spechurkin.systems.calculators` and register it by `rulesCalculatorId`; otherwise reuse `wod.generic`.
-5. No changes to `SheetRenderer`, `StorageEngine`, or `KremaBridge` are required.
+From the checked-in manifests:
+
+- `edition`: `v20` vs `revised`
+- `interopProfile.vtmclSystemKey`: `vampire_v20` vs `vampire_v3_revised`
+- `freebieCosts.humanity`: `2` in V20 vs `1` in Revised
+- `earlySpecialtyAbilities`: Revised omits `technology`
+
+## Adding a bundled system
+
+1. Add `backend/src/main/resources/systems/<edition>/<id>.json` with `id`, `edition`, `gameLine`,
+   `titleKey`, `skinId`, `interopProfile`, and at least one section.
+2. Add `"<edition>/<id>"` to `BUNDLED_SYSTEMS` in `SystemRegistry.java`. `LeftDrawer` groups
+   systems by `edition` automatically (users pick the edition first, then the system; search turns
+   on when an edition has more than five systems, and a single edition skips straight to the list).
+3. Add `systems.<id>.title`, `app.drawer.gameLines.<gameLine>`, `app.drawer.editions.<edition>`,
+   and any new trait labels to both `en.json` and `ru.json`.
+4. Confirm `<skinId>` exists in `frontend/src/styles/skins/_palettes.scss` so the frame and swatch
+   resolve automatically. Add a layout SCSS file only if the sheet structure differs from Vampire.
+5. For non-Vampire math, add a calculator under
+   `io.github.spechurkin.systems.calculators` and dispatch to it by `rulesCalculatorId` inside
+   `CharacterWorkspace` / rule evaluation.

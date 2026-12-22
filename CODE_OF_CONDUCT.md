@@ -1,24 +1,23 @@
 # Code of Conduct
 
-## Our Pledge
+Participate in `wod-v20-desktop` respectfully, regardless of background, experience, or identity.
 
-We pledge to keep participation in `wod-v20-desktop` respectful, constructive, and welcoming for everyone regardless of background, experience level, or identity.
+## Expected behavior
 
-## Expected Behavior
+- Keep feedback concise, respectful, and tied to technical merit or project goals.
+- Take constructive criticism in good faith.
+- Respect scope and roadmap decisions made by maintainers.
 
-- Use welcoming, concise, and respectful language.
-- Focus feedback on technical merit and project goals.
-- Accept constructive criticism gracefully.
-- Respect maintainers' scope and roadmap decisions.
-
-## Unacceptable Behavior
+## Unacceptable behavior
 
 - Harassment, personal attacks, slurs, or discriminatory remarks.
-- Publishing private information (doxxing) without explicit permission.
+- Publishing someone else's private information without permission.
 - Trolling, deliberate disruption, or bad-faith reviews.
 
-## Reporting and Enforcement
+## Reporting and enforcement
 
-Report unacceptable behavior privately to the project maintainer (configure a contact channel before public release). Maintainers may remove content, lock discussions, or restrict participation in response to violations.
+Report violations privately to the project maintainer (we still need to set up a contact channel
+before public release). Maintainers may remove content, lock discussions, or restrict participation
+when needed.
 
-*Adapted from the [Contributor Covenant](https://www.contributor-covenant.org/), version 2.1.*
+Adapted from the [Contributor Covenant](https://www.contributor-covenant.org/), version 2.1.

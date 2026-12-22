@@ -1,88 +1,77 @@
-# wod-v20-desktop
+# World of Darkness Companion App
 
-Desktop application for creating, editing, storing, and exporting World of Darkness character sheets.
+[![Test](https://github.com/spechurkin/wod-companion-app/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/spechurkin/wod-companion-app/actions/workflows/test.yml)
+[![Version](https://img.shields.io/github/v/tag/spechurkin/wod-companion-app?sort=semver&label=version)](https://github.com/spechurkin/wod-companion-app/tags)
 
-## Status
+Offline desktop editor for World of Darkness character sheets. Version `0.1.0` supports Vampire: The
+Masquerade V20 and Revised, with full JSON import and export compatible with `NtsDK/vtmcl`.
+Everything stays on your computer, with no accounts, servers, or telemetry.
 
-Repository scaffold only (directory layout, git configuration, Gradle setup, and specifications). Application code for Stage 1 has not been implemented yet.
+## Download
 
-## Stack
+Grab the installer for your system from
+[GitHub Releases (`v0.1.0`)](https://github.com/spechurkin/wod-companion-app/releases).
 
-- **Desktop shell:** Krema (Java host + native WebView + IPC)
-- **Backend / domain:** Java 25 (`record`, `sealed interface`, pattern matching, Virtual Threads)
-- **Frontend:** React 19 + TypeScript + Vite
-- **Styling:** Bootstrap 5 + SCSS + Modern CSS (`@layer`, CSS Custom Properties, nesting, Container Queries, `:has()`, `color-mix()`); **no Tailwind CSS**
-- **Local storage:** SQLite (`org.xerial:sqlite-jdbc`, WAL + JSON1) with libSQL/Turso-compatible schema and sync-ready metadata
-- **Localization:** External JSON catalogs (`en`, `ru` defaults), ICU/CLDR pluralization (`icu4j`), `WatchService` hot-reload
+| System  | Architecture | Files                                                           | Target requirements                   |
+|---------|--------------|-----------------------------------------------------------------|---------------------------------------|
+| Windows | x64 / ARM64  | `wod-companion-app-0.1.0-windows-x64.exe`, `.msi` (or `-arm64`) | Microsoft Edge WebView2 Runtime       |
+| macOS   | ARM64 / x64  | `wod-companion-app-0.1.0-macos-arm64.dmg`, `.pkg` (or `-x64`)   | Built-in WebKit (included with macOS) |
+| Linux   | x64 / ARM64  | `wod-companion-app-0.1.0-linux-x64.deb`, `.rpm` (or `-arm64`)   | `libwebkit2gtk-4.1` and GTK 3         |
 
-## Roadmap Boundaries
+Each release includes `SHA256SUMS.txt` if you want to verify your download before installing.
 
-- **Stage 1 (planned now):** Krema desktop shell, ported `vtmcl` domain logic and creation assistant for 6 systems (`vtm-v20`, `da-vampire`, `vtm-revised`, `hh2`, `ctd-v20`, `mta-v20`), custom sheets via `SystemManifest`, round-trip `vtmcl` JSON import/export with `extraFields`, 2 app themes (`light`, `dark`) + per-system sheet skins, SQLite WAL storage + SHA-256 `MediaRef` store, auto-discovered `en`/`ru` localization with hot-reload.
-- **Stage 2 (extension seam only):** Additional WoD lines (Revised+, W20, Wr20, Demon, Hunter, Mummy, Orpheus, Dark Ages lines, Victorian, Wild West, V5, MET) and custom theme builder over CSS Custom Properties.
-- **Stage 3 (deferred, no network code yet):** Server/Turso/libSQL Embedded Replicas or REST sync and `remoteUrl` cache-through portraits.
+## What you can do in 0.1.0
 
-## Repository Structure
+- Create, search, edit, and print two-page character sheets for Vampire: The Masquerade V20 and
+  Revised.
+- Open the creation assistant on the right to track starting priority dots, freebie points, XP
+  costs, and rule warnings while you edit.
+- Undo and redo edits with `Ctrl+Z` and `Ctrl+Shift+Z` (or `Ctrl+Y`; `Cmd` on macOS) when focus is
+  outside a text input, and press `Escape` to close a side panel.
+- Save local portraits in PNG, JPEG, WebP, GIF, or SVG format up to 10 MiB. Images stay offline and
+  duplicate files are stored only once.
+- Switch between light and dark themes, and between Russian and English. You can also drop a custom
+  `<lang>.json` override file into the `locales` folder below to edit translations live without
+  restarting.
+- Print or save a PDF straight from the drawer; printing hides the app panels and switches the
+  sheet to white paper, black ink, and the system accent color regardless of theme.
 
-```text
-wod-v20-desktop/
-├── settings.gradle.kts
-├── build.gradle.kts
-├── gradle.properties
-├── .gitignore
-├── .gitattributes
-├── .editorconfig
-├── backend/
-│   ├── build.gradle.kts
-│   └── src/
-│       ├── main/java/dev/wod/
-│       │   ├── app/                      # Main, KremaAppBootstrap, AppPaths
-│       │   ├── bridge/                   # KremaBridge, BridgeCommand, BridgeEvent
-│       │   ├── workspace/                # CharacterWorkspace, CharacterDocument, TraitPatch
-│       │   ├── systems/                  # SystemRegistry, SystemManifest, RulesEngine, calculators/
-│       │   ├── interop/                  # InteropCodec (vtmcl JSON + extraFields)
-│       │   ├── storage/                  # StorageEngine (SQLite WAL), MigrationRunner
-│       │   ├── media/                    # MediaStore, MediaRef
-│       │   └── i18n/                     # LocaleManager, WatchService hot-reload
-│       ├── main/resources/
-│       │   ├── db/migrations/
-│       │   ├── systems/
-│       │   └── locales/
-│       └── test/
-│           ├── java/dev/wod/
-│           └── resources/fixtures/vtmcl/
-├── frontend/
-│   └── src/
-│       ├── api/                          # Typed Krema IPC client & subscriptions
-│       ├── layout/                       # AppShell, TopHeader (3 items), LeftDrawer, RightAssistant
-│       ├── sheet/                        # Declarative SheetRenderer, widgets/, CustomSheetEditor
-│       ├── i18n/                         # I18nProvider (ICU/CLDR + hot-reload)
-│       └── styles/
-│           ├── themes/                   # _light.scss, _dark.scss
-│           ├── skins/                    # _base-sheet.scss, system skins, _custom.scss
-│           └── components/               # _shell.scss, _header.scss, _drawers.scss
-└── docs/
-    ├── architecture.md
-    ├── vtmcl-interop.md
-    └── system-manifest-spec.md
-```
+### Importing from [vtmcl](https://trechkalov.com/)
 
-## Build Notes
+Open the left drawer to import or export `.json` character files, with or without an embedded
+portrait. Exports use the `vtmcl` envelope and keep unknown third-party fields untouched.
 
-- Java toolchain is pinned to **Java 25** in `gradle.properties` (`javaVersion=25`).
-- Gradle wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/*`) is not generated yet because `gradle` is not installed globally in this environment. Generate it once Gradle is available (`gradle wrapper`).
-- Krema dependencies in `backend/build.gradle.kts` are gated behind `kremaEnabled=false` until the exact `build.krema` repository and `krema-core`/`krema-processor` artifact coordinates are confirmed (Krema official docs primarily show Maven `pom.xml` integration). See [krema.build/docs](https://krema.build/docs/).
-- Source reference check: the specification cites `https://github.com/spechurkin/vtmcl`, which was not found in public search; `https://github.com/NtsDK/vtmcl` exists as an open-source Vampire: The Masquerade character sheet. Confirm the intended upstream repository before capturing fixtures in `docs/vtmcl-interop.md`.
+Imported Dark Ages: Vampire, Hunters Hunted 2, Changeling V20, and Mage V20 files keep their
+original preset names when you export them back out, even though they currently open in the V20
+editor. See [docs/vtmcl-interop.md](docs/vtmcl-interop.md) for field-level details.
 
-## Documentation
+## Where your data lives
 
-- [Architecture Specification](docs/architecture.md)
-- [vtmcl Interoperability Contract](docs/vtmcl-interop.md)
-- [System Manifest Specification](docs/system-manifest-spec.md)
-- [Changelog](CHANGELOG.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security Policy](SECURITY.md)
-- [Code of Conduct](CODE_OF_CONDUCT.md)
+Back up this folder to keep your characters, portraits, and custom translations:
+
+- Windows: `%LOCALAPPDATA%\wod-v20-desktop`
+- macOS: `~/Library/Application Support/wod-v20-desktop`
+- Linux: `~/.local/share/wod-v20-desktop` (or `$XDG_DATA_HOME/wod-v20-desktop`)
+
+Inside you will find `wod.sqlite` (characters and settings), `media/blobs/` (portraits), and
+`locales/` (your language overrides).
+
+## Current limitations
+
+- Dedicated sheet layouts and rules for Dark Ages: Vampire, Hunters Hunted 2, Changeling V20, and
+  Mage V20 are not done yet. Those files open with the V20 sheet for now.
+- Custom user-defined sheets and cloud sync are not part of `0.1.0`.
+
+## Links and contributing
+
+- Release history: [CHANGELOG.md](CHANGELOG.md)
+- Building from source and contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Security and reporting bugs: [SECURITY.md](SECURITY.md)
+- Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- Technical docs: [architecture](docs/architecture.md), [design system](docs/design-system.md),
+  [system manifest spec](docs/system-manifest-spec.md), and
+  [vtmcl interop](docs/vtmcl-interop.md)
 
 ## License
 
-Licensed under the [MIT License](LICENSE). Copyright (c) 2026 Svyatoslav Pechurkin.
+MIT License. See [LICENSE](LICENSE). Copyright (c) 2026 Svyatoslav Pechurkin.
