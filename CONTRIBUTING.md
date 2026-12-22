@@ -124,9 +124,9 @@ defaults:
   passes `1.0.0` to `jpackage` while `appVersion` stays `0.x.y`.
 - Linux (`x64`, `arm64`): detects `deb` (`fakeroot` + `dpkg-deb`) and `rpm` (`rpmbuild`).
 
-[.github/workflows/release.yml](.github/workflows/release.yml) builds all six targets on `master`,
-`workflow_dispatch`, and `vMAJOR.MINOR.PATCH` tags, then publishes GitHub Releases with
-`SHA256SUMS.txt` for tags reachable from `origin/master`. See
+[.github/workflows/release.yml](.github/workflows/release.yml) builds all six targets only on
+`vMAJOR.MINOR.PATCH` tags reachable from `origin/master`, then publishes GitHub Releases with
+`SHA256SUMS.txt`. See
 [Krema installation notes](https://krema.build/docs/getting-started/installation/) for OS WebView
 prerequisites.
 

@@ -4,9 +4,10 @@ on:
   push:
     tags:
       - "v*.*.*"
-    branches:
-      - "master"
-  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -21,7 +22,6 @@ jobs:
           persist-credentials: false
 
       - name: Validate release tag
-        if: startsWith(github.ref, 'refs/tags/')
         shell: bash
         run: |
           set -euo pipefail
