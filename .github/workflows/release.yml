@@ -13,34 +13,124 @@ permissions:
   contents: read
 
 jobs:
-  verify:
+  Validation:
+    name: Validation
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      is_release: ${{ steps.tag.outputs.is_release }}
+      tag: ${{ steps.tag.outputs.tag }}
+
     steps:
-      - uses: actions/checkout@v7
+      - name: Check out repository
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Validate project metadata, packaging assets, and i18n keys
+        id: meta
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import pathlib
+          import re
+          import sys
+
+          props = pathlib.Path("gradle.properties").read_text(encoding="utf-8")
+          match = re.search(r"^appVersion=(.+)$", props, flags=re.MULTILINE)
+          if not match:
+              sys.exit("::error::Missing appVersion in gradle.properties")
+          version = match.group(1).strip()
+          if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
+              sys.exit(f"::error::appVersion must match MAJOR.MINOR.PATCH, got: {version}")
+
+          required_files = [
+              "backend/packaging/icon.ico",
+              "backend/packaging/icon.icns",
+              "backend/packaging/icon.png",
+              "backend/packaging/windows/main.wxs",
+              "backend/packaging/windows/banner.bmp",
+              "backend/packaging/windows/dialog.bmp",
+              "backend/packaging/macos/WoD Desktop-background.png",
+              "backend/packaging/macos/WoD Desktop-background-darkAqua.png",
+              "backend/packaging/macos/WoD Desktop-background.tiff",
+          ]
+          missing = [p for p in required_files if not pathlib.Path(p).is_file()]
+          if missing:
+              sys.exit(f"::error::Missing required packaging files: {', '.join(missing)}")
+
+          def flatten_keys(obj: dict, prefix: str = "") -> set[str]:
+              keys: set[str] = set()
+              for key, value in obj.items():
+                  full_key = f"{prefix}.{key}" if prefix else key
+                  if isinstance(value, dict) and value:
+                      keys.update(flatten_keys(value, full_key))
+                  else:
+                      keys.add(full_key)
+              return keys
+
+          locales_dir = pathlib.Path("backend/src/main/resources/locales")
+          en_keys = flatten_keys(json.loads((locales_dir / "en.json").read_text(encoding="utf-8")))
+          ru_keys = flatten_keys(json.loads((locales_dir / "ru.json").read_text(encoding="utf-8")))
+          if en_keys != ru_keys:
+              en_only = sorted(en_keys - ru_keys)
+              ru_only = sorted(ru_keys - en_keys)
+              sys.exit(f"::error::i18n key mismatch (en_only={en_only}, ru_only={ru_only})")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"version={version}\n")
+          print(f"Validated version={version}, assets={len(required_files)}, i18n_keys={len(en_keys)}")
+          PY
+
       - name: Validate release tag
+        id: tag
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          REF: ${{ github.ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          APP_VERSION: ${{ steps.meta.outputs.version }}
         run: |
           set -euo pipefail
-          tag="${GITHUB_REF_NAME}"
-          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Release tag '$tag' must match vMAJOR.MINOR.PATCH" >&2
+          if [[ "$EVENT_NAME" != "push" || "$REF_TYPE" != "tag" ]]; then
+            echo "::error::Release workflow must run only on tag push"
             exit 1
           fi
-          app_version="$(grep -E '^appVersion=' gradle.properties | cut -d= -f2- | tr -d '\r')"
-          if [[ "${tag#v}" != "$app_version" ]]; then
-            echo "Release tag '$tag' does not match appVersion='$app_version' in gradle.properties" >&2
+          if [[ ! "$REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Release tag '$REF_NAME' must match vMAJOR.MINOR.PATCH"
             exit 1
           fi
-          git fetch --no-tags origin +refs/heads/master:refs/remotes/origin/master
-          tag_commit="$(git rev-list -n 1 "$GITHUB_REF")"
-          if ! git merge-base --is-ancestor "$tag_commit" refs/remotes/origin/master; then
-            echo "Release tag '$tag' ($tag_commit) is not reachable from origin/master" >&2
+          if [[ "$DEFAULT_BRANCH" != "main" && "$DEFAULT_BRANCH" != "master" ]]; then
+            echo "::error::Default branch must be main or master, got: $DEFAULT_BRANCH"
             exit 1
           fi
+          if [[ "${REF_NAME#v}" != "$APP_VERSION" ]]; then
+            echo "::error::Release tag '$REF_NAME' does not match appVersion='$APP_VERSION' in gradle.properties"
+            exit 1
+          fi
+          git fetch --no-tags origin "+refs/heads/${DEFAULT_BRANCH}:refs/remotes/origin/${DEFAULT_BRANCH}"
+          tag_commit="$(git rev-parse "${REF}^{commit}")"
+          if ! git merge-base --is-ancestor "$tag_commit" "refs/remotes/origin/${DEFAULT_BRANCH}"; then
+            echo "::error::Release tag '$REF_NAME' ($tag_commit) is not reachable from origin/${DEFAULT_BRANCH}"
+            exit 1
+          fi
+          echo "is_release=true" >> "$GITHUB_OUTPUT"
+          echo "tag=${REF_NAME}" >> "$GITHUB_OUTPUT"
+
+  Tests:
+    name: Tests
+    needs: [ Validation ]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-java@v6
         with:
@@ -61,39 +151,84 @@ jobs:
 
       - run: sh ./gradlew lint :backend:test --continue
 
-  package:
-    needs: verify
+  Linux:
+    name: ${{ matrix.name }}
+    needs: [ Tests ]
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - id: windows-x64
-            os: windows-2025
-            java-distribution: temurin
-            types: exe,msi
-          - id: windows-arm64
-            os: windows-11-arm
-            java-distribution: microsoft
-            types: exe,msi
-          - id: macos-arm64
-            os: macos-15
-            java-distribution: temurin
-            types: dmg,pkg
-          - id: macos-x64
-            os: macos-15-intel
-            java-distribution: temurin
-            types: dmg,pkg
-          - id: linux-x64
+          - name: Linux x64
             os: ubuntu-24.04
             java-distribution: temurin
             types: deb,rpm
-          - id: linux-arm64
+            artifact-name: wod-companion-app-linux-x64
+          - name: Linux ARM64
             os: ubuntu-24.04-arm
             java-distribution: temurin
             types: deb,rpm
-    runs-on: ${{ matrix.os }}
+            artifact-name: wod-companion-app-linux-arm64
+
     steps:
-      - uses: actions/checkout@v7
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: ${{ matrix.java-distribution }}
+          java-version: "25"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Linux packaging tools
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fakeroot rpm libwebkit2gtk-4.1-0
+
+      - run: npm ci
+        working-directory: frontend
+
+      - name: Build jpackage installers (Linux)
+        shell: bash
+        run: sh ./gradlew jpackage "-PjpackageTypes=${{ matrix.types }}" --console=plain
+
+      - name: Upload Linux installers
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact-name }}
+          path: backend/build/jpackage/installers/*
+          if-no-files-found: error
+
+  Windows:
+    name: ${{ matrix.name }}
+    needs: [ Tests ]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            os: windows-2025
+            java-distribution: temurin
+            types: exe,msi
+            artifact-name: wod-companion-app-windows-x64
+          - name: Windows ARM64
+            os: windows-11-arm
+            java-distribution: microsoft
+            types: exe,msi
+            artifact-name: wod-companion-app-windows-arm64
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -109,7 +244,6 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install WiX 5 for Windows installers
-        if: runner.os == 'Windows'
         shell: pwsh
         run: |
           dotnet tool update --global wix --version 5.0.2
@@ -119,66 +253,120 @@ jobs:
           wix extension add --global WixToolset.Util.wixext/5.0.2
           wix extension add --global WixToolset.UI.wixext/5.0.2
 
-      - name: Install Linux packaging tools
-        if: runner.os == 'Linux'
-        shell: bash
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends fakeroot rpm libwebkit2gtk-4.1-0
-
       - run: npm ci
         working-directory: frontend
 
       - name: Build jpackage installers (Windows)
-        if: runner.os == 'Windows'
         shell: pwsh
         run: .\gradlew.bat jpackage "-PjpackageTypes=${{ matrix.types }}" --console=plain
 
-      - name: Build jpackage installers (macOS/Linux)
-        if: runner.os != 'Windows'
-        shell: bash
-        run: sh ./gradlew jpackage "-PjpackageTypes=${{ matrix.types }}" --console=plain
-
-      - name: Upload installers
+      - name: Upload Windows installers
         uses: actions/upload-artifact@v7
         with:
-          name: installers-${{ matrix.id }}
+          name: ${{ matrix.artifact-name }}
           path: backend/build/jpackage/installers/*
           if-no-files-found: error
 
-  release:
-    needs:
-      - verify
-      - package
-    if: startsWith(github.ref, 'refs/tags/')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
+  macOS:
+    name: ${{ matrix.name }}
+    needs: [ Tests ]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS ARM64
+            os: macos-15
+            java-distribution: temurin
+            types: dmg,pkg
+            artifact-name: wod-companion-app-macos-arm64
+          - name: macOS x64
+            os: macos-15-intel
+            java-distribution: temurin
+            types: dmg,pkg
+            artifact-name: wod-companion-app-macos-x64
+
     steps:
-      - uses: actions/checkout@v7
+      - name: Check out repository
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/setup-java@v6
         with:
-          pattern: installers-*
-          path: dist
-          merge-multiple: true
+          distribution: ${{ matrix.java-distribution }}
+          java-version: "25"
 
-      - name: Generate SHA-256 checksums
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+        working-directory: frontend
+
+      - name: Build jpackage installers (macOS)
+        shell: bash
+        run: sh ./gradlew jpackage "-PjpackageTypes=${{ matrix.types }}" --console=plain
+
+      - name: Upload macOS installers
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact-name }}
+          path: backend/build/jpackage/installers/*
+          if-no-files-found: error
+
+  Release:
+    name: Release
+    needs: [ Validation, Linux, Windows, macOS ]
+    if: ${{ github.event_name == 'push' && github.ref_type == 'tag' && needs.Validation.outputs.is_release == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: wod-companion-app-*
+          path: dist
+
+      - name: Collect assets and generate SHA-256 checksums
         shell: bash
         run: |
           set -euo pipefail
-          (cd dist && sha256sum * > SHA256SUMS.txt)
-          cat dist/SHA256SUMS.txt
+          mkdir -p release-assets
+          while IFS= read -r -d '' file; do
+            base="$(basename "$file")"
+            if [[ -e "release-assets/$base" ]]; then
+              echo "::error::Duplicate release asset name: $base"
+              exit 1
+            fi
+            cp "$file" "release-assets/$base"
+          done < <(find dist -type f -print0)
+          (cd release-assets && LC_ALL=C sha256sum -- * > ../SHA256SUMS.txt)
+          mv SHA256SUMS.txt release-assets/SHA256SUMS.txt
+          cat release-assets/SHA256SUMS.txt
 
       - name: Publish GitHub Release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.Validation.outputs.tag }}
         run: |
           set -euo pipefail
-          gh release create "$GITHUB_REF_NAME" dist/* \
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid release tag: $TAG"
+            exit 1
+          fi
+          shopt -s nullglob
+          assets=(release-assets/*)
+          if (( ${#assets[@]} == 0 )); then
+            echo "::error::No release assets found"
+            exit 1
+          fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" "${assets[@]}" \
             --verify-tag \
             --generate-notes \
-            --title "Release ${GITHUB_REF_NAME#v}"
+            --title "Release ${TAG#v}"
